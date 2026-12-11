@@ -24,6 +24,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 @Mod(value="alexscaves_entity_checks",dist=Dist.CLIENT)
 public final class EntityCaptureChecks {
     static final AtomicInteger RED=new AtomicInteger(),BLUE=new AtomicInteger(),FROZEN=new AtomicInteger();
+    private static final Set<Identifier> PROJECTED_ATLASES=new HashSet<>();
     private boolean requested,spawned,screenshot;
     private volatile boolean captured;
     private volatile Throwable failure;
@@ -69,15 +70,24 @@ public final class EntityCaptureChecks {
         for(var pig:pigs){
             var renderer=client.getEntityRenderDispatcher().getRenderer(pig);if(!(renderer instanceof Renderer))throw new AssertionError("Native dispatcher did not use the production bridge");
             var state=((Renderer)renderer).createRenderState(pig,0.5F);
-            if(state.geometry==null || state.geometry.batches().isEmpty() || state.geometry.items().size()!=1 || state.geometry.blocks().size()!=1 || state.geometry.entities().size()!=1 || state.geometry.entities().getFirst().state().entityType!=EntityType.COW)throw new AssertionError("Model/item commands were not extracted");
+            if(state.geometry==null || state.geometry.batches().isEmpty() || state.geometry.items().size()!=2 || state.geometry.blocks().size()!=1 || state.geometry.entities().size()!=1 || state.geometry.entities().getFirst().state().entityType!=EntityType.COW)throw new AssertionError("Model/item commands were not extracted");
         }
+        if(PROJECTED_ATLASES.size()!=2)throw new AssertionError("Projected models must bind their actual item and block atlases: "+PROJECTED_ATLASES);
         try {QuadCaptureChecks.run();} catch(Exception error){throw new RuntimeException(error);}
         screenshot=true;Screenshot.takeScreenshot(client.getMainRenderTarget(),image->{try(image){image.writeToFile(Path.of("native-entity-capture.png"));captured=true;}catch(Throwable error){failure=error;}});
     }
+    private static net.minecraft.client.renderer.rendertype.RenderType projectedMaterial(Identifier atlas){PROJECTED_ATLASES.add(atlas);return net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucentCullItemTarget(atlas);}
     private static final class Renderer extends ACMobRenderer<Pig,Model>{
         private net.minecraft.world.entity.animal.cow.Cow carried;
+        private ItemStack dagger,peppermint,carriedItem;
+        private boolean resourcesChecked;
         @Override public void render(Pig pig,float yaw,float partial,PoseStack pose,net.minecraft.client.renderer.MultiBufferSource buffers,int light){
             super.render(pig,yaw,partial,pose,buffers,light);
+            if(dagger==null){
+                dagger=new ItemStack(Items.DIAMOND_SWORD);peppermint=new ItemStack(Items.IRON_BLOCK);carriedItem=new ItemStack(Items.GOLDEN_AXE);
+                dagger.set(net.minecraft.core.component.DataComponents.ITEM_MODEL,Identifier.parse("alexscaves:desolate_dagger"));
+                peppermint.set(net.minecraft.core.component.DataComponents.ITEM_MODEL,Identifier.parse("alexscaves:small_peppermint"));
+            }
             if(carried==null){carried=EntityType.COW.create(pig.level(),EntitySpawnReason.TRIGGERED);if(carried==null)throw new AssertionError("Native carried mob creation failed");}
             pose.pushPose();
             try {
@@ -87,11 +97,28 @@ public final class EntityCaptureChecks {
                 ACBlockModels.renderTinted(net.minecraft.world.level.block.Blocks.IRON_BLOCK.defaultBlockState(),pose,buffers,0.2F,1,0.3F,light,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
             } finally {pose.popPose();}
             carried.setPos(pig.position());
+            var daggerState=ACItemModels.resolveProjection(pig,dagger);var peppermintState=ACItemModels.resolveProjection(pig,peppermint);
+            if(!resourcesChecked){
+                var daggerMaterial=daggerState.pickParticleMaterial(net.minecraft.util.RandomSource.create(1));
+                var peppermintMaterial=peppermintState.pickParticleMaterial(net.minecraft.util.RandomSource.create(1));
+                if(daggerMaterial==null || !daggerMaterial.sprite().contents().name().equals(Identifier.parse("alexscaves:item/desolate_dagger")))throw new AssertionError("Authored dagger material was not baked");
+                if(peppermintMaterial==null || !peppermintMaterial.sprite().contents().name().equals(Identifier.parse("alexscaves:block/small_peppermint_front")))throw new AssertionError("Authored peppermint material was not baked");
+                resourcesChecked=true;
+            }
+            pose.pushPose();
+            try {
+                pose.translate(-0.45,0.7,-0.6);pose.scale(0.7F,0.7F,0.7F);
+                ACItemModels.project(daggerState,pose,buffers,EntityCaptureChecks::projectedMaterial,1,0.4F,0.4F,0.85F,light,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+                pose.translate(1,0,0);pose.scale(0.6F,0.6F,0.6F);
+                ACItemModels.project(peppermintState,pose,buffers,EntityCaptureChecks::projectedMaterial,1,1,1,1,light,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+                pose.translate(-2,0.3,0);ACItemModels.renderNonLiving(carried,carriedItem,ItemDisplayContext.GROUND,pose,light,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+            } finally {pose.popPose();}
             pose.pushPose();
             try {pose.translate(0,1.1,0);pose.scale(0.45F,0.45F,0.45F);ACEntityRenderer.renderNested(carried,yaw,partial,pose,buffers,light);}
             finally {pose.popPose();}
         }
-        Renderer(EntityRendererProvider.Context context){super(context,new Model(),0.5F);addLayer(new ACItemInHandLayer<>(this,context.getItemModelResolver()));}
+        Renderer(EntityRendererProvider.Context context){super(context,new Model(),0.5F);addLayer(new ACItemInHandLayer<>(this,context.getItemModelResolver()));
+        }
         public Identifier getTextureLocation(Pig pig){return Identifier.parse("minecraft:textures/block/white_concrete.png");}
     }
     private static final class Part extends AdvancedModelBox {

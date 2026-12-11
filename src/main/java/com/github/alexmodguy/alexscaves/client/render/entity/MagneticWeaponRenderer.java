@@ -11,10 +11,8 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -31,7 +29,10 @@ import java.util.UUID;
 
 public class MagneticWeaponRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<MagneticWeaponEntity> {
 
-    private Map<UUID, LightningRender> lightningRenderMap = new HashMap<>();
+    // Cached bolts must not retain removed entities (and their levels) through the owner key.
+    private final Map<UUID,LightningRender> lightningRenderMap=new java.util.LinkedHashMap<>(32,0.75F,true){
+        @Override protected boolean removeEldestEntry(Map.Entry<UUID,LightningRender> entry){return size()>256;}
+    };
 
     public MagneticWeaponRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -40,8 +41,6 @@ public class MagneticWeaponRenderer extends com.github.alexmodguy.alexscaves.cli
 
     public void render(MagneticWeaponEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource source, int i) {
         ItemStack itemStack = entity.getItemStack();
-        ItemRenderer renderer = Minecraft.getInstance().getItemRenderer();
-        BakedModel bakedModel = renderer.getModel(itemStack, entity.level(), null, 0);
         float ageInTicks = entity.tickCount + partialTicks;
         float strikeProgress = entity.getStrikeProgress(partialTicks);
         poseStack.pushPose();
@@ -61,7 +60,7 @@ public class MagneticWeaponRenderer extends com.github.alexmodguy.alexscaves.cli
                 double d7 = 1000.0D / (double) this.entityRenderDispatcher.options.fov().get().intValue();
                 float f = player.getAttackAnim(partialTicks);
                 float f1 = Mth.sin(Mth.sqrt(f) * (float) Math.PI);
-                Vec3 vec3 = this.entityRenderDispatcher.camera.getNearPlane().getPointOnPlane((float) leftAmount * 0.525F, -0.7F);
+                Vec3 vec3 = this.entityRenderDispatcher.camera.getNearPlane(this.entityRenderDispatcher.options.fov().get().floatValue()).getPointOnPlane((float) leftAmount * 0.525F, -0.7F);
                 vec3 = vec3.scale(d7);
                 vec3 = vec3.yRot(f1 * 0.5F);
                 vec3 = vec3.xRot(-f1 * 0.7F);
@@ -87,7 +86,7 @@ public class MagneticWeaponRenderer extends com.github.alexmodguy.alexscaves.cli
                     .spawn(LightningBoltData.SpawnFunction.CONSECUTIVE)
                     .fade(LightningBoltData.FadeFunction.NONE);
             LightningRender lightningRender = getLightingRender(entity.getUUID());
-            lightningRender.update(entity, bolt1, partialTicks);
+            lightningRender.update(entity.getUUID(), bolt1, partialTicks);
 
             lightningRender.render(partialTicks, poseStack, source);
 
@@ -97,7 +96,7 @@ public class MagneticWeaponRenderer extends com.github.alexmodguy.alexscaves.cli
         poseStack.mulPose(Axis.XN.rotationDegrees(Mth.lerp(partialTicks, entity.xRotO, entity.getXRot())));
         poseStack.translate(0, strikeProgress * 0.1F, strikeProgress * 0.2F);
         poseStack.mulPose(Axis.XN.rotationDegrees(strikeProgress * 90F));
-        Minecraft.getInstance().getItemRenderer().render(itemStack, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, false, poseStack, source, i, OverlayTexture.NO_OVERLAY, bakedModel);
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModels.renderNonLiving(entity,itemStack,ItemDisplayContext.THIRD_PERSON_RIGHT_HAND,poseStack,i,OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
 
         super.render(entity, entityYaw, partialTicks, poseStack, source, i);
@@ -107,10 +106,7 @@ public class MagneticWeaponRenderer extends com.github.alexmodguy.alexscaves.cli
     }
 
     private LightningRender getLightingRender(UUID uuid) {
-        if (lightningRenderMap.get(uuid) == null) {
-            lightningRenderMap.put(uuid, new LightningRender());
-        }
-        return lightningRenderMap.get(uuid);
+        return lightningRenderMap.computeIfAbsent(uuid,ignored->new LightningRender());
     }
 
     public boolean shouldRender(MagneticWeaponEntity entity, Frustum camera, double x, double y, double z) {
