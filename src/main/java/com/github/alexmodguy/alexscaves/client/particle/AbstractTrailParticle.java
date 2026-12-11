@@ -70,7 +70,7 @@ public abstract class AbstractTrailParticle extends Particle {
             MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
             VertexConsumer vertexconsumer = getVetrexConsumer(multibuffersource$buffersource);
 
-            Vec3 cameraPos = camera.getPosition();
+            Vec3 cameraPos = camera.position();
             double x = (float) (Mth.lerp((double) partialTick, this.xo, this.x));
             double y = (float) (Mth.lerp((double) partialTick, this.yo, this.y));
             double z = (float) (Mth.lerp((double) partialTick, this.zo, this.z));

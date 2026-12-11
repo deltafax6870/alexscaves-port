@@ -91,7 +91,7 @@ public class TubeWormParticle extends Particle {
     }
 
     public void render(VertexConsumer vertexConsumer, Camera camera, float partialTick) {
-        Vec3 vec3 = camera.getPosition();
+        Vec3 vec3 = camera.position();
         float scale = 1;
         float f = (float) (Mth.lerp((double) partialTick, this.xo, this.x) - vec3.x());
         float f1 = (float) (Mth.lerp((double) partialTick, this.yo, this.y) - vec3.y());

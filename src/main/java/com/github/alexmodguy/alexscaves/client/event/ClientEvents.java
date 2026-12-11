@@ -243,7 +243,7 @@ public class ClientEvents {
             if (firstPerson && player instanceof LivingEntity living) {
                 MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers()
                         .bufferSource();
-                Vec3 cameraPos = event.getCamera().getPosition();
+                Vec3 cameraPos = event.getCamera().position();
                 RaygunRenderHelper.renderRaysFor(living, cameraPos, event.getPoseStack(),
                         multibuffersource$buffersource, event.getPartialTick().getGameTimeDeltaPartialTick(false), true,
                         2);
@@ -282,7 +282,7 @@ public class ClientEvents {
             if (firstPerson && player instanceof LivingEntity living) {
                 MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers()
                         .bufferSource();
-                Vec3 cameraPos = event.getCamera().getPosition();
+                Vec3 cameraPos = event.getCamera().position();
                 RaygunRenderHelper.renderRaysFor(living, cameraPos, event.getPoseStack(),
                         multibuffersource$buffersource, event.getPartialTick().getGameTimeDeltaPartialTick(false), true,
                         1);

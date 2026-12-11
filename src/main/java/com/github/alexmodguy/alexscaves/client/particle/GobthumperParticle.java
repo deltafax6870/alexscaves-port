@@ -91,7 +91,7 @@ public class GobthumperParticle extends TextureSheetParticle {
     }
 
     private void renderSignal(VertexConsumer consumer, Camera camera, float partialTicks, Consumer<Quaternionf> rots) {
-        Vec3 vec3 = camera.getPosition();
+        Vec3 vec3 = camera.position();
         float f = (float) (Mth.lerp(partialTicks, this.xo, this.x) - vec3.x());
         float f1 = (float) (Mth.lerp(partialTicks, this.yo, this.y) - vec3.y());
         float f2 = (float) (Mth.lerp(partialTicks, this.zo, this.z) - vec3.z());

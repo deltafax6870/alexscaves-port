@@ -43,7 +43,7 @@ public class AmbersolBlockRenderer<T extends AmbersolBlockEntity> implements Blo
             List<BlockPos> sortedPoses = new ArrayList<BlockPos>(allOnScreen.keySet());
             Collections.sort(sortedPoses, (blockPos1, blockPos2) -> sortBlockPos(camera, blockPos1, blockPos2));
             poseStack.pushPose();
-            Vec3 cameraPos = camera.getPosition();
+            Vec3 cameraPos = camera.position();
             poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
             MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
             for (BlockPos pos : sortedPoses) {
@@ -59,8 +59,8 @@ public class AmbersolBlockRenderer<T extends AmbersolBlockEntity> implements Blo
     }
 
     private static int sortBlockPos(Camera camera, BlockPos blockPos1, BlockPos blockPos2) {
-        double d1 = camera.getPosition().distanceTo(Vec3.atCenterOf(blockPos1));
-        double d2 = camera.getPosition().distanceTo(Vec3.atCenterOf(blockPos2));
+        double d1 = camera.position().distanceTo(Vec3.atCenterOf(blockPos1));
+        double d2 = camera.position().distanceTo(Vec3.atCenterOf(blockPos2));
         return Double.compare(d2, d1);
     }
 

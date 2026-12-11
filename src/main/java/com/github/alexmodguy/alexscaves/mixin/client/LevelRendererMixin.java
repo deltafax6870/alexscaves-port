@@ -123,7 +123,7 @@ public abstract class LevelRendererMixin {
                 if (this.minecraft.level.effects().skyType() == DimensionSpecialEffects.SkyType.END) {
                     this.renderEndSky(poseStack);
                 } else if (this.minecraft.level.effects().skyType() == DimensionSpecialEffects.SkyType.NORMAL) {
-                    Vec3 vec3 = this.level.getSkyColor(this.minecraft.gameRenderer.getMainCamera().getPosition(),
+                    Vec3 vec3 = this.level.getSkyColor(this.minecraft.gameRenderer.getMainCamera().position(),
                             partialTick);
                     // AC CODE START
                     vec3 = ClientProxy.processSkyColor(vec3, partialTick);

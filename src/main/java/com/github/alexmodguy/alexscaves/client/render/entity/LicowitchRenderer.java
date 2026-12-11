@@ -59,7 +59,7 @@ public class LicowitchRenderer extends MobRenderer<LicowitchEntity, LicowitchMod
             Vec3 to = licowitch.getTeleportingToPos();
             float progress = licowitch.getTeleportingProgress(partialTick);
             if (to != null && progress > 0) {
-                Vec3 cameraPos = camera.getPosition();
+                Vec3 cameraPos = camera.position();
                 float scale = 0.9375F;
                 float bodyYaw = licowitch.yBodyRotO + (licowitch.yBodyRot - licowitch.yBodyRotO) * partialTick;
                 float headYaw = Mth.rotLerp(partialTick, licowitch.yHeadRotO, licowitch.yHeadRot);

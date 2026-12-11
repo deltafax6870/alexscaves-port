@@ -50,7 +50,7 @@ public class ProtonParticle extends MagneticOrbitParticle {
 
     public void render(VertexConsumer vertexConsumer, Camera camera, float partialTick) {
         super.render(vertexConsumer, camera, partialTick);
-        Vec3 vec3 = camera.getPosition();
+        Vec3 vec3 = camera.position();
         float f = (float) (Mth.lerp((double) partialTick, this.xo, this.x) - vec3.x());
         float f1 = (float) (Mth.lerp((double) partialTick, this.yo, this.y) - vec3.y());
         float f2 = (float) (Mth.lerp((double) partialTick, this.zo, this.z) - vec3.z());

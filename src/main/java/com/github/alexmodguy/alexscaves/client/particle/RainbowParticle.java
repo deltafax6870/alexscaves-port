@@ -80,7 +80,7 @@ public class RainbowParticle extends Particle {
     public void render(VertexConsumer consumer, Camera camera, float partialTick) {
         MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
         VertexConsumer vertexconsumer = multibuffersource$buffersource.getBuffer(RAINBOW_RENDER_TYPE);
-        Vec3 cameraPos = camera.getPosition();
+        Vec3 cameraPos = camera.position();
         PoseStack posestack = new PoseStack();
         posestack.pushPose();
         posestack.translate(origin.x - cameraPos.x, origin.y - cameraPos.y, origin.z - cameraPos.z);

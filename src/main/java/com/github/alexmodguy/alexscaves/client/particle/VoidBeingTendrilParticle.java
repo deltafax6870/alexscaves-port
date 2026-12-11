@@ -105,7 +105,7 @@ public class VoidBeingTendrilParticle extends Particle {
 
 
     public void render(VertexConsumer vertexConsumer, Camera camera, float partialTick) {
-        Vec3 cameraPos = camera.getPosition();
+        Vec3 cameraPos = camera.position();
         double x = (float) (Mth.lerp((double) partialTick, this.xo, this.x));
         double y = (float) (Mth.lerp((double) partialTick, this.yo, this.y));
         double z = (float) (Mth.lerp((double) partialTick, this.zo, this.z));

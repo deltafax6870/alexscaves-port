@@ -1293,7 +1293,7 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public boolean isFarFromCamera(double x, double y, double z) {
-        return Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(x, y, z) >= 256.0D;
+        return Minecraft.getInstance().gameRenderer.getMainCamera().position().distanceToSqr(x, y, z) >= 256.0D;
     }
 
     public void renderVanillaMapDecoration(MapDecoration mapDecoration, int index) {
