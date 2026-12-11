@@ -29,6 +29,7 @@ public class BigSplashParticle extends Particle implements ACCustomParticleRende
     private static final Identifier TEXTURE_OVERLAY = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/particle/splash_overlay.png");
     private final SplashModel model = new SplashModel();
     private float scale;
+    private float alpha = 1.0F;
     private final int waterColor;
 
     protected BigSplashParticle(ClientLevel level, double x, double y, double z, float scale, int lifetime) {
@@ -49,7 +50,7 @@ public class BigSplashParticle extends Particle implements ACCustomParticleRende
         int k = this.lifetime - this.age;
         if (k < 5) {
             float f = k / 5F;
-            this.setAlpha(f);
+            this.alpha = f;
         } else {
             for (int j = 0; j < scale * 2 + 1; j++) {
                 Vec3 sputterFrom = new Vec3((level.getRandom().nextFloat() - 0.5F) * 0.1F * scale, -0.25F, (level.getRandom().nextFloat() - 0.5F) * 0.1F * scale).add(this.x, this.y, this.z);
