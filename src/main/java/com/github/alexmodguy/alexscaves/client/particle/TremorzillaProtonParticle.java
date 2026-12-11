@@ -94,7 +94,7 @@ public class TremorzillaProtonParticle extends ProtonParticle {
 
         public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             TremorzillaProtonParticle particle = new TremorzillaProtonParticle(worldIn, x, y, z, (int)xSpeed);
-            particle.setColor(0F, 1F, 0F);
+            particle.setCoreColor(0F, 1F, 0F);
             particle.trailR = 0F;
             particle.trailG = 1.0F;
             particle.trailB = 0F;
@@ -106,7 +106,7 @@ public class TremorzillaProtonParticle extends ProtonParticle {
 
         public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             TremorzillaProtonParticle particle = new TremorzillaProtonParticle(worldIn, x, y, z, (int)xSpeed);
-            particle.setColor(0.5F, 0.2F, 1.0F);
+            particle.setCoreColor(0.5F, 0.2F, 1.0F);
             particle.trailR = 0.5F;
             particle.trailG = 0.2F;
             particle.trailB = 1.0F;
@@ -118,7 +118,7 @@ public class TremorzillaProtonParticle extends ProtonParticle {
 
         public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             TremorzillaProtonParticle particle = new TremorzillaProtonParticle(worldIn, x, y, z, (int)xSpeed);
-            particle.setColor(1.0F, 0.85F, 0.15F);
+            particle.setCoreColor(1.0F, 0.85F, 0.15F);
             particle.trailR = 1.0F;
             particle.trailG = 0.85F;
             particle.trailB = 0.15F;
