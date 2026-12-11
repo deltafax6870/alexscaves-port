@@ -132,7 +132,7 @@ public class AmberMonolithBlockEntity extends BlockEntity {
                         continue;
                     }
 
-                    entity.moveTo(d0, (double) blockpos.getY(), d1, level.getRandom().nextFloat() * 360.0F, 0.0F);
+                    entity.snapTo(d0, (double) blockpos.getY(), d1, level.getRandom().nextFloat() * 360.0F, 0.0F);
                     if (entity instanceof Mob) {
                         Mob mob = (Mob) entity;
                         if (level instanceof ServerLevelAccessor serverLevelAccessor && net.neoforged.neoforge.event.EventHooks.checkSpawnPosition(mob, serverLevelAccessor, EntitySpawnReason.CHUNK_GENERATION)) {

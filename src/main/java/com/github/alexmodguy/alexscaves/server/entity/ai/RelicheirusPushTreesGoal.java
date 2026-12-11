@@ -94,7 +94,7 @@ public class RelicheirusPushTreesGoal extends MoveToBlockGoal {
                                     relicheirus.level().setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
                                 }
                                 FallingTreeBlockEntity fallingTree = ACEntityRegistry.FALLING_TREE_BLOCK.get().create(relicheirus.level(), EntitySpawnReason.TRIGGERED);
-                                fallingTree.moveTo(Vec3.atCenterOf(blockPos));
+                                fallingTree.snapTo(Vec3.atCenterOf(blockPos), fallingTree.getYRot(), fallingTree.getXRot());
                                 fallingTree.setAllBlockData(FallingTreeBlockEntity.createTagFromData(allData));
                                 fallingTree.setPlacementCooldown(1);
                                 Vec3 vec3 = Vec3.atCenterOf(blockPos).subtract(relicheirus.position());
