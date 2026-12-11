@@ -1,6 +1,6 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
+import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.client.render.entity.CandicornRenderer;
 import com.github.alexmodguy.alexscaves.client.render.entity.ForsakenRenderer;
@@ -11,7 +11,7 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.util.FastColor;
+
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
@@ -143,7 +143,7 @@ public class CandicornChargeParticle extends TextureSheetParticle {
         float f4 = this.getV0();
         float f5 = this.getV1();
         int j = this.getLightColor(partialTicks);
-        int packedColor = FastColor.ARGB32.color((int)(this.alpha * 255), (int)(this.rCol * 255), (int)(this.gCol * 255), (int)(this.bCol * 255));
+        int packedColor = ARGB.color((int)(this.alpha * 255), (int)(this.rCol * 255), (int)(this.gCol * 255), (int)(this.bCol * 255));
         consumer.addVertex(avector3f[0].x(), avector3f[0].y(), avector3f[0].z()).setUv(f7, f5).setColor(packedColor).setLight(j);
         consumer.addVertex(avector3f[1].x(), avector3f[1].y(), avector3f[1].z()).setUv(f7, f4).setColor(packedColor).setLight(j);
         consumer.addVertex(avector3f[2].x(), avector3f[2].y(), avector3f[2].z()).setUv(f6, f4).setColor(packedColor).setLight(j);

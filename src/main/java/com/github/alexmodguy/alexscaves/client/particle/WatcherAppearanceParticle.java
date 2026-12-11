@@ -1,6 +1,6 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
+import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.WatcherModel;
@@ -19,7 +19,7 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.FastColor;
+
 import net.minecraft.util.Mth;
 
 public class WatcherAppearanceParticle extends Particle {
@@ -46,7 +46,7 @@ public class WatcherAppearanceParticle extends Particle {
         float initalFlip = Math.min(f, 0.1F) / 0.1F;
         float scale = 1;
         float alpha = Mth.clamp(1 - f * f, 0F, 1F);
-        int color = FastColor.ARGB32.colorFromFloat(alpha, 1.0F, 1.0F, 1.0F);
+        int color = ARGB.colorFromFloat(alpha, 1.0F, 1.0F, 1.0F);
         
         PoseStack posestack = new PoseStack();
         posestack.pushPose();

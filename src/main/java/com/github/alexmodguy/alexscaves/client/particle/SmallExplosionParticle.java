@@ -1,11 +1,11 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
+import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.util.FastColor;
+
 
 public class SmallExplosionParticle extends TextureSheetParticle {
 
@@ -25,7 +25,7 @@ public class SmallExplosionParticle extends TextureSheetParticle {
         this.friction = 0.96F;
         float randCol = world.getRandom().nextFloat() * 0.05F;
         this.sprites = sprites;
-        this.setColor(Math.min(FastColor.ARGB32.red(color1) / 255F + randCol, 1), Math.min(1F, FastColor.ARGB32.green(color1) / 255F + randCol), Math.min(1F, FastColor.ARGB32.blue(color1) / 255F + randCol));
+        this.setColor(Math.min(ARGB.red(color1) / 255F + randCol, 1), Math.min(1F, ARGB.green(color1) / 255F + randCol), Math.min(1F, ARGB.blue(color1) / 255F + randCol));
     }
 
     public void setFadeColor(int i){
@@ -256,7 +256,7 @@ public class SmallExplosionParticle extends TextureSheetParticle {
         }
 
         public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
-            SmallExplosionParticle particle = new SmallExplosionParticle(worldIn, x, y, z, 0.0D, 0.0D, 0.0D, spriteSet, true, FastColor.ARGB32.color(255, (int)(255F * xSpeed), (int)(255F * ySpeed), (int)(255F * zSpeed)));
+            SmallExplosionParticle particle = new SmallExplosionParticle(worldIn, x, y, z, 0.0D, 0.0D, 0.0D, spriteSet, true, ARGB.color(255, (int)(255F * xSpeed), (int)(255F * ySpeed), (int)(255F * zSpeed)));
             particle.setSpriteFromAge(spriteSet);
             particle.scale(0.8F);
             particle.setFadeColor(0XFFFFFF);

@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.client.render.misc;
 
+import net.minecraft.util.ARGB;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.item.CaveMapItem;
 import com.github.alexmodguy.alexscaves.server.level.biome.ACBiomeRegistry;
@@ -21,7 +22,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BiomeTags;
-import net.minecraft.util.FastColor;
+
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.biome.Biome;
@@ -89,12 +90,12 @@ public class CaveMapRenderer {
                     int biomeId = mapBiomes[k];
                     Holder<Biome> biome = registry.asHolderIdMap().byId(biomeId);
                     int biomeColor = biome == null ? DefaultMapBackgrounds.DEFAULT.getMapColor(i, j) : biome.is(ACTagRegistry.CAVE_MAP_BORDER_ON) && isBorderBiome(registry, biome, i, j) ? DefaultMapBackgrounds.BORDER.getMapColor(i, j) : getBiomeColor(biome, j, i);
-                    int r = FastColor.ABGR32.red(biomeColor);
-                    int g = FastColor.ABGR32.green(biomeColor);
-                    int b = FastColor.ABGR32.blue(biomeColor);
+                    int r = ARGB.red(ARGB.fromABGR(biomeColor));
+                    int g = ARGB.green(ARGB.fromABGR(biomeColor));
+                    int b = ARGB.blue(ARGB.fromABGR(biomeColor));
                     double edge = Math.sqrt((i - 64) * (i - 64) + (j - 64) * (j - 64)) / 128;
                     int alpha = transparent ? Math.max(255 - (int) (255F * (edge * edge)), 10) : 255;
-                    this.texture.getPixels().setPixelRGBA(j, i, FastColor.ABGR32.color(alpha, b, g, r));
+                    this.texture.getPixels().setPixelRGBA(j, i, ARGB.toABGR(ARGB.color(alpha, r, g, b)));
                 }
             }
         }

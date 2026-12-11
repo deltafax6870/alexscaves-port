@@ -1,11 +1,11 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
+import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.util.FastColor;
+
 import net.minecraft.world.phys.Vec3;
 
 public class GammaroachParticle extends TextureSheetParticle {
@@ -39,7 +39,7 @@ public class GammaroachParticle extends TextureSheetParticle {
         } else {
             int color1 = 0X5CF600;
             float randCol = level.getRandom().nextFloat() * 0.05F;
-            Vec3 targetColor = new Vec3(Math.min(FastColor.ARGB32.red(color1) / 255F + randCol, 1), FastColor.ARGB32.green(color1) / 255F + randCol, FastColor.ARGB32.blue(color1) / 255F + randCol);
+            Vec3 targetColor = new Vec3(Math.min(ARGB.red(color1) / 255F + randCol, 1), ARGB.green(color1) / 255F + randCol, ARGB.blue(color1) / 255F + randCol);
             this.rCol += (targetColor.x - rCol) * 0.1F;
             this.gCol += (targetColor.y - gCol) * 0.1F;
             this.bCol += (targetColor.z - bCol) * 0.1F;
