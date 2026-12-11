@@ -486,10 +486,10 @@ public class SpelunkeryTableScreen extends AbstractContainerScreen<SpelunkeryTab
         Collections.shuffle(allWords);
         while (wordLines < maxLines && !allWords.isEmpty()) {
             MutableComponent component = Component.literal(allWords.remove(0));
-            int maxWordWidth = component.getString().length() * letterWidth;
+            int maxWordWidth = component.getString().orElse("").length() * letterWidth;
             while (wordLineWidth + maxWordWidth + 30 < maxWidth && !allWords.isEmpty()) {
                 component = Component.literal(allWords.remove(0).toUpperCase());
-                maxWordWidth = component.getString().length() * letterWidth;
+                maxWordWidth = component.getString().orElse("").length() * letterWidth;
                 SpelunkeryTableWordButton tableWordButton = new SpelunkeryTableWordButton(this, this.font,
                         25 + wordLineWidth, 25 + 12 * wordLines, maxWordWidth, 12, component.withStyle(Style.EMPTY));
                 this.addWordWidget(tableWordButton);

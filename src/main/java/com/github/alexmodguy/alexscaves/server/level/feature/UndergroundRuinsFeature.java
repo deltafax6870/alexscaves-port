@@ -78,7 +78,7 @@ public class UndergroundRuinsFeature extends Feature<UndergroundRuinsFeatureConf
         BlockPos blockpos2 = structuretemplate.getZeroPositionWithTransform(blockpos1, Mirror.NONE, rotation);
         if (structuretemplate.placeInWorld(level, blockpos2, blockpos2, structureplacesettings, randomsource, 18)) {
             for (StructureTemplate.StructureBlockInfo structuretemplate$structureblockinfo : StructureTemplate.processBlockInfos(level, blockpos2, blockpos2, structureplacesettings, getDataMarkers(structuretemplate, blockpos2, rotation, false))) {
-                String marker = structuretemplate$structureblockinfo.nbt().getString("metadata");
+                String marker = structuretemplate$structureblockinfo.nbt().getString("metadata").orElse("");
                 if (marker.equals("loot_chest")) {
                     level.setBlock(structuretemplate$structureblockinfo.pos(), Blocks.CAVE_AIR.defaultBlockState(), 3);
                     if (level.getBlockEntity(structuretemplate$structureblockinfo.pos().below()) instanceof RandomizableContainerBlockEntity container) {
@@ -125,7 +125,7 @@ public class UndergroundRuinsFeature extends Feature<UndergroundRuinsFeatureConf
 
         for (StructureTemplate.StructureBlockInfo structuretemplate$structureblockinfo : list) {
             if (structuretemplate$structureblockinfo.nbt() != null) {
-                StructureMode structuremode = StructureMode.valueOf(structuretemplate$structureblockinfo.nbt().getString("mode"));
+                StructureMode structuremode = StructureMode.valueOf(structuretemplate$structureblockinfo.nbt().getString("mode").orElse(""));
                 if (structuremode == StructureMode.DATA) {
                     list1.add(structuretemplate$structureblockinfo);
                 }

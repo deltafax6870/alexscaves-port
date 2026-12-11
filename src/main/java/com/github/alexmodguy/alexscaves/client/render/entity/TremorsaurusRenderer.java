@@ -26,7 +26,7 @@ public class TremorsaurusRenderer extends MobRenderer<TremorsaurusEntity, Tremor
     }
 
     public Identifier getTextureLocation(TremorsaurusEntity entity) {
-        return entity.hasCustomName() && "princess".equalsIgnoreCase(entity.getName().getString()) ? TEXTURE_PRINCESS : entity.getAltSkin() == 1 ? TEXTURE_RETRO : entity.getAltSkin() == 2 ? TEXTURE_TECTONIC : TEXTURE;
+        return entity.hasCustomName() && "princess".equalsIgnoreCase(entity.getName().getString().orElse("")) ? TEXTURE_PRINCESS : entity.getAltSkin() == 1 ? TEXTURE_RETRO : entity.getAltSkin() == 2 ? TEXTURE_TECTONIC : TEXTURE;
     }
 
 

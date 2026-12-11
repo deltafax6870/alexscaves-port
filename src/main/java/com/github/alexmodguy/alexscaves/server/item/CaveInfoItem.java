@@ -42,7 +42,7 @@ public class CaveInfoItem extends Item {
 
     public static int getBiomeColorOf(Level level, ItemStack stack, boolean darken) {
         CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
-        if (customData != null && customData.copyTag().getBoolean("Rainbow")) {
+        if (customData != null && customData.copyTag().getBoolean("Rainbow").orElse(false)) {
             float hue = (System.currentTimeMillis() % 4000) / 4000f;
             int rainbow = Color.HSBtoRGB(hue, 1f, 0.8f);
             return rainbow;
@@ -86,7 +86,7 @@ public class CaveInfoItem extends Item {
             CaveBookProgress progress = CaveBookProgress.getCaveBookProgress(player);
             if(progress.unlockNextFor(biomeStr)){
                 player.swing(hand);
-                if(!level.isClientSide){
+                if(!level.isClientSide()){
                     CaveBookProgress.saveCaveBookProgress(progress, player);
                     CaveBookProgress.Subcategory subcategory = progress.getLastUnlockedCategory(biomeStr);
                     Component biomeTitle = Component.translatable("biome." + biomeResourceKey.location().toString().replace(":", "."));
@@ -140,7 +140,7 @@ public class CaveInfoItem extends Item {
         CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
         if (customData != null) {
             CompoundTag tag = customData.copyTag();
-            String s = tag.getString("CaveBiome");
+            String s = tag.getString("CaveBiome").orElse("");
             return s == null || s.isEmpty() ? null : ResourceKey.create(Registries.BIOME, Identifier.parse(s));
         }
         return null;

@@ -67,7 +67,7 @@ public class MetalBarrelBlockEntity extends RandomizableContainerBlockEntity {
     protected void loadAdditional(CompoundTag p_155055_, HolderLookup.Provider registries) {
         super.loadAdditional(p_155055_, registries);
         if (p_155055_.contains("CustomName", 8)) {
-            this.customName = Component.Serializer.fromJson(p_155055_.getString("CustomName"), registries);
+            this.customName = Component.Serializer.fromJson(p_155055_.getString("CustomName").orElse(""), registries);
         }
         this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
         if (!this.tryLoadLootTable(p_155055_)) {
@@ -140,6 +140,6 @@ public class MetalBarrelBlockEntity extends RandomizableContainerBlockEntity {
         double d0 = (double) this.worldPosition.getX() + 0.5D + (double) vec3i.getX() / 2.0D;
         double d1 = (double) this.worldPosition.getY() + 0.5D + (double) vec3i.getY() / 2.0D;
         double d2 = (double) this.worldPosition.getZ() + 0.5D + (double) vec3i.getZ() / 2.0D;
-        this.level.playSound((Player) null, d0, d1, d2, p_58602_, SoundSource.BLOCKS, 0.5F, this.level.random.nextFloat() * 0.1F + 0.9F);
+        this.level.playSound((Player) null, d0, d1, d2, p_58602_, SoundSource.BLOCKS, 0.5F, this.level.getRandom().nextFloat() * 0.1F + 0.9F);
     }
 }

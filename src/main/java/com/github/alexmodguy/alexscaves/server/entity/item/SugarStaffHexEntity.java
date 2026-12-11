@@ -69,7 +69,7 @@ public class SugarStaffHexEntity extends Entity {
         } else {
             this.discard();
         }
-        if (level().isClientSide) {
+        if (level().isClientSide()) {
             if(despawnsIn < 5){
                 for(int i = 0; i < 8 + random.nextInt(8); i++){
                     this.level().addParticle(ACParticleRegistry.PURPLE_WITCH_EXPLOSION.get(), this.getRandomX(0.45F), this.getRandomY(), this.getRandomZ(0.45F), 0,0,0);
@@ -107,9 +107,9 @@ public class SugarStaffHexEntity extends Entity {
     @Override
     protected void readAdditionalSaveData(CompoundTag compoundTag) {
         if (compoundTag.contains("DespawnsIn")) {
-            this.despawnsIn = compoundTag.getInt("DespawnsIn");
+            this.despawnsIn = compoundTag.getInt("DespawnsIn").orElse(0);
         }
-        this.setLifespan(compoundTag.getInt("Lifespan"));
+        this.setLifespan(compoundTag.getInt("Lifespan").orElse(0));
         if (compoundTag.hasUUID("Owner")) {
             this.ownerUUID = compoundTag.getUUID("Owner");
         }

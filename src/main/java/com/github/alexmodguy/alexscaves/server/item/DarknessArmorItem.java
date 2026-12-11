@@ -38,7 +38,7 @@ public class DarknessArmorItem extends Item implements CustomArmorPostRender, Ke
         if (customData == null) {
             return true;
         }
-        return customData.copyTag().getBoolean("CanCharge");
+        return customData.copyTag().getBoolean("CanCharge").orElse(false);
     }
 
     public static boolean hasMeter(Player player) {
@@ -52,7 +52,7 @@ public class DarknessArmorItem extends Item implements CustomArmorPostRender, Ke
         if (customData == null) {
             return 0.0F;
         }
-        return customData.copyTag().getInt("CloakCharge") / (float) AlexsCaves.COMMON_CONFIG.darknessCloakChargeTime.get();
+        return customData.copyTag().getInt("CloakCharge").orElse(0) / (float) AlexsCaves.COMMON_CONFIG.darknessCloakChargeTime.get();
     }
 
     @SuppressWarnings("removal")
@@ -71,18 +71,18 @@ public class DarknessArmorItem extends Item implements CustomArmorPostRender, Ke
 
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         boolean modified = false;
-        int charge = tag.getInt("CloakCharge");
+        int charge = tag.getInt("CloakCharge").orElse(0);
         if (charge < AlexsCaves.COMMON_CONFIG.darknessCloakChargeTime.get() && canChargeUp(stack)) {
             tag.putInt("CloakCharge", charge + 1);
             modified = true;
         }
-        long lastLightTimestamp = tag.getLong("LastLightTimestamp");
+        long lastLightTimestamp = tag.getLong("LastLightTimestamp").orElse(0L);
         if (lastLightTimestamp <= 0 || level.getGameTime() - lastLightTimestamp > 10) {
             tag.putLong("LastLightTimestamp", level.getGameTime());
             tag.putBoolean("CanCharge", canChargeUp(living, true));
             modified = true;
         }
-        if (entity instanceof Player player && tag.getLong("LastEquipMessageTime") <= 0) {
+        if (entity instanceof Player player && tag.getLong("LastEquipMessageTime").orElse(0L) <= 0) {
             tag.putLong("LastEquipMessageTime", level.getGameTime());
             player.displayClientMessage(Component.translatable("item.alexscaves.cloak_of_darkness.equip"), true);
             modified = true;
@@ -115,7 +115,7 @@ public class DarknessArmorItem extends Item implements CustomArmorPostRender, Ke
             itemStack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
             living.addEffect(new MobEffectInstance(ACEffectRegistry.DARKNESS_INCARNATE,
                     AlexsCaves.COMMON_CONFIG.darknessCloakFlightTime.get(), 0, false, false, false));
-        } else if (wearer instanceof Player player && !wearer.level().isClientSide) {
+        } else if (wearer instanceof Player player && !wearer.level().isClientSide()) {
             player.displayClientMessage(Component.translatable("item.alexscaves.cloak_of_darkness.requires_darkness"), true);
         }
     }

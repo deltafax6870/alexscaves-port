@@ -34,7 +34,7 @@ public class LicowitchTowerStructurePiece extends UndergroundTemplateStructurePi
 
     public LicowitchTowerStructurePiece(StructureTemplateManager manager, CompoundTag tag) {
         super(ACStructurePieceRegistry.LICOWITCH_TOWER.get(), tag, manager, (x) -> {
-            return makeSettings(Rotation.valueOf(tag.getString("Rotation")));
+            return makeSettings(Rotation.valueOf(tag.getString("Rotation").orElse("")));
         });
     }
 

@@ -50,7 +50,7 @@ public class CaveMapItem extends Item implements UpdatesStackTags {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
         if (!isLoading(itemstack) && !isFilled(itemstack)) {
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 CompoundTag tag = getOrCreateCustomTag(itemstack);
                 UUID uuid;
                 if (!tag.contains("MapUUID")) {
@@ -92,18 +92,18 @@ public class CaveMapItem extends Item implements UpdatesStackTags {
 
     public static boolean isLoading(ItemStack stack) {
         CompoundTag tag = getCustomTag(stack);
-        return tag != null && tag.getBoolean("Loading");
+        return tag != null && tag.getBoolean("Loading").orElse(false);
     }
 
     public static boolean isFilled(ItemStack stack) {
         CompoundTag tag = getCustomTag(stack);
-        return tag != null && tag.getBoolean("Filled");
+        return tag != null && tag.getBoolean("Filled").orElse(false);
     }
 
     public static BlockPos getBiomeBlockPos(ItemStack stack) {
         CompoundTag tag = getCustomTag(stack);
         if (tag != null) {
-            return new BlockPos(tag.getInt("BiomeX"), tag.getInt("BiomeY"), tag.getInt("BiomeZ"));
+            return new BlockPos(tag.getInt("BiomeX").orElse(0), tag.getInt("BiomeY").orElse(0), tag.getInt("BiomeZ").orElse(0));
         }
         return BlockPos.ZERO;
     }
@@ -146,8 +146,8 @@ public class CaveMapItem extends Item implements UpdatesStackTags {
             ListTag listTag = tag.getList("MapBiomeList", 10);
             Map<Byte, Integer> integerByteMap = new HashMap<>();
             for (int i = 0; i < listTag.size(); ++i) {
-                CompoundTag innerTag = listTag.getCompound(i);
-                integerByteMap.put(innerTag.getByte("BiomeHash"), innerTag.getInt("BiomeID"));
+                CompoundTag innerTag = listTag.getCompound(i).orElseGet(CompoundTag::new);
+                integerByteMap.put(innerTag.getByte("BiomeHash").orElse((byte) 0), innerTag.getInt("BiomeID").orElse(0));
             }
             byte[] byteArray = tag.getByteArray("MapBiomes");
             int[] intArray = new int[128 * 128];
@@ -165,7 +165,7 @@ public class CaveMapItem extends Item implements UpdatesStackTags {
     public static long getSeed(ItemStack stack) {
         CompoundTag tag = getCustomTag(stack);
         if (tag != null) {
-            return tag.getLong("RandomSeed");
+            return tag.getLong("RandomSeed").orElse(0L);
         }
         return 0;
     }
@@ -183,7 +183,7 @@ public class CaveMapItem extends Item implements UpdatesStackTags {
     public static ResourceKey<Biome> getBiomeTarget(ItemStack stack) {
         CompoundTag tag = getCustomTag(stack);
         if (tag != null) {
-            String s = tag.getString("BiomeTargetResourceKey");
+            String s = tag.getString("BiomeTargetResourceKey").orElse("");
             return s == null || s.isEmpty() ? null : ResourceKey.create(Registries.BIOME, Identifier.parse(s));
         }
         return null;

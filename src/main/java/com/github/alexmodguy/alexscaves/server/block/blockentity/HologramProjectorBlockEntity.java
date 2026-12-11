@@ -59,7 +59,7 @@ public class HologramProjectorBlockEntity extends BlockEntity {
                 entity.prevDisplayUUID = entity.displayUUID;
                 entity.markUpdated();
             }
-            if (!entity.isRemoved() && level.isClientSide) {
+            if (!entity.isRemoved() && level.isClientSide()) {
                 AlexsCaves.PROXY.playWorldSound(entity, (byte) 3);
             }
         }
@@ -87,13 +87,13 @@ public class HologramProjectorBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         if (tag.contains("EntityType")) {
-            String str = tag.getString("EntityType");
+            String str = tag.getString("EntityType").orElse("");
             this.entityType = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str));
         }
         if (tag.contains("EntityTag")) {
-            this.entityTag = tag.getCompound("EntityTag");
+            this.entityTag = tag.getCompound("EntityTag").orElseGet(CompoundTag::new);
         }
-        this.rotation = tag.getFloat("Rotation");
+        this.rotation = tag.getFloat("Rotation").orElse(0.0F);
         if (tag.contains("LastPlayerUUID")) {
             this.lastPlayerUUID = tag.getUUID("LastPlayerUUID");
         }
@@ -128,11 +128,11 @@ public class HologramProjectorBlockEntity extends BlockEntity {
     @Override
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
         if (tag.contains("EntityType")) {
-            String str = tag.getString("EntityType");
+            String str = tag.getString("EntityType").orElse("");
             this.entityType = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str));
         }
-        this.entityTag = tag.getCompound("EntityTag");
-        this.rotation = tag.getFloat("Rotation");
+        this.entityTag = tag.getCompound("EntityTag").orElseGet(CompoundTag::new);
+        this.rotation = tag.getFloat("Rotation").orElse(0.0F);
         if (tag.contains("LastPlayerUUID")) {
             this.lastPlayerUUID = tag.getUUID("LastPlayerUUID");
         }

@@ -352,7 +352,7 @@ public class ClientEvents {
         if (!(event.getEntity() instanceof LivingEntity entity)) {
             return;
         }
-        if (!entity.level().isClientSide) {
+        if (!entity.level().isClientSide()) {
             return;
         }
         if (entity.hasEffect(ACEffectRegistry.DARKNESS_INCARNATE) && entity.isAlive()) {
@@ -1193,16 +1193,16 @@ public class ClientEvents {
             BlockPos.MutableBlockPos trySpawnParticleBlockPos = new BlockPos.MutableBlockPos();
             int dist = 16;
             for (int particles = 0; particles < 100; ++particles) {
-                int i = cameraBlockPos.getX() + level.random.nextInt(dist) - level.random.nextInt(dist);
-                int j = cameraBlockPos.getY() + level.random.nextInt(dist) - level.random.nextInt(dist);
-                int k = cameraBlockPos.getZ() + level.random.nextInt(dist) - level.random.nextInt(dist);
+                int i = cameraBlockPos.getX() + level.getRandom().nextInt(dist) - level.getRandom().nextInt(dist);
+                int j = cameraBlockPos.getY() + level.getRandom().nextInt(dist) - level.getRandom().nextInt(dist);
+                int k = cameraBlockPos.getZ() + level.getRandom().nextInt(dist) - level.getRandom().nextInt(dist);
                 trySpawnParticleBlockPos.set(i, j, k);
                 BlockState blockstate = level.getBlockState(trySpawnParticleBlockPos);
                 if (!blockstate.isCollisionShapeFullBlock(level, trySpawnParticleBlockPos)) {
                     level.addParticle(ParticleTypes.ASH,
-                            (double) trySpawnParticleBlockPos.getX() + level.random.nextDouble(),
-                            (double) trySpawnParticleBlockPos.getY() + level.random.nextDouble(),
-                            (double) trySpawnParticleBlockPos.getZ() + level.random.nextDouble(), 0.0D, 0.0D, 0.0D);
+                            (double) trySpawnParticleBlockPos.getX() + level.getRandom().nextDouble(),
+                            (double) trySpawnParticleBlockPos.getY() + level.getRandom().nextDouble(),
+                            (double) trySpawnParticleBlockPos.getZ() + level.getRandom().nextDouble(), 0.0D, 0.0D, 0.0D);
                 }
             }
         }

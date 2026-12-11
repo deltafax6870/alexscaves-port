@@ -42,7 +42,7 @@ public abstract class UndergroundTemplateStructurePiece extends TemplateStructur
 
     public UndergroundTemplateStructurePiece(StructurePieceType structurePieceType, CompoundTag compoundTag, StructureTemplateManager structureTemplateManager, Function<Identifier, StructurePlaceSettings> function) {
         super(structurePieceType, compoundTag, structureTemplateManager, function);
-        this.placedInCaveFlag = compoundTag.getBoolean("PlacedInCave");
+        this.placedInCaveFlag = compoundTag.getBoolean("PlacedInCave").orElse(false);
     }
 
     @Override

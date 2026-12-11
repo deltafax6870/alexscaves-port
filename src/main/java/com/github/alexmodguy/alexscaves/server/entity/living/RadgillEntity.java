@@ -130,7 +130,7 @@ public class RadgillEntity extends WaterAnimal implements Bucketable {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setFromBucket(compound.getBoolean("FromBucket"));
+        this.setFromBucket(compound.getBoolean("FromBucket").orElse(false));
     }
 
     protected int calculateFallDamage(float f, float f1) {
@@ -215,11 +215,11 @@ public class RadgillEntity extends WaterAnimal implements Bucketable {
                 this.saveToBucketTag(itemstack1);
                 ItemStack itemstack2 = ItemUtils.createFilledResult(itemstack, player, itemstack1, false);
                 player.setItemInHand(hand, itemstack2);
-                if (!level().isClientSide) {
+                if (!level().isClientSide()) {
                     CriteriaTriggers.FILLED_BUCKET.trigger((ServerPlayer) player, itemstack1);
                 }
                 this.discard();
-                return InteractionResult.sidedSuccess(this.level().isClientSide);
+                return InteractionResult.sidedSuccess(this.level().isClientSide());
             }
         }
         return type;
@@ -240,7 +240,7 @@ public class RadgillEntity extends WaterAnimal implements Bucketable {
     @Override
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         if (compound.contains("FishBucketTag")) {
-            this.readAdditionalSaveData(compound.getCompound("FishBucketTag"));
+            this.readAdditionalSaveData(compound.getCompound("FishBucketTag").orElseGet(CompoundTag::new));
         }
         this.setAirSupply(2000);
     }

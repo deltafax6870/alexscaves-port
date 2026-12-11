@@ -54,7 +54,7 @@ public class AlexsCavesBoatEntity extends Boat implements AlexsCavesBoat {
     @Override
     protected void readAdditionalSaveData(CompoundTag nbt) {
         if (nbt.contains("ACBoatType")) {
-            this.entityData.set(DATA_ID_AC_BOAT_TYPE, AlexsCavesBoat.Type.byName(nbt.getString("ACBoatType")).ordinal());
+            this.entityData.set(DATA_ID_AC_BOAT_TYPE, AlexsCavesBoat.Type.byName(nbt.getString("ACBoatType").orElse("")).ordinal());
         }
     }
 
@@ -70,9 +70,9 @@ public class AlexsCavesBoatEntity extends Boat implements AlexsCavesBoat {
                     }
 
                     this.causeFallDamage(this.fallDistance, 1.0F, this.damageSources().fall());
-                    if (!this.level().isClientSide && !this.isRemoved()) {
+                    if (!this.level().isClientSide() && !this.isRemoved()) {
                         this.kill();
-                        if (this.level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) {
+                        if (this.level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS).orElse(false)) {
                             for (int i = 0; i < 3; ++i) {
                                 this.spawnAtLocation(this.getACBoatType().getPlankSupplier().get());
                             }

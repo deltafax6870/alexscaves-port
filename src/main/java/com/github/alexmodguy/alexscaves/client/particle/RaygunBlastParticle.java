@@ -34,12 +34,12 @@ public class RaygunBlastParticle extends TextureSheetParticle {
         this.hasPhysics = false;
         this.setSize(1.0F, 1.0F);
         this.setColor(1F, 1F, 1F);
-        this.lifetime = world.random.nextInt(20) + 20;
+        this.lifetime = world.getRandom().nextInt(20) + 20;
         this.xo = this.x;
         this.yo = this.y;
         this.zo = this.z;
-        this.randomRot = (float) (Math.PI * 2F * world.random.nextFloat());
-        this.quadSize = 0.2F + world.random.nextFloat() * 0.4F;
+        this.randomRot = (float) (Math.PI * 2F * world.getRandom().nextFloat());
+        this.quadSize = 0.2F + world.getRandom().nextFloat() * 0.4F;
         this.friction = 0F;
     }
 
@@ -142,8 +142,8 @@ public class RaygunBlastParticle extends TextureSheetParticle {
             Direction direction = Direction.from3DDataValue((int)xSpeed);
             RaygunBlastParticle particle = new RaygunBlastParticle(worldIn, x, y, z, direction);
             particle.pickSprite(spriteSet);
-            particle.quadSize = 1.0F + worldIn.random.nextFloat() * 0.5F;
-            particle.lifetime = 60 + worldIn.random.nextInt(20);
+            particle.quadSize = 1.0F + worldIn.getRandom().nextFloat() * 0.5F;
+            particle.lifetime = 60 + worldIn.getRandom().nextInt(20);
             return particle;
         }
     }

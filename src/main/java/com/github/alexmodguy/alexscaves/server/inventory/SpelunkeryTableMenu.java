@@ -217,7 +217,7 @@ public class SpelunkeryTableMenu extends AbstractContainerMenu {
 
     public static void setTutorialComplete(Player player, boolean done) {
         CompoundTag playerData = player.getPersistentData();
-        CompoundTag data = playerData.getCompound(Player.PERSISTED_NBT_TAG);
+        CompoundTag data = playerData.getCompound(Player.PERSISTED_NBT_TAG).orElseGet(CompoundTag::new);
         if (data != null) {
             data.putBoolean(NEEDS_TUTORIAL_IDENTIFIER, done);
             playerData.put(Player.PERSISTED_NBT_TAG, data);
@@ -226,12 +226,12 @@ public class SpelunkeryTableMenu extends AbstractContainerMenu {
 
     public static boolean hasCompletedTutorial(Player player) {
         CompoundTag playerData = player.getPersistentData();
-        CompoundTag data = playerData.getCompound(Player.PERSISTED_NBT_TAG);
-        return data != null && data.getBoolean(NEEDS_TUTORIAL_IDENTIFIER);
+        CompoundTag data = playerData.getCompound(Player.PERSISTED_NBT_TAG).orElseGet(CompoundTag::new);
+        return data != null && data.getBoolean(NEEDS_TUTORIAL_IDENTIFIER).orElse(false);
     }
 
     public void makeStoneParticles(Level level, BlockPos blockPos) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             AlexsCaves.sendMSGToAll(new WorldEventMessage(5, blockPos.getX(), blockPos.getY(), blockPos.getZ()));
         }
     }

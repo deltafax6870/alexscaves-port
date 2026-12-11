@@ -57,7 +57,7 @@ public class SubmarineItem extends Item {
                 if (!level.noCollision(submarine, submarine.getBoundingBox())) {
                     return InteractionResultHolder.fail(itemstack);
                 } else {
-                    if (!level.isClientSide) {
+                    if (!level.isClientSide()) {
                         level.addFreshEntity(submarine);
                         level.gameEvent(player, GameEvent.ENTITY_PLACE, vec31);
                         if (!player.getAbilities().instabuild) {

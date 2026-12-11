@@ -34,7 +34,7 @@ public class AbyssalRuinsStructurePiece extends TemplateStructurePiece {
 
     public AbyssalRuinsStructurePiece(StructureTemplateManager manager, CompoundTag tag) {
         super(ACStructurePieceRegistry.ABYSSAL_RUINS.get(), tag, manager, (x) -> {
-            return makeSettings(Rotation.valueOf(tag.getString("Rotation")));
+            return makeSettings(Rotation.valueOf(tag.getString("Rotation").orElse("")));
         });
     }
 

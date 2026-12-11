@@ -35,10 +35,10 @@ public class VolcanoStructurePiece extends StructurePiece {
 
     public VolcanoStructurePiece(CompoundTag tag) {
         super(ACStructurePieceRegistry.VOLCANO.get(), tag);
-        this.center = new BlockPos(tag.getInt("CPX"), tag.getInt("CPY"), tag.getInt("CPZ"));
-        this.chunkCorner = new BlockPos(tag.getInt("TPX"), tag.getInt("TPY"), tag.getInt("TPZ"));
-        this.volcanoRadius = tag.getInt("Radius");
-        this.volcanoHeight = tag.getInt("Height");
+        this.center = new BlockPos(tag.getInt("CPX").orElse(0), tag.getInt("CPY").orElse(0), tag.getInt("CPZ").orElse(0));
+        this.chunkCorner = new BlockPos(tag.getInt("TPX").orElse(0), tag.getInt("TPY").orElse(0), tag.getInt("TPZ").orElse(0));
+        this.volcanoRadius = tag.getInt("Radius").orElse(0);
+        this.volcanoHeight = tag.getInt("Height").orElse(0);
     }
 
     public VolcanoStructurePiece(StructurePieceSerializationContext structurePieceSerializationContext, CompoundTag tag) {

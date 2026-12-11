@@ -60,7 +60,7 @@ public class GingerbreadManRenderer extends MobRenderer<GingerbreadManEntity, Gi
 
     public Identifier getTextureLocation(GingerbreadManEntity entity) {
         if(entity.hasCustomName()){
-            String name = entity.getName().getString().toLowerCase();
+            String name = entity.getName().getString().orElse("").toLowerCase();
             if(name.contains("alex")){
                 return TEXTURE_ALEX;
             }else if(name.contains("carro")){

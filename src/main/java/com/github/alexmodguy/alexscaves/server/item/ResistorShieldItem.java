@@ -68,7 +68,7 @@ public class ResistorShieldItem extends ShieldItem {
         boolean firstHit = i >= 10 && i <= 12;
         int slamEnchantAmount = ACEnchantmentHelper.getEnchantmentLevel(level, ACEnchantmentRegistry.HEAVY_SLAM, stack);
         float range = 5F;
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             setUseTime(stack, i);
             if(i == 10){
                 living.playSound(ACSoundRegistry.RESITOR_SHIELD_SLAM.get());
@@ -100,7 +100,7 @@ public class ResistorShieldItem extends ShieldItem {
                 }
             }
         }
-        if (i == 10 && !level.isClientSide) {
+        if (i == 10 && !level.isClientSide()) {
             stack.hurtAndBreak(1, living, EquipmentSlot.MAINHAND);
         }
     }
@@ -122,11 +122,11 @@ public class ResistorShieldItem extends ShieldItem {
             tag.putInt("PrevUseTime", 0);
             stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         }
-        if (level.isClientSide) {
+        if (level.isClientSide()) {
             boolean scarlet = isScarlet(stack);
             int switchTime = getSwitchTime(stack);
             CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-            if (tag.getInt("PrevSwitchTime") != tag.getInt("SwitchTime")) {
+            if (tag.getInt("PrevSwitchTime").orElse(0) != tag.getInt("SwitchTime").orElse(0)) {
                 tag.putInt("PrevSwitchTime", getSwitchTime(stack));
                 stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
             }
@@ -162,31 +162,31 @@ public class ResistorShieldItem extends ShieldItem {
 
     public static int getUseTime(ItemStack stack) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        return compoundtag.getInt("UseTime");
+        return compoundtag.getInt("UseTime").orElse(0);
     }
 
     public static float getLerpedUseTime(ItemStack stack, float f) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        float prev = (float) compoundtag.getInt("PrevUseTime");
-        float current = (float) compoundtag.getInt("UseTime");
+        float prev = (float) compoundtag.getInt("PrevUseTime").orElse(0);
+        float current = (float) compoundtag.getInt("UseTime").orElse(0);
         return prev + f * (current - prev);
     }
 
     public static int getSwitchTime(ItemStack stack) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        return compoundtag.getInt("SwitchTime");
+        return compoundtag.getInt("SwitchTime").orElse(0);
     }
 
     public static float getLerpedSwitchTime(ItemStack stack, float f) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        float prev = (float) compoundtag.getInt("PrevSwitchTime");
-        float current = (float) compoundtag.getInt("SwitchTime");
+        float prev = (float) compoundtag.getInt("PrevSwitchTime").orElse(0);
+        float current = (float) compoundtag.getInt("SwitchTime").orElse(0);
         return prev + f * (current - prev);
     }
 
     public static boolean isScarlet(ItemStack stack) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        return compoundtag.getBoolean("Polarity");
+        return compoundtag.getBoolean("Polarity").orElse(false);
     }
 
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {

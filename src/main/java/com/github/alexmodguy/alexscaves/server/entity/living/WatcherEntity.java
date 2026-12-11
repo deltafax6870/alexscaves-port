@@ -176,7 +176,7 @@ public class WatcherEntity extends Monster implements IAnimatedEntity, Possesses
     }
 
     public Entity getPossessedEntity() {
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             UUID id = getPossessedEntityUUID();
             return id == null ? null : ((ServerLevel) level()).getEntity(id);
         } else {
@@ -232,7 +232,7 @@ public class WatcherEntity extends Monster implements IAnimatedEntity, Possesses
         if (possessedEntity instanceof Player) {
             this.yHeadRot = Mth.approachDegrees(this.yHeadRotO, yHeadRot, 3);
         }
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             if (possessedEntity != null && possessedEntity.isAlive()) {
                 double dist = possessedEntity.distanceTo(this);
                 if (this.entityData.get(POSSESSED_ENTITY_ID) != possessedEntity.getId()) {
@@ -308,9 +308,9 @@ public class WatcherEntity extends Monster implements IAnimatedEntity, Possesses
     public boolean canPossessTargetEntity(Entity entity) {
         if (entity instanceof Player player) {
             CompoundTag playerData = player.getPersistentData();
-            CompoundTag data = playerData.getCompound(Player.PERSISTED_NBT_TAG);
+            CompoundTag data = playerData.getCompound(Player.PERSISTED_NBT_TAG).orElseGet(CompoundTag::new);
             if (data != null) {
-                long timeElapsed = level().getGameTime() - data.getLong(LAST_POSSESSED_TIME_IDENTIFIER);
+                long timeElapsed = level().getGameTime() - data.getLong(LAST_POSSESSED_TIME_IDENTIFIER).orElse(0L);
                 return timeElapsed >= AlexsCaves.COMMON_CONFIG.watcherPossessionCooldown.get();
             }
         }
@@ -370,7 +370,7 @@ public class WatcherEntity extends Monster implements IAnimatedEntity, Possesses
 
     public static void setLastPossessedTimeFor(Player player){
         CompoundTag playerData = player.getPersistentData();
-        CompoundTag data = playerData.getCompound(Player.PERSISTED_NBT_TAG);
+        CompoundTag data = playerData.getCompound(Player.PERSISTED_NBT_TAG).orElseGet(CompoundTag::new);
         if (data != null) {
             data.putLong(LAST_POSSESSED_TIME_IDENTIFIER, player.level().getGameTime());
             playerData.put(Player.PERSISTED_NBT_TAG, data);

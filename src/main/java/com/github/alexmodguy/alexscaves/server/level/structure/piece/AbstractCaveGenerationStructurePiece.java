@@ -46,10 +46,10 @@ public abstract class AbstractCaveGenerationStructurePiece extends StructurePiec
 
     public AbstractCaveGenerationStructurePiece(StructurePieceType pieceType, CompoundTag tag) {
         super(pieceType, tag);
-        this.chunkCorner = new BlockPos(tag.getInt("TPX"), tag.getInt("TPY"), tag.getInt("TPZ"));
-        this.holeCenter = new BlockPos(tag.getInt("HCX"), tag.getInt("HCY"), tag.getInt("HCZ"));
-        this.height = tag.getInt("Height");
-        this.radius = tag.getInt("Radius");
+        this.chunkCorner = new BlockPos(tag.getInt("TPX").orElse(0), tag.getInt("TPY").orElse(0), tag.getInt("TPZ").orElse(0));
+        this.holeCenter = new BlockPos(tag.getInt("HCX").orElse(0), tag.getInt("HCY").orElse(0), tag.getInt("HCZ").orElse(0));
+        this.height = tag.getInt("Height").orElse(0);
+        this.radius = tag.getInt("Radius").orElse(0);
     }
 
     private static BoundingBox createBoundingBox(BlockPos origin, int minY, int maxY) {

@@ -132,7 +132,7 @@ public class RaycatEntity extends TamableAnimal implements IComandableMob {
         } else {
             LivingEntity owner = getOwner();
             if (absorbTarget == null) {
-                if (!level().isClientSide) {
+                if (!level().isClientSide()) {
                     Entity closestIrradiated = null;
                     if (owner != null && owner.distanceTo(this) < 20 && owner.hasEffect(ACEffectRegistry.IRRADIATED)) {
                         closestIrradiated = owner;
@@ -171,7 +171,7 @@ public class RaycatEntity extends TamableAnimal implements IComandableMob {
                             }
                         }
                         setAbsorbTargetId(-1);
-                        if (!level().isClientSide) {
+                        if (!level().isClientSide()) {
                             resetAbsorbCooldown();
                         }
                     }
@@ -237,8 +237,8 @@ public class RaycatEntity extends TamableAnimal implements IComandableMob {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setCommand(compound.getInt("Command"));
-        this.setLayTime(compound.getInt("LayTime"));
+        this.setCommand(compound.getInt("Command").orElse(0));
+        this.setLayTime(compound.getInt("LayTime").orElse(0));
     }
 
     public InteractionResult mobInteract(Player player, InteractionHand hand) {

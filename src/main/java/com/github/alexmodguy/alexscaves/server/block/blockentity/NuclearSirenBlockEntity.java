@@ -57,7 +57,7 @@ public class NuclearSirenBlockEntity extends BlockEntity {
         }
         if (powered && !entity.isRemoved()) {
             int j = entity.age % 18;
-            if (level.isClientSide && j >= 9 && j % 3 == 0) {
+            if (level.isClientSide() && j >= 9 && j % 3 == 0) {
                 level.gameEvent(GameEvent.SHRIEK, blockPos, GameEvent.Context.of(state));
                 Vec3 particlesFrom = blockPos.getCenter().add(0, 0.2, 0);
                 for (Direction direction : ACMath.HORIZONTAL_DIRECTIONS) {
@@ -67,7 +67,7 @@ public class NuclearSirenBlockEntity extends BlockEntity {
                 }
             }
         }
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             if (entity.nearestMeltdownFurnace == null || !entity.isTrackedFurnaceCritical()) {
                 entity.nearestMeltdownFurnace = null;
                 boolean flag = false;
@@ -142,9 +142,9 @@ public class NuclearSirenBlockEntity extends BlockEntity {
     @Override
     public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.bombId = tag.getInt("BombID");
+        this.bombId = tag.getInt("BombID").orElse(0);
         if (tag.contains("NearestFurnaceX")) {
-            this.nearestMeltdownFurnace = new BlockPos(tag.getInt("NearestFurnaceX"), tag.getInt("NearestFurnaceY"), tag.getInt("NearestFurnaceZ"));
+            this.nearestMeltdownFurnace = new BlockPos(tag.getInt("NearestFurnaceX").orElse(0), tag.getInt("NearestFurnaceY").orElse(0), tag.getInt("NearestFurnaceZ").orElse(0));
 
         }
     }

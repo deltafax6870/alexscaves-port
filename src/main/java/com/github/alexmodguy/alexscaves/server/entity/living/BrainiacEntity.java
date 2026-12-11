@@ -116,7 +116,7 @@ public class BrainiacEntity extends Monster implements IAnimatedEntity {
         if (this.getLickTicks() <= 0 && shootTongueAmount > 0F) {
             shootTongueAmount--;
         }
-        if (!level().isClientSide && this.hasBarrel()) {
+        if (!level().isClientSide() && this.hasBarrel()) {
             if (this.getAnimation() == ANIMATION_DRINK_BARREL && this.getAnimationTick() >= 60) {
                 this.setHasBarrel(false);
                 this.heal(10);
@@ -140,7 +140,7 @@ public class BrainiacEntity extends Monster implements IAnimatedEntity {
             }
         }
         Entity tongueTarget = this.getTongueTarget();
-        if (level().isClientSide) {
+        if (level().isClientSide()) {
             if (tongueTarget != null && tongueTarget.isAlive()) {
                 lastTongueDistance = this.distanceTo(tongueTarget) - 0.5F;
             }
@@ -216,7 +216,7 @@ public class BrainiacEntity extends Monster implements IAnimatedEntity {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setHasBarrel(compound.getBoolean("HasBarrel"));
+        this.setHasBarrel(compound.getBoolean("HasBarrel").orElse(false));
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {

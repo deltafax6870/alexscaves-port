@@ -35,7 +35,7 @@ public class JellyBeanItem extends PotionItem {
 
     public static int getBeanColor(ItemStack stack) {
         CustomData customData = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
-        if (customData.copyTag().getBoolean("Rainbow")) {
+        if (customData.copyTag().getBoolean("Rainbow").orElse(false)) {
             float hue = (System.currentTimeMillis() % 4000) / 4000f;
             int rainbow = Color.HSBtoRGB(hue, 1f, 0.8f);
             return rainbow;
@@ -108,7 +108,7 @@ public class JellyBeanItem extends PotionItem {
     }
 
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity living) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             PotionContents potionContents = stack.get(DataComponents.POTION_CONTENTS);
             if (potionContents != null) {
                 for (MobEffectInstance mobeffectinstance : potionContents.getAllEffects()) {

@@ -214,7 +214,7 @@ public class MagnetronEntity extends Monster {
         if (!wheelSpinning && Mth.wrapDegrees(wheelRot) != 0) {
             wheelRot = Mth.approachDegrees(wheelRot, 0, 15);
         }
-        if (!this.level().isClientSide && !isFormed()) {
+        if (!this.level().isClientSide() && !isFormed()) {
             LivingEntity target = this.getTarget();
             if (target instanceof Player && target.isAlive() && this.distanceTo(target) < 8) {
                 this.startForming();
@@ -251,7 +251,7 @@ public class MagnetronEntity extends Monster {
         if (!wheelSpinning && rollLeanProgress > 0F) {
             rollLeanProgress--;
         }
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             if (isFormed() && this.isLandNavigator) {
                 switchMoveController(false);
             }
@@ -260,7 +260,7 @@ public class MagnetronEntity extends Monster {
             }
         }
         tickMultipart();
-        if (level().isClientSide) {
+        if (level().isClientSide()) {
             for (int i = 0; i < lightningAnimOffsets.length; i++) {
                 lightningAnimOffsets[i] = new Vec3(random.nextFloat() - 0.5F, random.nextFloat() - 0.5F, random.nextFloat() - 0.5F).scale(0.3F);
             }
@@ -274,7 +274,7 @@ public class MagnetronEntity extends Monster {
         if (!this.isAlive() && shouldDropBlocks()) {
             if (this.isFormed()) {
                 for (MagnetronPartEntity part : allParts) {
-                    if (part.getBlockState() != null && level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
+                    if (part.getBlockState() != null && level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING).orElse(false)) {
                         BlockPos placeAt = part.blockPosition();
                         while (!level().getBlockState(placeAt).isAir() && placeAt.getY() < level().getMaxBuildHeight()) {
                             placeAt = placeAt.above();
@@ -331,12 +331,12 @@ public class MagnetronEntity extends Monster {
 
     @Override
     public void readAdditionalSaveData(CompoundTag compound) {
-        this.setFormed(compound.getBoolean("Formed"));
+        this.setFormed(compound.getBoolean("Formed").orElse(false));
         if (compound.contains("Blockstates", 10)) {
-            this.entityData.set(BLOCKSTATES, compound.getCompound("Blockstates"));
+            this.entityData.set(BLOCKSTATES, compound.getCompound("Blockstates").orElseGet(CompoundTag::new));
         }
         if (compound.contains("BlockPoses", 10)) {
-            this.entityData.set(BLOCK_POSES, compound.getCompound("BlockPoses"));
+            this.entityData.set(BLOCK_POSES, compound.getCompound("BlockPoses").orElseGet(CompoundTag::new));
         }
     }
 
@@ -439,7 +439,7 @@ public class MagnetronEntity extends Monster {
         if (data.contains("BlockData")) {
             ListTag listTag = data.getList("BlockData", 10);
             for (int i = 0; i < listTag.size(); ++i) {
-                CompoundTag innerTag = listTag.getCompound(i);
+                CompoundTag innerTag = listTag.getCompound(i).orElseGet(CompoundTag::new);
                 list.add(NbtUtils.readBlockState(this.level().holderLookup(Registries.BLOCK), innerTag));
             }
         }
@@ -462,7 +462,7 @@ public class MagnetronEntity extends Monster {
         if (data.contains("BlockPos")) {
             ListTag listTag = data.getList("BlockPos", 10);
             for (int i = 0; i < listTag.size(); ++i) {
-                CompoundTag innerTag = listTag.getCompound(i);
+                CompoundTag innerTag = listTag.getCompound(i).orElseGet(CompoundTag::new);
                 NbtUtils.readBlockPos(innerTag, "pos").ifPresent(list::add);
             }
         }
@@ -515,7 +515,7 @@ public class MagnetronEntity extends Monster {
     }
 
     private void startForming() {
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             List<BlockPos> poses = this.findBlocksForTransformation();
             if (poses.size() >= BLOCK_COUNT) {
                 MagnetronPartEntity rightHand = this.allParts[0];
@@ -545,7 +545,7 @@ public class MagnetronEntity extends Monster {
                 if (entity.getBlockState() == null && entity.getStartPosition() != null) {
                     BlockState state = level().getBlockState(entity.getStartPosition());
                     saved.add(state);
-                    if (level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) && !level().isClientSide) {
+                    if (level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING).orElse(false) && !level().isClientSide()) {
                         level().destroyBlock(entity.getStartPosition(), false);
                     }
                 }
@@ -630,7 +630,7 @@ public class MagnetronEntity extends Monster {
                 BlockPos ground = BlockPos.containing(ACMath.getGroundBelowPosition(level(), new Vec3(Mth.floor(center.x + extraX), Mth.floor(center.y + extraY) - 1, Mth.floor(center.z + extraZ))));
                 BlockState state = this.level().getBlockState(ground);
                 if (state.isSolid()) {
-                    if (level().isClientSide) {
+                    if (level().isClientSide()) {
                         level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state), true, center.x + extraX, ground.getY() + extraY, center.z + extraZ, motionX, motionY, motionZ);
                     }
                 }

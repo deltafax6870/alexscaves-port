@@ -90,7 +90,7 @@ public class RebarBlock extends Block implements BucketPickup, LiquidBlockContai
     }
 
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState blockState, boolean forced) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             level.scheduleTick(pos, this, 1);
         }
 

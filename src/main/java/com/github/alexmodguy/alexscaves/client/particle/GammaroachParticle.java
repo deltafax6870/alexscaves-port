@@ -16,10 +16,10 @@ public class GammaroachParticle extends TextureSheetParticle {
         this.yd = 0;
         this.zd = 0;
         this.setSize(0.5F, 0.5F);
-        this.quadSize = 0.2F + world.random.nextFloat() * 0.4F;
-        this.lifetime = 8 + world.random.nextInt(5);
+        this.quadSize = 0.2F + world.getRandom().nextFloat() * 0.4F;
+        this.lifetime = 8 + world.getRandom().nextInt(5);
         this.friction = 0.96F;
-        float randCol = world.random.nextFloat() * 0.05F;
+        float randCol = world.getRandom().nextFloat() * 0.05F;
         this.sprites = sprites;
         this.setColor(randCol * 0.2F + 0.2F, randCol * 0.2F + 0.2F, randCol * 0.2F + 0.2F);
     }
@@ -36,7 +36,7 @@ public class GammaroachParticle extends TextureSheetParticle {
             this.remove();
         } else {
             int color1 = 0X5CF600;
-            float randCol = level.random.nextFloat() * 0.05F;
+            float randCol = level.getRandom().nextFloat() * 0.05F;
             Vec3 targetColor = new Vec3(Math.min(FastColor.ARGB32.red(color1) / 255F + randCol, 1), FastColor.ARGB32.green(color1) / 255F + randCol, FastColor.ARGB32.blue(color1) / 255F + randCol);
             this.rCol += (targetColor.x - rCol) * 0.1F;
             this.gCol += (targetColor.y - gCol) * 0.1F;

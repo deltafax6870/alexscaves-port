@@ -136,8 +136,8 @@ public class NucleeperEntity extends Monster implements ActivatesSirens, Powerab
 
     public void readAdditionalSaveData(CompoundTag compoundTag) {
         super.readAdditionalSaveData(compoundTag);
-        this.setCharged(compoundTag.getBoolean("Charged"));
-        this.setCloseTime(compoundTag.getInt("CloseTime"));
+        this.setCharged(compoundTag.getBoolean("Charged").orElse(false));
+        this.setCloseTime(compoundTag.getInt("CloseTime").orElse(0));
     }
 
     public void thunderHit(ServerLevel serverLevel, LightningBolt lightningBolt) {
@@ -150,12 +150,12 @@ public class NucleeperEntity extends Monster implements ActivatesSirens, Powerab
         if (itemstack.is(ItemTags.CREEPER_IGNITERS)) {
             SoundEvent soundevent = itemstack.is(Items.FIRE_CHARGE) ? SoundEvents.FIRECHARGE_USE : SoundEvents.FLINTANDSTEEL_USE;
             this.level().playSound(player, this.getX(), this.getY(), this.getZ(), soundevent, this.getSoundSource(), 1.0F, this.random.nextFloat() * 0.4F + 0.8F);
-            if (!this.level().isClientSide) {
+            if (!this.level().isClientSide()) {
                 this.setTriggered(true);
                 itemstack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             }
 
-            return InteractionResult.sidedSuccess(this.level().isClientSide);
+            return InteractionResult.sidedSuccess(this.level().isClientSide());
         } else {
             return super.mobInteract(player, hand);
         }
@@ -174,7 +174,7 @@ public class NucleeperEntity extends Monster implements ActivatesSirens, Powerab
         if (!this.isExploding() && explodeProgress > 0F) {
             explodeProgress--;
         }
-        if (this.isTriggered() && !level().isClientSide) {
+        if (this.isTriggered() && !level().isClientSide()) {
             if (this.catScareTime > 0 && !this.isExploding()) {
                 if (time > 0) {
                     this.setCloseTime(time - 1);
@@ -200,7 +200,7 @@ public class NucleeperEntity extends Monster implements ActivatesSirens, Powerab
         }
         if (this.isExploding() && explodeProgress >= 5F) {
             this.discard();
-            if (!this.level().isClientSide && !spawnedExplosion) {
+            if (!this.level().isClientSide() && !spawnedExplosion) {
                 this.explode();
                 spawnedExplosion = true;
             }
@@ -230,7 +230,7 @@ public class NucleeperEntity extends Monster implements ActivatesSirens, Powerab
         NuclearExplosionEntity explosion = ACEntityRegistry.NUCLEAR_EXPLOSION.get().create(level());
         explosion.copyPosition(this);
         explosion.setSize(isCharged() ? 1.75F : 1F);
-        if(!level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)){
+        if(!level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING).orElse(false)){
             explosion.setNoGriefing(true);
         }
         level().addFreshEntity(explosion);

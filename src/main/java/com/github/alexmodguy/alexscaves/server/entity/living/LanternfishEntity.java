@@ -133,7 +133,7 @@ public class LanternfishEntity extends WaterAnimal implements Bucketable {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setFromBucket(compound.getBoolean("FromBucket"));
+        this.setFromBucket(compound.getBoolean("FromBucket").orElse(false));
     }
 
     @Override
@@ -206,7 +206,7 @@ public class LanternfishEntity extends WaterAnimal implements Bucketable {
     @Override
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         if (compound.contains("FishBucketTag")) {
-            this.readAdditionalSaveData(compound.getCompound("FishBucketTag"));
+            this.readAdditionalSaveData(compound.getCompound("FishBucketTag").orElseGet(CompoundTag::new));
         }
         this.setAirSupply(2000);
     }

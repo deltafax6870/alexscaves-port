@@ -185,7 +185,7 @@ public class GingerbreadManEntity extends Monster implements IAnimatedEntity, ID
         if (!isCarryingItem() && carryItemProgress > 0F) {
             carryItemProgress--;
         }
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             if (isStillEnough() && !isCarryingItem() && random.nextInt(150) == 0 && this.getAnimation() == NO_ANIMATION && !this.isDancing()) {
                 if (random.nextInt(3) == 0 && sitFor == 0) {
                     sitFor = 100 + random.nextInt(80);
@@ -447,15 +447,15 @@ public class GingerbreadManEntity extends Monster implements IAnimatedEntity, ID
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setVariant(compound.getInt("Variant"));
-        this.setCarryingItem(compound.getBoolean("CarryingItem"));
-        this.setOvenSpawned(compound.getBoolean("OvenSpawned"));
-        this.setGingerbreadTeamColor(compound.getInt("GingerbreadTeamColor"));
-        this.despawnFromOvenCooldown = compound.getInt("OvenDespawnCooldown");
-        this.setLostLimb(true, false, compound.getBoolean("LostLeftLeg"));
-        this.setLostLimb(false, false, compound.getBoolean("LostRightLeg"));
-        this.setLostLimb(true, true, compound.getBoolean("LostLeftArm"));
-        this.setLostLimb(false, true, compound.getBoolean("LostRightArm"));
+        this.setVariant(compound.getInt("Variant").orElse(0));
+        this.setCarryingItem(compound.getBoolean("CarryingItem").orElse(false));
+        this.setOvenSpawned(compound.getBoolean("OvenSpawned").orElse(false));
+        this.setGingerbreadTeamColor(compound.getInt("GingerbreadTeamColor").orElse(0));
+        this.despawnFromOvenCooldown = compound.getInt("OvenDespawnCooldown").orElse(0);
+        this.setLostLimb(true, false, compound.getBoolean("LostLeftLeg").orElse(false));
+        this.setLostLimb(false, false, compound.getBoolean("LostRightLeg").orElse(false));
+        this.setLostLimb(true, true, compound.getBoolean("LostLeftArm").orElse(false));
+        this.setLostLimb(false, true, compound.getBoolean("LostRightArm").orElse(false));
     }
 
     @Override
@@ -572,7 +572,7 @@ public class GingerbreadManEntity extends Monster implements IAnimatedEntity, ID
         for(int i = 0; i < 5; i++){
             this.level().addParticle(itemParticleOption, vec31.x, vec31.y, vec31.z, ((double) this.random.nextFloat() - 0.5D) * 0.2D, ((double) this.random.nextFloat() - 0.5D) * 0.2D, ((double) this.random.nextFloat() - 0.5D) * 0.2D);
         }
-        if(!level().isClientSide){
+        if(!level().isClientSide()){
             if(!isOvenSpawned() && shouldDropLoot() && random.nextInt(2) == 0 && this.isAlive()){
                 this.spawnAtLocation(new ItemStack(ACItemRegistry.GINGERBREAD_CRUMBS.get()));
             }

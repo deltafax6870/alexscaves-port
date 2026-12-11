@@ -18,10 +18,10 @@ public class SmallExplosionParticle extends TextureSheetParticle {
         this.yd = ySpeed;
         this.zd = zSpeed;
         this.setSize(0.5F, 0.5F);
-        this.quadSize = (shortLifespan ? 1 : 0.8F) + world.random.nextFloat() * 0.3F;
-        this.lifetime = shortLifespan ? 5 + world.random.nextInt(3) : 15 + world.random.nextInt(10);
+        this.quadSize = (shortLifespan ? 1 : 0.8F) + world.getRandom().nextFloat() * 0.3F;
+        this.lifetime = shortLifespan ? 5 + world.getRandom().nextInt(3) : 15 + world.getRandom().nextInt(10);
         this.friction = 0.96F;
-        float randCol = world.random.nextFloat() * 0.05F;
+        float randCol = world.getRandom().nextFloat() * 0.05F;
         this.sprites = sprites;
         this.setColor(Math.min(FastColor.ARGB32.red(color1) / 255F + randCol, 1), Math.min(1F, FastColor.ARGB32.green(color1) / 255F + randCol), Math.min(1F, FastColor.ARGB32.blue(color1) / 255F + randCol));
     }
@@ -122,8 +122,8 @@ public class SmallExplosionParticle extends TextureSheetParticle {
         public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             SmallExplosionParticle particle = new SmallExplosionParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, spriteSet, true, 0XEEEEEE);
             particle.setSpriteFromAge(spriteSet);
-            particle.lifetime = 5 + worldIn.random.nextInt(3);
-            particle.scale(0.6F + worldIn.random.nextFloat() * 0.3F);
+            particle.lifetime = 5 + worldIn.getRandom().nextInt(3);
+            particle.scale(0.6F + worldIn.getRandom().nextFloat() * 0.3F);
             particle.setFadeColor(0X40EE40);
             return particle;
         }
@@ -139,8 +139,8 @@ public class SmallExplosionParticle extends TextureSheetParticle {
         public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             SmallExplosionParticle particle = new SmallExplosionParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, spriteSet, true, 0XEEEEEE);
             particle.setSpriteFromAge(spriteSet);
-            particle.lifetime = 5 + worldIn.random.nextInt(5);
-            particle.scale(0.5F + worldIn.random.nextFloat() * 0.5F);
+            particle.lifetime = 5 + worldIn.getRandom().nextInt(5);
+            particle.scale(0.5F + worldIn.getRandom().nextFloat() * 0.5F);
             particle.setFadeColor(0X40EEDA);
             return particle;
         }
@@ -156,8 +156,8 @@ public class SmallExplosionParticle extends TextureSheetParticle {
         public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             SmallExplosionParticle particle = new SmallExplosionParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, spriteSet, true, 0XEEEEEE);
             particle.setSpriteFromAge(spriteSet);
-            particle.lifetime = 9 + worldIn.random.nextInt(3);
-            particle.scale(1.0F + worldIn.random.nextFloat() * 0.9F);
+            particle.lifetime = 9 + worldIn.getRandom().nextInt(3);
+            particle.scale(1.0F + worldIn.getRandom().nextFloat() * 0.9F);
             particle.setFadeColor(0X9BFF3D);
             return particle;
         }
@@ -173,8 +173,8 @@ public class SmallExplosionParticle extends TextureSheetParticle {
         public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             SmallExplosionParticle particle = new SmallExplosionParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, spriteSet, true, 0XEEEEEE);
             particle.setSpriteFromAge(spriteSet);
-            particle.lifetime = 9 + worldIn.random.nextInt(3);
-            particle.scale(1.0F + worldIn.random.nextFloat() * 0.9F);
+            particle.lifetime = 9 + worldIn.getRandom().nextInt(3);
+            particle.scale(1.0F + worldIn.getRandom().nextFloat() * 0.9F);
             particle.setFadeColor(0XE06EFF);
             return particle;
         }
@@ -191,8 +191,8 @@ public class SmallExplosionParticle extends TextureSheetParticle {
         public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             SmallExplosionParticle particle = new SmallExplosionParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, spriteSet, true, 0XEEEEEE);
             particle.setSpriteFromAge(spriteSet);
-            particle.lifetime = 9 + worldIn.random.nextInt(3);
-            particle.scale(1.0F + worldIn.random.nextFloat() * 0.9F);
+            particle.lifetime = 9 + worldIn.getRandom().nextInt(3);
+            particle.scale(1.0F + worldIn.getRandom().nextFloat() * 0.9F);
             particle.setFadeColor(0XFFD631);
             return particle;
         }
@@ -223,8 +223,8 @@ public class SmallExplosionParticle extends TextureSheetParticle {
         public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             SmallExplosionParticle particle = new SmallExplosionParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, spriteSet, true, 0XFF0000);
             particle.setSpriteFromAge(spriteSet);
-            particle.lifetime = 5 + worldIn.random.nextInt(3);
-            particle.scale(1.2F + worldIn.random.nextFloat() * 0.3F);
+            particle.lifetime = 5 + worldIn.getRandom().nextInt(3);
+            particle.scale(1.2F + worldIn.getRandom().nextFloat() * 0.3F);
             particle.setFadeColor(0);
             return particle;
         }

@@ -28,15 +28,15 @@ public class CaveBookProgress {
         if (tag.contains("Pages")) {
             ListTag listTag = tag.getList("Pages", 10);
             for (int i = 0; i < listTag.size(); ++i) {
-                CompoundTag compoundtag = listTag.getCompound(i);
-                unlockedPages.put(compoundtag.getString("Category"), Subcategory.getByOrdinal(compoundtag.getInt("SubCategory")));
+                CompoundTag compoundtag = listTag.getCompound(i).orElseGet(CompoundTag::new);
+                unlockedPages.put(compoundtag.getString("Category").orElse(""), Subcategory.getByOrdinal(compoundtag.getInt("SubCategory").orElse(0)));
             }
         }
     }
 
     public static CaveBookProgress getCaveBookProgress(Player player) {
         CompoundTag tag = CitadelEntityData.getOrCreateCitadelTag(player);
-        CompoundTag tag1 = tag.contains(PLAYER_CAVE_BOOK_PROGRESS_TAG) ? tag.getCompound(PLAYER_CAVE_BOOK_PROGRESS_TAG) : new CompoundTag();
+        CompoundTag tag1 = tag.contains(PLAYER_CAVE_BOOK_PROGRESS_TAG) ? tag.getCompound(PLAYER_CAVE_BOOK_PROGRESS_TAG).orElseGet(CompoundTag::new) : new CompoundTag();
         return new CaveBookProgress(tag1);
     }
 
@@ -45,7 +45,7 @@ public class CaveBookProgress {
         CompoundTag tag = CitadelEntityData.getOrCreateCitadelTag(player);
         tag.put(PLAYER_CAVE_BOOK_PROGRESS_TAG, savedTag);
         CitadelEntityData.setCitadelTag(player, tag);
-        if (!player.level().isClientSide) {
+        if (!player.level().isClientSide()) {
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, new PropertiesMessage("CitadelTagUpdate", tag, player.getId()));
         } else {
             PacketDistributor.sendToServer(new PropertiesMessage("CitadelTagUpdate", tag, player.getId()));

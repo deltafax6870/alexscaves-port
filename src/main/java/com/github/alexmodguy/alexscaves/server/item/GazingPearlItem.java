@@ -27,9 +27,9 @@ public class GazingPearlItem extends Item {
 
     public static int getPearlColor(ItemStack stack) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        if(tag.getBoolean("HasReputation")){
+        if(tag.getBoolean("HasReputation").orElse(false)){
             float shine = (float) (Math.sin(System.currentTimeMillis() / 4000F) + 1F) * 0.5F;
-            int reputation = tag.getInt("Reputation");
+            int reputation = tag.getInt("Reputation").orElse(0);
             int color = 100 - reputation;
             int rainbow = Color.HSBtoRGB(color / 200F, shine * 0.3F + 0.7F,  1F);
             return rainbow;
@@ -44,8 +44,8 @@ public class GazingPearlItem extends Item {
 
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<net.minecraft.network.chat.Component> tooltip, TooltipFlag flagIn) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        if(tag.getBoolean("HasReputation")){
-            int reputation = tag.getInt("Reputation");
+        if(tag.getBoolean("HasReputation").orElse(false)){
+            int reputation = tag.getInt("Reputation").orElse(0);
             DeepOneReaction reaction = DeepOneReaction.fromReputation(reputation);
             String key = "item.alexscaves.gazing_pearl.desc_" + reaction.name().toLowerCase(Locale.ROOT);
             tooltip.add(Component.translatable(key).withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
@@ -55,9 +55,9 @@ public class GazingPearlItem extends Item {
 
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int i, boolean held) {
         super.inventoryTick(stack, level, entity, i, held);
-        if(!level.isClientSide){
+        if(!level.isClientSide()){
             CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-            long lastReputationTimestamp = tag.getLong("LastReputationTimestamp");
+            long lastReputationTimestamp = tag.getLong("LastReputationTimestamp").orElse(0L);
             if(lastReputationTimestamp <= 0 || level.getGameTime() - lastReputationTimestamp > 100){
                 ACWorldData acWorldData = ACWorldData.get(level);
                 if(acWorldData != null){

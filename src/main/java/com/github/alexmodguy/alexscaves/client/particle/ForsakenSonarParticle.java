@@ -44,7 +44,7 @@ public class ForsakenSonarParticle extends TextureSheetParticle {
         this.xo = this.x;
         this.yo = this.y;
         this.zo = this.z;
-        this.quadSize = massive ? 3F + world.random.nextFloat() * 0.5F : 1F + world.random.nextFloat() * 0.3F;
+        this.quadSize = massive ? 3F + world.getRandom().nextFloat() * 0.5F : 1F + world.getRandom().nextFloat() * 0.3F;
         this.friction = 1F;
         this.xRot = xRot;
         this.yRot = yRot;

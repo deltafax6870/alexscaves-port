@@ -115,7 +115,7 @@ public class MineGuardianEntity extends Monster {
     }
 
     public Entity getAnchor() {
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             UUID id = getAnchorUUID();
             return id == null ? null : ((ServerLevel) level()).getEntity(id);
         } else {
@@ -196,14 +196,14 @@ public class MineGuardianEntity extends Monster {
         if (this.isExploding()) {
             if (explodeProgress >= 10.0F) {
                 this.remove(RemovalReason.KILLED);
-                Explosion.BlockInteraction blockinteraction = net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this) ? level().getGameRules().getBoolean(GameRules.RULE_MOB_EXPLOSION_DROP_DECAY) ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.DESTROY : Explosion.BlockInteraction.KEEP;
+                Explosion.BlockInteraction blockinteraction = net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this) ? level().getGameRules().getBoolean(GameRules.RULE_MOB_EXPLOSION_DROP_DECAY).orElse(false) ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.DESTROY : Explosion.BlockInteraction.KEEP;
                 MineExplosion explosion = new MineExplosion(level(), this, this.getX(), this.getY(0.5), this.getZ(), 5.0F, this.isInWaterOrBubble(), blockinteraction);
                 explosion.explode();
                 explosion.finalizeExplosion(true);
             }
             this.setDeltaMovement(this.getDeltaMovement().multiply(0.3F, 1, 0.3F));
         }
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             Entity entity = getAnchor();
             if (entity == null) {
                 this.setMaxChainLength(7 + this.getRandom().nextInt(6));
@@ -335,9 +335,9 @@ public class MineGuardianEntity extends Monster {
         if (compound.hasUUID("AnchorUUID")) {
             this.setAnchorUUID(compound.getUUID("AnchorUUID"));
         }
-        this.setMaxChainLength(compound.getInt("MaxChainLength"));
-        this.scanTime = compound.getInt("ScanTime");
-        this.setEyeClosed(compound.getBoolean("EyeClosed"));
+        this.setMaxChainLength(compound.getInt("MaxChainLength").orElse(0));
+        this.scanTime = compound.getInt("ScanTime").orElse(0);
+        this.setEyeClosed(compound.getBoolean("EyeClosed").orElse(false));
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {
@@ -360,7 +360,7 @@ public class MineGuardianEntity extends Monster {
     @Override
     protected void dropAllDeathLoot(ServerLevel serverLevel, DamageSource damageSource) {
         super.dropAllDeathLoot(serverLevel, damageSource);
-        if (!serverLevel.isClientSide && damageSource.getEntity() instanceof Player player) {
+        if (!serverLevel.isClientSide() && damageSource.getEntity() instanceof Player player) {
             ACWorldData worldData = ACWorldData.get(level());
             int relations = worldData.getDeepOneReputation(player.getUUID());
             if (relations < 0) {

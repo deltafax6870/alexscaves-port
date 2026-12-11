@@ -74,7 +74,7 @@ public class TephraEntity extends Projectile {
             playedSpawnSound = true;
             this.playSound(ACSoundRegistry.TEPHRA_WHISTLE.get(), 8.0F, Mth.clamp(2.0F - this.getMaxScale() * 0.5F, 0.5F, 2.0F));
         }
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             Entity arcTowards = getArcingTowards();
             if (arcTowards != null && tickCount > 3 && dieIn == -1 && this.distanceTo(arcTowards) > 1.5F && tickCount < 20) {
                 Vec3 arcVec = arcTowards.position().add(0, 0.3 * arcTowards.getBbHeight(), 0).subtract(this.position()).normalize();
@@ -99,7 +99,7 @@ public class TephraEntity extends Projectile {
             if (!this.isNoGravity()) {
                 this.setDeltaMovement(this.getDeltaMovement().add(0.0D, (double) -0.1F, 0.0D));
             }
-            if (this.level().isClientSide) {
+            if (this.level().isClientSide()) {
                 if (this.lSteps > 0) {
                     double d5 = this.getX() + (this.lx - this.getX()) / (double) this.lSteps;
                     double d6 = this.getY() + (this.ly - this.getY()) / (double) this.lSteps;
@@ -155,13 +155,13 @@ public class TephraEntity extends Projectile {
 
     protected void onHitEntity(EntityHitResult hitResult) {
         super.onHitEntity(hitResult);
-        if (!this.level().isClientSide && !ownedBy(hitResult.getEntity()) && !this.noPhysics) {
+        if (!this.level().isClientSide() && !ownedBy(hitResult.getEntity()) && !this.noPhysics) {
             explode();
         }
     }
 
     private void explode() {
-        Explosion.BlockInteraction blockinteraction = net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this) ? level().getGameRules().getBoolean(GameRules.RULE_MOB_EXPLOSION_DROP_DECAY) ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.DESTROY : Explosion.BlockInteraction.KEEP;
+        Explosion.BlockInteraction blockinteraction = net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this) ? level().getGameRules().getBoolean(GameRules.RULE_MOB_EXPLOSION_DROP_DECAY).orElse(false) ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.DESTROY : Explosion.BlockInteraction.KEEP;
         TephraExplosion explosion = new TephraExplosion(level(), this, this.getX(), this.getY(0.5), this.getZ(), 1.0F + getMaxScale(), blockinteraction);
         explosion.explode();
         explosion.finalizeExplosion(true);
@@ -190,7 +190,7 @@ public class TephraEntity extends Projectile {
 
     protected void onHitBlock(BlockHitResult hitResult) {
         super.onHitBlock(hitResult);
-        if (!this.level().isClientSide && !this.noPhysics) {
+        if (!this.level().isClientSide() && !this.noPhysics) {
             explode();
         }
     }
@@ -201,8 +201,8 @@ public class TephraEntity extends Projectile {
     }
 
     protected void readAdditionalSaveData(CompoundTag tag) {
-        this.setScale(tag.getFloat("Scale"));
-        this.setMaxScale(tag.getFloat("MaxScale"));
+        this.setScale(tag.getFloat("Scale").orElse(0.0F));
+        this.setMaxScale(tag.getFloat("MaxScale").orElse(0.0F));
 
     }
 

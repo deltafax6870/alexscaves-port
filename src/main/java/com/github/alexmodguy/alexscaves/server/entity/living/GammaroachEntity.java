@@ -206,7 +206,7 @@ public class GammaroachEntity extends PathfinderMob implements IAnimatedEntity {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setSprayCooldown(compound.getInt("SprayCooldown"));
+        this.setSprayCooldown(compound.getInt("SprayCooldown").orElse(0));
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {
@@ -229,7 +229,7 @@ public class GammaroachEntity extends PathfinderMob implements IAnimatedEntity {
         InteractionResult prev = super.mobInteract(player, hand);
         if (prev != InteractionResult.SUCCESS) {
             ItemStack itemStack = player.getItemInHand(hand);
-            if (itemStack.is(ACItemRegistry.SPELUNKIE.get()) && (!level().isClientSide && this.getTarget() == player || !isFed())) {
+            if (itemStack.is(ACItemRegistry.SPELUNKIE.get()) && (!level().isClientSide() && this.getTarget() == player || !isFed())) {
                 if (!player.getAbilities().instabuild) {
                     itemStack.shrink(1);
                 }

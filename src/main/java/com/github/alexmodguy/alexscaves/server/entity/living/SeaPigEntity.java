@@ -186,7 +186,7 @@ public class SeaPigEntity extends WaterAnimal implements Bucketable {
 
 
     private void digestItem() {
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             LootTable loottable = level().getServer().reloadableRegistries().getLootTable(DIGESTION_LOOT_TABLE);
             List<ItemStack> items = loottable.getRandomItems((new LootParams.Builder((ServerLevel) this.level())).withParameter(LootContextParams.THIS_ENTITY, this).create(LootContextParamSets.PIGLIN_BARTER));
             items.forEach(this::spawnAtLocation);
@@ -235,7 +235,7 @@ public class SeaPigEntity extends WaterAnimal implements Bucketable {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setFromBucket(compound.getBoolean("FromBucket"));
+        this.setFromBucket(compound.getBoolean("FromBucket").orElse(false));
     }
 
     @Override
@@ -273,7 +273,7 @@ public class SeaPigEntity extends WaterAnimal implements Bucketable {
     @Override
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         if (compound.contains("FishBucketTag")) {
-            this.readAdditionalSaveData(compound.getCompound("FishBucketTag"));
+            this.readAdditionalSaveData(compound.getCompound("FishBucketTag").orElseGet(CompoundTag::new));
         }
         this.setAirSupply(2000);
     }

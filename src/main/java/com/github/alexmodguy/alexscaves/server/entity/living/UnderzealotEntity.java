@@ -155,7 +155,7 @@ public class UnderzealotEntity extends Monster implements PackAnimal, IAnimatedE
         if (!isPraying() && prayingProgress > 0.0F) {
             prayingProgress--;
         }
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             if (this.isCarrying() && this.isPackFollower()) {
                 for (Entity passenger : this.getPassengers()) {
                     passenger.stopRiding();
@@ -468,13 +468,13 @@ public class UnderzealotEntity extends Monster implements PackAnimal, IAnimatedE
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.sacrificeCooldown = compound.getInt("SacrificeCooldown");
-        this.setBuried(compound.getBoolean("Buried"));
+        this.sacrificeCooldown = compound.getInt("SacrificeCooldown").orElse(0);
+        this.setBuried(compound.getBoolean("Buried").orElse(false));
         if (compound.contains("RX") && compound.contains("RY") && compound.contains("RZ")) {
-            this.remergePos = new BlockPos(compound.getInt("RX"), compound.getInt("RY"), compound.getInt("RZ"));
+            this.remergePos = new BlockPos(compound.getInt("RX").orElse(0), compound.getInt("RY").orElse(0), compound.getInt("RZ").orElse(0));
         }
         if (compound.contains("SX") && compound.contains("SY") && compound.contains("SZ")) {
-            this.setLastSacrificePos(new BlockPos(compound.getInt("SX"), compound.getInt("SY"), compound.getInt("SZ")));
+            this.setLastSacrificePos(new BlockPos(compound.getInt("SX").orElse(0), compound.getInt("SY").orElse(0), compound.getInt("SZ").orElse(0)));
         }
     }
 
