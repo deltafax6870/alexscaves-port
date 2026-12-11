@@ -1,6 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
-
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
@@ -115,10 +116,10 @@ public class BeholderEyeEntity extends Entity implements PossessesCamera {
             // Include entity spawn data so client can create the entity if it doesn't exist
             // This is necessary when viewing from far away (unloaded chunks)
             AlexsCaves.sendMSGToAll(new BeholderSyncMessage(
-                this.getId(), 
+                this.getId(),
                 turnOn,
                 this.getX(),
-                this.getY(), 
+                this.getY(),
                 this.getZ(),
                 this.getYRot(),
                 this.getXRot(),
@@ -160,14 +161,23 @@ public class BeholderEyeEntity extends Entity implements PossessesCamera {
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
+    protected void readAdditionalSaveData(ValueInput input) {
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag);
+    }
+    private void readLegacyCompoundData(CompoundTag tag) {
         if (tag.contains("UsingPlayerUUID")) {
             this.setUsingPlayerUUID(ACNbtUtils.getUUID(tag, "UsingPlayerUUID"));
         }
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
+    protected void addAdditionalSaveData(ValueOutput output) {
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag tag) {
         UUID uuid1 = getUsingPlayerUUID();
         if (uuid1 != null) {
             ACNbtUtils.putUUID(tag, "UsingPlayerUUID", uuid1);

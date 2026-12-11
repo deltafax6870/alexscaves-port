@@ -1,6 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
-
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
@@ -183,8 +185,15 @@ public class GummyBearEntity extends Animal implements IDancesToJukebox, IAnimat
         this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Husk.class, true, false));
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
+    @Override
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag compound) {
+
         compound.putInt("GummyColor", this.getGummyColor().ordinal());
         if (digestingEffect != null) {
             compound.putString("DigestingEffect", digestingEffect.toString());
@@ -196,8 +205,14 @@ public class GummyBearEntity extends Animal implements IDancesToJukebox, IAnimat
         compound.putInt("SitTime", sitFor);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
+    @Override
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag);
+    }
+    private void readLegacyCompoundData(CompoundTag compound) {
+
         this.setGummyColor(GummyColors.fromOrdinal(compound.getIntOr("GummyColor", 0)));
         if (compound.contains("DigestingEffect")) {
             this.digestEffect(BuiltInRegistries.POTION.get(Identifier.parse(compound.getStringOr("DigestingEffect", ""))));

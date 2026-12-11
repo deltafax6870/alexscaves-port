@@ -1,6 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
-
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
@@ -107,7 +108,11 @@ public class SugarStaffHexEntity extends Entity {
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag compoundTag) {
+    protected void readAdditionalSaveData(ValueInput input) {
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag);
+    }
+    private void readLegacyCompoundData(CompoundTag compoundTag) {
         if (compoundTag.contains("DespawnsIn")) {
             this.despawnsIn = compoundTag.getIntOr("DespawnsIn", 0);
         }
@@ -119,7 +124,12 @@ public class SugarStaffHexEntity extends Entity {
 
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag compoundTag) {
+    protected void addAdditionalSaveData(ValueOutput output) {
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag compoundTag) {
         compoundTag.putInt("DespawnsIn", this.despawnsIn);
         compoundTag.putInt("Lifespan", this.getLifespan());
         if (this.ownerUUID != null) {

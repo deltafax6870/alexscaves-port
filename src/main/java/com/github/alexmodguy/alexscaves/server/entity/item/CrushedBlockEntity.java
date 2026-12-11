@@ -1,5 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.util.MovingBlockData;
 import net.minecraft.core.BlockPos;
@@ -29,13 +32,26 @@ public class CrushedBlockEntity  extends AbstractMovingBlockEntity {
         builder.define(DROP_CHANCE, 1.0F);
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
+    @Override
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag);
+    }
+    private void readLegacyCompoundData(CompoundTag compound) {
+
         this.crushProgress = compound.getFloatOr("CrushProgress", 0.0F);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
+    @Override
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag compound) {
+
         compound.putFloat("CrushProgress", this.crushProgress);
     }
 

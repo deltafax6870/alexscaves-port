@@ -1,6 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
-
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.server.enchantment.ACEnchantmentRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityDataRegistry;
@@ -384,8 +385,14 @@ public class CandyCaneHookEntity extends ThrowableProjectile {
         this.entityData.set(OWNER_ID, owner == null ? -1 : owner.getId());
     }
 
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
+    @Override
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag);
+    }
+    private void readLegacyCompoundData(CompoundTag tag) {
+
         this.setReeling(tag.getBooleanOr("Reeling", false));
         if(tag.contains("HookedEntityUUID")){
             this.setHookedEntityUUID(ACNbtUtils.getUUID(tag, "HookedEntityUUID"));
@@ -393,8 +400,15 @@ public class CandyCaneHookEntity extends ThrowableProjectile {
         this.setOffhand(tag.getBooleanOr("Offhand", false));
     }
 
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
+    @Override
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag tag) {
+
         tag.putBoolean("Reeling", this.isReeling());
         if(this.getHookedEntityUUID() != null){
             ACNbtUtils.putUUID(tag, "HookedEntityUUID", this.getHookedEntityUUID());

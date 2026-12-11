@@ -1,5 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.entity.ai.VerticalSwimmingMoveControl;
 import com.github.alexmodguy.alexscaves.server.item.ACItemRegistry;
 import com.github.alexmodguy.alexscaves.server.misc.ACSoundRegistry;
@@ -252,13 +255,26 @@ public class TripodfishEntity extends WaterAnimal implements Bucketable {
         return super.finalizeSpawn(worldIn, difficultyIn, reason, spawnDataIn);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
+    @Override
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag compound) {
+
         compound.putBoolean("FromBucket", this.fromBucket());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
+    @Override
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag);
+    }
+    private void readLegacyCompoundData(CompoundTag compound) {
+
         this.setFromBucket(compound.getBooleanOr("FromBucket", false));
     }
 
@@ -268,7 +284,7 @@ public class TripodfishEntity extends WaterAnimal implements Bucketable {
             bucket.set(DataComponents.CUSTOM_NAME, this.getCustomName());
         }
         CompoundTag platTag = new CompoundTag();
-        this.addAdditionalSaveData(platTag);
+        this.writeLegacyCompoundData(platTag);
         bucket.set(DataComponents.BUCKET_ENTITY_DATA, CustomData.of(platTag));
     }
 
@@ -297,7 +313,7 @@ public class TripodfishEntity extends WaterAnimal implements Bucketable {
 
     @Override
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
-        this.readAdditionalSaveData(compound);
+        this.readLegacyCompoundData(compound);
         this.setAirSupply(2000);
     }
 

@@ -1,6 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
-
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
@@ -260,11 +261,11 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
         boolean flag = false;
         BlockState centralState = level().getBlockState(this.blockPosition());
         BlockState centralStateBelow = level().getBlockState(this.blockPosition().below());
-        
+
         // Fallback mechanism: detect if GumWorm is stuck and needs to return to ground
         // When triggered, GumWorm will phase through all blocks until reaching target Y level
         boolean forcingReturnToGobthumper = false;
-        
+
         // Handle active "return to ground" mode - phase through blocks until reaching underground
         // Head leads, body follows - like a diving worm
         if (isReturningToGround()) {
@@ -273,34 +274,34 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
             this.noPhysics = true;
             // Clear leaping state when returning to ground
             this.setLeaping(false);
-            
+
             // CLIENT SIDE: Force digPitch to match the synced targetDigPitch immediately
             // Don't use local deltaMovement as it may not match server's direction
             if (level().isClientSide()) {
                 // Directly set digPitch to targetDigPitch (synced from server)
                 this.digPitch = getTargetDigPitch();
             }
-            
+
             // SERVER SIDE: Handle the actual movement logic
             if (!level().isClientSide()) {
                 // Target is FIXED at returnTargetX/Y/Z - calculated when return mode started
                 int targetWorldHeight = level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) returnTargetX, (int) returnTargetZ);
                 double horizontalDistance = Math.sqrt((returnTargetX - this.getX()) * (returnTargetX - this.getX()) + (returnTargetZ - this.getZ()) * (returnTargetZ - this.getZ()));
-                
+
                 // INITIAL BURST: Calculate and LOCK the movement direction at this moment
                 if (returnNeedsInitialBurst) {
                     returnNeedsInitialBurst = false;
-                    
+
                     // Calculate FIXED direction from current position to target - this will be used for entire return
                     Vec3 targetPos = new Vec3(returnTargetX, returnTargetY, returnTargetZ);
                     Vec3 directionToTarget = targetPos.subtract(this.position());
                     double distanceToTarget = directionToTarget.length();
                     returnMoveDirection = distanceToTarget > 0.1 ? directionToTarget.normalize() : new Vec3(0, -1, 0);
-                    
+
                     // Calculate and LOCK target pitch and yaw based on fixed direction
                     float targetPitch = (float) (-(Mth.atan2(returnMoveDirection.y, returnMoveDirection.horizontalDistance()) * (180F / (float) Math.PI)));
                     float targetYaw = -((float) Mth.atan2(returnMoveDirection.x, returnMoveDirection.z)) * (180F / (float) Math.PI);
-                    
+
                     // Strong initial velocity - directly SET the movement
                     this.setDeltaMovement(returnMoveDirection.scale(1.8F));
                     // Immediately face the target - SET directly, no gradual approach
@@ -309,20 +310,20 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
                     this.digPitch = targetPitch;
                     this.setTargetDigPitch(targetPitch);
                 }
-                
+
                 // CONTINUOUS MOVEMENT: Use the FIXED direction calculated at initial burst
                 // Don't recalculate direction - keep heading in the same direction
                 if (returnMoveDirection != null) {
                     // DIRECT velocity set using FIXED direction
                     double speed = 1.2; // Fast constant speed
                     this.setDeltaMovement(returnMoveDirection.scale(speed));
-                    
+
                     // FORCE the head pitch to stay locked - override the approachDegrees that ran earlier in tick()
                     float lockedPitch = (float) (-(Mth.atan2(returnMoveDirection.y, returnMoveDirection.horizontalDistance()) * (180F / (float) Math.PI)));
                     this.digPitch = lockedPitch;
                     this.setTargetDigPitch(lockedPitch);
                 }
-                
+
                 // Check if we've reached the target (close enough horizontally AND underground)
                 if (horizontalDistance <= 5 && this.getY() <= targetWorldHeight - 5) {
                     // Successfully reached target underground, exit return mode and let normal AI take over
@@ -337,13 +338,13 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
                     postRidingDigDownTicks = 60; // 3 seconds of staying underground before AI can move
                 }
             }
-            
+
             flag = true;
         } else if (!level().isClientSide() && !isRidingMode() && postRidingDigDownTicks <= 0 && !isLeaping()) {
             // Only detect stuck state when NOT leaping - leaping worms are under Goal control and will naturally fall
             // IMPORTANT: Don't detect stuck state during postRidingDigDownTicks - worm is intentionally staying underground
             BlockPos gobthumperPos = getGobthumperPos();
-            
+
             // Check if stuck motionless (position hasn't changed significantly)
             Vec3 currentPos = this.position();
             boolean isMotionless = false;
@@ -353,17 +354,17 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
                 isMotionless = movement < 0.01;
             }
             lastTickPosition = currentPos;
-            
+
             // Check world surface height at current position
             int worldHeight = level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) this.getX(), (int) this.getZ());
-            
+
             // Determine if GumWorm is in an abnormal position
             boolean isAboveSurface = this.getY() > worldHeight;
             boolean isInUnsafePosition = !isSafeDig(level(), this.blockPosition());
-            
+
             // Calculate target Y for return (gobthumper Y or 10 blocks below surface)
             double targetY = gobthumperPos != null ? gobthumperPos.getY() : (worldHeight - 10);
-            
+
             if (gobthumperPos != null) {
                 double heightAboveGobthumper = this.getY() - gobthumperPos.getY();
                 // Detect stuck state if above gobthumper AND either:
@@ -374,7 +375,7 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
                 if (heightAboveGobthumper > 8.0 && (isAboveSurface || isInsideSolidBlock)) {
                     detectedStuckState = true;
                 }
-                
+
                 // Keep counting if we've ever detected stuck state (don't reset when worm moves down)
                 if (detectedStuckState) {
                     stuckAboveGobthumperTicks++;
@@ -388,7 +389,7 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
                         // Calculate target Y: 10 blocks below ground at target location
                         int targetGroundHeight = level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) returnTargetX, (int) returnTargetZ);
                         returnTargetY = targetGroundHeight - 10;
-                        
+
                         setReturningToGround(true);
                         returnNeedsInitialBurst = true; // Give strong initial push
                         forcingReturnToGobthumper = true;
@@ -400,7 +401,7 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
                 if (isAboveSurface) {
                     detectedStuckState = true;
                 }
-                
+
                 if (detectedStuckState) {
                     stuckAboveGobthumperTicks++;
                     if (stuckAboveGobthumperTicks > 60) {
@@ -409,7 +410,7 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
                         returnTargetZ = this.getZ();
                         // Target: 10 blocks below ground at current location
                         returnTargetY = worldHeight - 10;
-                        
+
                         setReturningToGround(true);
                         returnNeedsInitialBurst = true; // Give strong initial push
                         forcingReturnToGobthumper = true;
@@ -417,7 +418,7 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
                     }
                 }
             }
-            
+
             // Additional fallback: if stuck motionless anywhere for too long (regardless of position)
             // This is the ultimate safety net
             if (isMotionless && !forcingReturnToGobthumper) {
@@ -437,7 +438,7 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
                     // Target: 10 blocks below ground at target location
                     int targetGroundHeight = level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) returnTargetX, (int) returnTargetZ);
                     returnTargetY = targetGroundHeight - 10;
-                    
+
                     setReturningToGround(true);
                     returnNeedsInitialBurst = true; // Give strong initial push
                     forcingReturnToGobthumper = true;
@@ -454,7 +455,7 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
             stuckInAirTicks = 0;
             detectedStuckState = false;
         }
-        
+
         // After dismounting, force dig down into the ground instead of bouncing up
         if (postRidingDigDownTicks > 0) {
             postRidingDigDownTicks--;
@@ -778,7 +779,7 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
     public void setRidingSegmentId(int id){
         this.entityData.set(RIDING_SEGMENT_ID, id);
     }
-    
+
     @Nullable
     public UUID getRidingSegmentUUID() {
         return this.entityData.get(RIDING_SEGMENT_UUID).orElse(null);
@@ -856,8 +857,14 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag compoundTag) {
-        super.addAdditionalSaveData(compoundTag);
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag compoundTag) {
+
         BlockPos gobthumperPos = getGobthumperPos();
         if (gobthumperPos != null) {
             compoundTag.putInt("GobthumperX", gobthumperPos.getX());
@@ -871,8 +878,13 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag compoundTag) {
-        super.readAdditionalSaveData(compoundTag);
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag);
+    }
+    private void readLegacyCompoundData(CompoundTag compoundTag) {
+
         if (compoundTag.contains("GobthumperX") && compoundTag.contains("GobthumperY") && compoundTag.contains("GobthumperZ")) {
             this.setGobthumperPos(new BlockPos(compoundTag.getIntOr("GobthumperX", 0), compoundTag.getIntOr("GobthumperY", 0), compoundTag.getIntOr("GobthumperZ", 0)));
         }

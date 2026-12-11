@@ -1,6 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
-
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.living.MineGuardianEntity;
@@ -110,14 +111,25 @@ public class MineGuardianAnchorEntity extends Entity {
     }
 
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    @Override
+    public void readAdditionalSaveData(ValueInput input) {
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag);
+    }
+    private void readLegacyCompoundData(CompoundTag compound) {
         if (ACNbtUtils.hasUUID(compound, "GuardianUUID")) {
             this.setGuardianUUID(ACNbtUtils.getUUID(compound, "GuardianUUID"));
         }
     }
 
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    @Override
+    public void addAdditionalSaveData(ValueOutput output) {
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag compound) {
         if (this.getGuardianUUID() != null) {
             ACNbtUtils.putUUID(compound, "GuardianUUID", this.getGuardianUUID());
         }

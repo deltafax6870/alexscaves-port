@@ -1,6 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
-
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
@@ -155,7 +156,12 @@ public class GumWormSegmentEntity extends Entity implements ICustomCollisions, K
     }
 
 
-    public void readAdditionalSaveData(CompoundTag compound) {
+    @Override
+    public void readAdditionalSaveData(ValueInput input) {
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag);
+    }
+    private void readLegacyCompoundData(CompoundTag compound) {
         if (ACNbtUtils.hasUUID(compound, "HeadUUID")) {
             this.setHeadUUID(ACNbtUtils.getUUID(compound, "HeadUUID"));
         }
@@ -168,7 +174,13 @@ public class GumWormSegmentEntity extends Entity implements ICustomCollisions, K
         this.setIndex(compound.getIntOr("Index", 0));
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
+    @Override
+    public void addAdditionalSaveData(ValueOutput output) {
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag compound) {
         if (this.getHeadUUID() != null) {
             ACNbtUtils.putUUID(compound, "HeadUUID", this.getHeadUUID());
         }
@@ -539,7 +551,7 @@ public class GumWormSegmentEntity extends Entity implements ICustomCollisions, K
         livingEntity.setYRot(livingEntity.getYRot() + f1 - f);
         livingEntity.setYHeadRot(livingEntity.getYRot());
     }
-    
+
     @Override
     public void positionRider(Entity passenger, MoveFunction moveFunction) {
         if (this.isPassengerOfSameVehicle(passenger) && passenger instanceof LivingEntity living && !this.touchingUnloadedChunk()) {

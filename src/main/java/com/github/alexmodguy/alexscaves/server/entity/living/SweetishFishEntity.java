@@ -1,5 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.block.fluid.ACFluidRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityDataRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ai.NotLavaSwimNodeEvaluator;
@@ -129,14 +132,27 @@ public class SweetishFishEntity extends WaterAnimal implements Bucketable, HasGu
         this.entityData.set(FROM_BUCKET, sit);
     }
 
-    public void addAdditionalSaveData(CompoundTag compound) {
-        super.addAdditionalSaveData(compound);
+    @Override
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag compound) {
+
         compound.putBoolean("FromBucket", this.fromBucket());
         compound.putInt("GummyColor", this.getGummyColor().ordinal());
     }
 
-    public void readAdditionalSaveData(CompoundTag compound) {
-        super.readAdditionalSaveData(compound);
+    @Override
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag);
+    }
+    private void readLegacyCompoundData(CompoundTag compound) {
+
         this.setFromBucket(compound.getBooleanOr("FromBucket", false));
         this.setGummyColor(GummyColors.fromOrdinal(compound.getIntOr("GummyColor", 0)));
     }
@@ -167,7 +183,7 @@ public class SweetishFishEntity extends WaterAnimal implements Bucketable, HasGu
             bucket.set(DataComponents.CUSTOM_NAME, this.getCustomName());
         }
         CompoundTag platTag = new CompoundTag();
-        this.addAdditionalSaveData(platTag);
+        this.writeLegacyCompoundData(platTag);
         CompoundTag outerTag = new CompoundTag();
         outerTag.put("FishBucketTag", platTag);
         bucket.set(DataComponents.BUCKET_ENTITY_DATA, CustomData.of(outerTag));
@@ -176,7 +192,7 @@ public class SweetishFishEntity extends WaterAnimal implements Bucketable, HasGu
     @Override
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         if (compound.contains("FishBucketTag")) {
-            this.readAdditionalSaveData(compound.getCompoundOrEmpty("FishBucketTag"));
+            this.readLegacyCompoundData(compound.getCompoundOrEmpty("FishBucketTag"));
         }
         this.setAirSupply(400);
     }

@@ -1,6 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
-
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
@@ -314,8 +316,15 @@ public class LicowitchEntity extends Monster implements IAnimatedEntity {
     }
 
 
-    public void addAdditionalSaveData(CompoundTag compoundTag) {
-        super.addAdditionalSaveData(compoundTag);
+    @Override
+    public void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag compoundTag) {
+
         List<UUID> list = this.getPossessedUUIDs();
         ListTag listtag = new ListTag();
         for (UUID uuid : list) {
@@ -334,8 +343,14 @@ public class LicowitchEntity extends Monster implements IAnimatedEntity {
         compoundTag.putInt("TeleportCooldown", teleportCooldown);
     }
 
-    public void readAdditionalSaveData(CompoundTag compoundTag) {
-        super.readAdditionalSaveData(compoundTag);
+    @Override
+    public void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag);
+    }
+    private void readLegacyCompoundData(CompoundTag compoundTag) {
+
         ListTag listtag = compoundTag.getList("Possessed", 11);
         for (int i = 0; i < listtag.size(); ++i) {
             this.addPossessedUUID(NbtUtils.loadUUID(listtag.get(i)));

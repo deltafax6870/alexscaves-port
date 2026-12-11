@@ -2,12 +2,24 @@ package com.github.alexmodguy.alexscaves.server.misc;
 
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import com.mojang.serialization.MapCodec;
 
 import java.util.UUID;
 
-/** Helpers for UUID values encoded in native Minecraft NBT. */
+/** Helpers for reading and writing the mod's native NBT values. */
 public final class ACNbtUtils {
     private ACNbtUtils() {
+    }
+
+    public static CompoundTag readTag(ValueInput input) {
+        return input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+    }
+
+    @SuppressWarnings("deprecation")
+    public static void writeTag(ValueOutput output, CompoundTag tag) {
+        output.store(MapCodec.assumeMapUnsafe(CompoundTag.CODEC), tag);
     }
 
     public static UUID getUUID(CompoundTag tag, String key) {

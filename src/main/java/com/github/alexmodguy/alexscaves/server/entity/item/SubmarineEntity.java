@@ -1,5 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.util.KeybindUsingMount;
@@ -90,7 +93,11 @@ public class SubmarineEntity extends Entity implements KeybindUsingMount {
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
+    protected void readAdditionalSaveData(ValueInput input) {
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag);
+    }
+    private void readLegacyCompoundData(CompoundTag tag) {
         this.setOxidizationLevel(tag.getIntOr("Oxidization", 0));
         this.setDamageLevel(tag.getIntOr("DamageLevel", 0));
         this.setWaxed(tag.getBooleanOr("Waxed", false));
@@ -104,7 +111,12 @@ public class SubmarineEntity extends Entity implements KeybindUsingMount {
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
+    protected void addAdditionalSaveData(ValueOutput output) {
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag tag) {
         tag.putInt("Oxidization", this.getOxidizationLevel());
         tag.putInt("DamageLevel", this.getDamageLevel());
         tag.putBoolean("Waxed", this.isWaxed());
@@ -152,7 +164,7 @@ public class SubmarineEntity extends Entity implements KeybindUsingMount {
         float acceleration = this.getAcceleration();
         // Handle lerp interpolation for non-local controlled entities
         this.tickLerp();
-        
+
         if (this.level().isClientSide()) {
             Player player = AlexsCaves.PROXY.getClientSidePlayer();
             if (player != null && player.isPassengerOfSameVehicle(this)) {
@@ -173,7 +185,7 @@ public class SubmarineEntity extends Entity implements KeybindUsingMount {
                 AlexsCaves.PROXY.playWorldSound(this, (byte) 15);
             }
         }
-        
+
         // Movement logic runs on both sides when controlled by local instance, or server-side only otherwise
         if (this.isControlledByLocalInstance()) {
             // Handle player control input (steering and acceleration)
@@ -203,7 +215,7 @@ public class SubmarineEntity extends Entity implements KeybindUsingMount {
         } else {
             this.setDeltaMovement(Vec3.ZERO);
         }
-        
+
         // Server-side only: oxidization and danger alert
         if (!this.level().isClientSide()) {
             if (!isWaxed() && this.getOxidizationLevel() < 3) {
@@ -293,7 +305,7 @@ public class SubmarineEntity extends Entity implements KeybindUsingMount {
             this.lSteps = 0;
             this.syncPacketPositionCodec(this.getX(), this.getY(), this.getZ());
         }
-        
+
         if (this.lSteps > 0) {
             this.lerpPositionAndRotationStep(this.lSteps, this.lx, this.ly, this.lz, this.lyr, this.lxr);
             --this.lSteps;
