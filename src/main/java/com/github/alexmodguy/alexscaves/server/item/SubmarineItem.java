@@ -1,6 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.InteractionResult;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.item.SubmarineEntity;
@@ -52,7 +54,7 @@ public class SubmarineItem extends Item {
 
             if (hitresult.getType() == HitResult.Type.BLOCK) {
                 Vec3 vec31 = hitresult.getLocation();
-                SubmarineEntity submarine = ACEntityRegistry.SUBMARINE.get().create(level);
+                SubmarineEntity submarine = ACEntityRegistry.SUBMARINE.get().create(level, EntitySpawnReason.SPAWN_ITEM_USE);
                 submarine.setPos(vec31.x, vec31.y, vec31.z);
                 submarine.setYRot(player.getYRot());
                 submarine.playSound(ACSoundRegistry.SUBMARINE_PLACE.get());

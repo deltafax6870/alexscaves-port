@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ai.AnimalFollowOwnerGoal;
@@ -286,7 +288,7 @@ public class RaycatEntity extends TamableAnimal implements IComandableMob {
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob mob) {
-        return ACEntityRegistry.RAYCAT.get().create(serverLevel);
+        return ACEntityRegistry.RAYCAT.get().create(serverLevel, EntitySpawnReason.BREEDING);
     }
 
     protected SoundEvent getAmbientSound() {

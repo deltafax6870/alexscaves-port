@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.item.NuclearExplosionEntity;
 import com.github.alexmodguy.alexscaves.server.item.tooltip.SackOfSatingTooltip;
@@ -126,7 +128,7 @@ public class SackOfSatingItem extends Item {
         }
         if(isExploding(stack)){
             if(!level.isClientSide()){
-                NuclearExplosionEntity explosion = ACEntityRegistry.NUCLEAR_EXPLOSION.get().create(level);
+                NuclearExplosionEntity explosion = ACEntityRegistry.NUCLEAR_EXPLOSION.get().create(level, EntitySpawnReason.SPAWN_ITEM_USE);
                 explosion.setPos(entity.position().add(0, 4, 0));
                 explosion.setSize(0.5F);
                 explosion.setIntentionalGameDesign(true);

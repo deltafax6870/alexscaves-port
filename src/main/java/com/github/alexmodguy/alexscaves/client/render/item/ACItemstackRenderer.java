@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.item;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.gui.book.widget.ItemWidget;
 import com.github.alexmodguy.alexscaves.client.model.*;
@@ -357,7 +359,7 @@ public class ACItemstackRenderer extends BlockEntityWithoutLevelRenderer {
                 DREADBOW_MODEL.setupAnim(null, pullAmount, ageInTicks,  0, 0, 0);
                 if(Minecraft.getInstance().player != null && Minecraft.getInstance().player.isUsingItem() && pullAmount > 0 && type != null && Minecraft.getInstance().level != null){
                     if(renderedDreadbowArrow == null || renderedDreadbowArrow.getType() != type){
-                        renderedDreadbowArrow = type.create(Minecraft.getInstance().level);
+                        renderedDreadbowArrow = type.create(Minecraft.getInstance().level, EntitySpawnReason.LOAD);
                     }
                     EntityRenderDispatcher manager = Minecraft.getInstance().getEntityRenderDispatcher();
                     poseStack.pushPose();

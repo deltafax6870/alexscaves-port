@@ -1,6 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.InteractionResult;
 import com.github.alexmodguy.alexscaves.server.enchantment.ACEnchantmentHelper;
 import com.github.alexmodguy.alexscaves.server.enchantment.ACEnchantmentRegistry;
@@ -138,7 +140,7 @@ public class MagicConchItem extends Item {
             return null;
         }
         Vec3 at = Vec3.atCenterOf(randomPos).add(0, 0.5, 0);
-        Entity created = type.create(summoner.level());
+        Entity created = type.create(summoner.level(), EntitySpawnReason.TRIGGERED);
         if (created instanceof DeepOneBaseEntity deepOne) {
             float f = random.nextFloat() * 360;
             deepOne.moveTo(at.x, at.y, at.z, f, -60);

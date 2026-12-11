@@ -1,6 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.InteractionResult;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.enchantment.ACEnchantmentHelper;
@@ -43,7 +45,7 @@ public class SugarStaffItem extends Item {
             Entity lookingAtEntity = SeaStaffItem.getClosestLookingAtEntityFor(level, player, 32);
             if(hex){
                 Vec3 ground = ACMath.getGroundBelowPosition(player.level(), player.getEyePosition());
-                SugarStaffHexEntity sugarStaffHexEntity = ACEntityRegistry.SUGAR_STAFF_HEX.get().create(player.level());
+                SugarStaffHexEntity sugarStaffHexEntity = ACEntityRegistry.SUGAR_STAFF_HEX.get().create(player.level(), EntitySpawnReason.SPAWN_ITEM_USE);
                 sugarStaffHexEntity.setOwner(player);
                 sugarStaffHexEntity.setPos(ground.x, ground.y, ground.z);
                 sugarStaffHexEntity.setHexScale(1.0F + 0.25F * ACEnchantmentHelper.getEnchantmentLevel(level, ACEnchantmentRegistry.HUMUNGOUS_HEX, itemstack));
@@ -56,7 +58,7 @@ public class SugarStaffItem extends Item {
                 boolean flag = false;
                 int despawnTime = 80;
                 for (int i = 0; i < spawnIn; i++) {
-                    SpinningPeppermintEntity spinningPeppermintEntity = ACEntityRegistry.SPINNING_PEPPERMINT.get().create(player.level());
+                    SpinningPeppermintEntity spinningPeppermintEntity = ACEntityRegistry.SPINNING_PEPPERMINT.get().create(player.level(), EntitySpawnReason.SPAWN_ITEM_USE);
                     spinningPeppermintEntity.setPos(player.position().add(0, player.getBbHeight() * 0.45F, 0));
                     if(ACEnchantmentHelper.getEnchantmentLevel(level, ACEnchantmentRegistry.PEPPERMINT_PUNTING, itemstack) > 0){
                         spinningPeppermintEntity.setStraight(true);

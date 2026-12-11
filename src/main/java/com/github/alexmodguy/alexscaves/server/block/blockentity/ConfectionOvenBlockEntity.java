@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.block.blockentity;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
@@ -95,7 +97,7 @@ public class ConfectionOvenBlockEntity extends BlockEntity {
     }
     private void makeGingerbreadMen() {
         if(cooldown % spawnIteratesBy == 0 && gingerbreadSpawns > 0){
-            GingerbreadManEntity gingerbreadMan = ACEntityRegistry.GINGERBREAD_MAN.get().create(level);
+            GingerbreadManEntity gingerbreadMan = ACEntityRegistry.GINGERBREAD_MAN.get().create(level, EntitySpawnReason.TRIGGERED);
             Direction facing = getBlockState().getValue(ConfectionOvenBlock.FACING);
             Vec3 spawnVec = rotateCenteredVec(new Vec3(0, -0.25F, -0.7F), facing);
             gingerbreadMan.setPos(spawnVec.add(this.getBlockPos().getCenter()));

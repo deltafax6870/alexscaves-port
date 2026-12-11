@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ai.AdvancedPathNavigateNoTeleport;
@@ -341,7 +343,7 @@ public abstract class SauropodBaseEntity extends DinosaurEntity implements Shake
                                 if (currentBlocksInChunk < 16) {
                                     currentBlocksInChunk++;
                                 } else {
-                                    CrushedBlockEntity crushed = ACEntityRegistry.CRUSHED_BLOCK.get().create(level());
+                                    CrushedBlockEntity crushed = ACEntityRegistry.CRUSHED_BLOCK.get().create(level(), EntitySpawnReason.TRIGGERED);
                                     crushed.moveTo(Vec3.atCenterOf(center.above(y)));
                                     crushed.setAllBlockData(FallingTreeBlockEntity.createTagFromData(dataPerYLevel));
                                     crushed.setPlacementCooldown(10);
@@ -356,7 +358,7 @@ public abstract class SauropodBaseEntity extends DinosaurEntity implements Shake
                     }
                 }
                 if (!dataPerYLevel.isEmpty()) {
-                    CrushedBlockEntity crushed = ACEntityRegistry.CRUSHED_BLOCK.get().create(level());
+                    CrushedBlockEntity crushed = ACEntityRegistry.CRUSHED_BLOCK.get().create(level(), EntitySpawnReason.TRIGGERED);
                     crushed.moveTo(Vec3.atCenterOf(center.above(y)));
                     crushed.setAllBlockData(FallingTreeBlockEntity.createTagFromData(dataPerYLevel));
                     crushed.setDropChance(dropChance);

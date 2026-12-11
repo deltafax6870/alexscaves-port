@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
 import com.github.alexmodguy.alexscaves.server.block.PewenBranchBlock;
@@ -343,7 +345,7 @@ public class GummyBearEntity extends Animal implements IDancesToJukebox, IAnimat
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob ageableMob) {
-        GummyBearEntity gummyBear = ACEntityRegistry.GUMMY_BEAR.get().create(level);
+        GummyBearEntity gummyBear = ACEntityRegistry.GUMMY_BEAR.get().create(level, EntitySpawnReason.BREEDING);
         gummyBear.setGummyColor(this.getGummyColor());
         return gummyBear;
     }

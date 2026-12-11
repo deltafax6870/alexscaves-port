@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.level.structure.piece;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.item.SubmarineEntity;
 import com.github.alexmodguy.alexscaves.server.misc.ACLootTableRegistry;
@@ -115,7 +117,7 @@ public class AbyssalRuinsStructurePiece extends TemplateStructurePiece {
     }
 
     private void spawnSubmarine(ServerLevelAccessor level, BlockPos pos, boolean totaled) {
-        SubmarineEntity submarine = ACEntityRegistry.SUBMARINE.get().create(level.getLevel());
+        SubmarineEntity submarine = ACEntityRegistry.SUBMARINE.get().create(level.getLevel(), EntitySpawnReason.STRUCTURE);
         while (level.getBlockState(pos).getFluidState().isEmpty() && !level.isEmptyBlock(pos) && pos.getY() < (level.getMaxY() + 1)) {
             pos = pos.above();
         }

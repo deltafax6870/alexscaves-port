@@ -1,6 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.InteractionResult;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
@@ -108,7 +110,7 @@ public class GalenaGauntletItem extends Item {
             if(!otherMagneticWeaponsInUse) {
                 ItemStack copy = otherStack.copy();
                 otherStack.setCount(0);
-                MagneticWeaponEntity magneticWeapon = ACEntityRegistry.MAGNETIC_WEAPON.get().create(level);
+                MagneticWeaponEntity magneticWeapon = ACEntityRegistry.MAGNETIC_WEAPON.get().create(level, EntitySpawnReason.SPAWN_ITEM_USE);
                 magneticWeapon.setItemStack(copy);
                 magneticWeapon.setPos(living.position().add(0, 1, 0));
                 magneticWeapon.setControllerUUID(living.getUUID());

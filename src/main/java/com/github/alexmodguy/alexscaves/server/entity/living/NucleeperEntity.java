@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.block.blockentity.NuclearSirenBlockEntity;
 import com.github.alexmodguy.alexscaves.server.block.poi.ACPOIRegistry;
@@ -227,7 +229,7 @@ public class NucleeperEntity extends Monster implements ActivatesSirens, Powerab
     }
 
     private void explode() {
-        NuclearExplosionEntity explosion = ACEntityRegistry.NUCLEAR_EXPLOSION.get().create(level());
+        NuclearExplosionEntity explosion = ACEntityRegistry.NUCLEAR_EXPLOSION.get().create(level(), EntitySpawnReason.TRIGGERED);
         explosion.copyPosition(this);
         explosion.setSize(isCharged() ? 1.75F : 1F);
         if(!level().getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false)){

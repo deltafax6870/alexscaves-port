@@ -75,7 +75,7 @@ public class GobthumperBlockEntity extends BlockEntity {
                         }
                     }
                     if(flag){
-                        GumWormEntity summonedWorm = ACEntityRegistry.GUM_WORM.get().create(level);
+                        GumWormEntity summonedWorm = ACEntityRegistry.GUM_WORM.get().create(level, EntitySpawnReason.MOB_SUMMONED);
                         summonedWorm.setPos(Vec3.atCenterOf(summonPos));
                         summonedWorm.setTempSummon(true);
                         summonedWorm.finalizeSpawn((ServerLevel) level, level.getCurrentDifficultyAt(summonPos), EntitySpawnReason.MOB_SUMMONED, (SpawnGroupData) null);

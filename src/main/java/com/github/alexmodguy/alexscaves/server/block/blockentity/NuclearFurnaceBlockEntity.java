@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.block.blockentity;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
@@ -248,7 +250,7 @@ public class NuclearFurnaceBlockEntity extends BaseContainerBlockEntity implemen
             }
         }
         for (int i = 0; i < wasteBlocks; i++) {
-            FallingBlockEntity fallingblockentity = EntityType.FALLING_BLOCK.create(level);
+            FallingBlockEntity fallingblockentity = EntityType.FALLING_BLOCK.create(level, EntitySpawnReason.TRIGGERED);
             if (fallingblockentity instanceof FallingBlockEntityAccessor accessor) {
                 accessor.setBlockState(waste);
             }
@@ -257,7 +259,7 @@ public class NuclearFurnaceBlockEntity extends BaseContainerBlockEntity implemen
             level.addFreshEntity(fallingblockentity);
         }
         if (nuke) {
-            NuclearExplosionEntity explosion = ACEntityRegistry.NUCLEAR_EXPLOSION.get().create(level);
+            NuclearExplosionEntity explosion = ACEntityRegistry.NUCLEAR_EXPLOSION.get().create(level, EntitySpawnReason.TRIGGERED);
             explosion.setPos(vec3.add(0, -1.5F, 0));
             explosion.setSize(0.75F);
             level.addFreshEntity(explosion);

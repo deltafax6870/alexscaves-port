@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
@@ -185,7 +187,7 @@ public class CandicornEntity extends TamableAnimal implements KeybindUsingMount,
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob ageableMob) {
-        CandicornEntity candicornEntity = ACEntityRegistry.CANDICORN.get().create(serverLevel);
+        CandicornEntity candicornEntity = ACEntityRegistry.CANDICORN.get().create(serverLevel, EntitySpawnReason.BREEDING);
         candicornEntity.setVariant(this.getVariant());
         return candicornEntity;
     }

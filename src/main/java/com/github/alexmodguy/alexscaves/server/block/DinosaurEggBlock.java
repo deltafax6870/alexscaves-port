@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.server.entity.living.DinosaurEntity;
 import com.github.alexmodguy.alexscaves.server.misc.ACTagRegistry;
 import net.minecraft.core.BlockPos;
@@ -125,7 +127,7 @@ public class DinosaurEggBlock extends Block {
         level.removeBlock(pos, false);
         for (int j = 0; j < getDinosaursBornFrom(state); ++j) {
             level.levelEvent(2001, pos, Block.getId(state));
-            Entity fromType = births.get().create(level);
+            Entity fromType = births.get().create(level, EntitySpawnReason.TRIGGERED);
             if (fromType instanceof Animal animal) {
                 animal.setAge(-24000);
             }

@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.block.blockentity;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
@@ -118,7 +120,7 @@ public class AmberMonolithBlockEntity extends BlockEntity {
 
                     Entity entity;
                     try {
-                        entity = spawnType.create(level);
+                        entity = spawnType.create(level, EntitySpawnReason.SPAWNER);
                     } catch (Exception exception) {
                         AlexsCaves.LOGGER.warn("Failed to create mob", (Throwable) exception);
                         continue;
@@ -296,7 +298,7 @@ public class AmberMonolithBlockEntity extends BlockEntity {
 
     public Entity getDisplayEntity(Level level) {
         if (displayEntity == null && spawnType != null || displayEntity != null && displayEntity.getType() != spawnType) {
-            displayEntity = spawnType.create(level);
+            displayEntity = spawnType.create(level, EntitySpawnReason.LOAD);
         }
         return displayEntity;
     }

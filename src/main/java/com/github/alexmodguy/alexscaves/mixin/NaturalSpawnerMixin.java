@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.mixin;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import net.minecraft.util.Util;
@@ -70,7 +72,7 @@ public class NaturalSpawnerMixin {
 
                                     Entity entity;
                                     try {
-                                        entity = mobspawnsettings$spawnerdata.type.create(level.getLevel());
+                                        entity = mobspawnsettings$spawnerdata.type.create(level.getLevel(), EntitySpawnReason.CHUNK_GENERATION);
                                     } catch (Exception exception) {
                                         AlexsCaves.LOGGER.warn("Failed to create mob", (Throwable) exception);
                                         continue;

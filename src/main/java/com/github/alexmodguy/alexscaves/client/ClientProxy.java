@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.event.ClientEvents;
 import com.github.alexmodguy.alexscaves.client.gui.NuclearFurnaceScreen;
@@ -729,7 +731,7 @@ public class ClientProxy extends CommonProxy {
             // If entity doesn't exist on client and we have spawn data, create it
             // This is necessary when viewing a Beholder from far away (unloaded chunks)
             if (watcher == null && active && usingPlayerUUID != null) {
-                BeholderEyeEntity beholderEye = ACEntityRegistry.BEHOLDER_EYE.get().create(clientLevel);
+                BeholderEyeEntity beholderEye = ACEntityRegistry.BEHOLDER_EYE.get().create(clientLevel, EntitySpawnReason.TRIGGERED);
                 if (beholderEye != null) {
                     beholderEye.setId(beholderId);
                     beholderEye.setPos(x, y, z);

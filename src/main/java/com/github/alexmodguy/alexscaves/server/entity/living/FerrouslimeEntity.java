@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
@@ -260,7 +262,7 @@ public class FerrouslimeEntity extends Monster {
 
     private FerrouslimeEntity makeSlime(int heads, int cooldown) {
         Component component = this.getCustomName();
-        FerrouslimeEntity ferrouslime = ACEntityRegistry.FERROUSLIME.get().create(level());
+        FerrouslimeEntity ferrouslime = ACEntityRegistry.FERROUSLIME.get().create(level(), EntitySpawnReason.TRIGGERED);
         ferrouslime.setPos(this.position());
         ferrouslime.setHeadCount(heads);
         ferrouslime.setCustomName(component);

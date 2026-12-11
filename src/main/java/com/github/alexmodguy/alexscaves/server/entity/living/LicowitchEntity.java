@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
@@ -462,17 +464,17 @@ public class LicowitchEntity extends Monster implements IAnimatedEntity {
     public Mob createRandomPossessedMob() {
         float chance = random.nextFloat();
         if (chance < 0.1F) {
-            return ACEntityRegistry.CANDICORN.get().create(level());
+            return ACEntityRegistry.CANDICORN.get().create(level(), EntitySpawnReason.MOB_SUMMONED);
         } else if (chance < 0.2F) {
-            return ACEntityRegistry.GUMMY_BEAR.get().create(level());
+            return ACEntityRegistry.GUMMY_BEAR.get().create(level(), EntitySpawnReason.MOB_SUMMONED);
         } else if (chance < 0.5F) {
-            return ACEntityRegistry.GUMBEEPER.get().create(level());
+            return ACEntityRegistry.GUMBEEPER.get().create(level(), EntitySpawnReason.MOB_SUMMONED);
         } else if (chance < 0.65F) {
-            return ACEntityRegistry.CARAMEL_CUBE.get().create(level());
+            return ACEntityRegistry.CARAMEL_CUBE.get().create(level(), EntitySpawnReason.MOB_SUMMONED);
         } else if (chance < 0.75F) {
-            return ACEntityRegistry.GINGERBREAD_MAN.get().create(level());
+            return ACEntityRegistry.GINGERBREAD_MAN.get().create(level(), EntitySpawnReason.MOB_SUMMONED);
         } else {
-            return ACEntityRegistry.CANIAC.get().create(level());
+            return ACEntityRegistry.CANIAC.get().create(level(), EntitySpawnReason.MOB_SUMMONED);
         }
     }
 

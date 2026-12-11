@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.living.GumbeeperEntity;
 import com.github.alexmodguy.alexscaves.server.entity.living.LicowitchEntity;
@@ -278,7 +280,7 @@ public class GumballEntity extends ThrowableProjectile {
         }
         if(splitsOnHit()){
             for(int i = 0; i < 3; i++){
-                GumballEntity gumballEntity = ACEntityRegistry.GUMBALL.get().create(level());
+                GumballEntity gumballEntity = ACEntityRegistry.GUMBALL.get().create(level(), EntitySpawnReason.TRIGGERED);
                 Vec3 vec3 = this.getDeltaMovement().normalize();
                 float f = -((float) Mth.atan2(vec3.x, vec3.z)) * 180.0F / (float) Math.PI;
                 Vec3 vec31 = new Vec3(0, 0, this.isExplosive() ? 0.7F : 1.5F).yRot((float) -Math.toRadians(f + 30.0F - 30.0F * i));

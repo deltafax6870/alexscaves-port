@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
@@ -373,7 +375,7 @@ public class AtlatitanEntity extends SauropodBaseEntity implements KeybindUsingM
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob mob) {
-        return ACEntityRegistry.ATLATITAN.get().create(level);
+        return ACEntityRegistry.ATLATITAN.get().create(level, EntitySpawnReason.BREEDING);
     }
 
     public float getScale() {
