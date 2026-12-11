@@ -128,7 +128,7 @@ public class SackOfSatingItem extends Item {
         }
         if(isExploding(stack)){
             if(!level.isClientSide()){
-                NuclearExplosionEntity explosion = ACEntityRegistry.NUCLEAR_EXPLOSION.get().create(level, EntitySpawnReason.SPAWN_ITEM_USE);
+                NuclearExplosionEntity explosion = ACEntityRegistry.NUCLEAR_EXPLOSION.get().create(level, EntitySpawnReason.TRIGGERED);
                 explosion.setPos(entity.position().add(0, 4, 0));
                 explosion.setSize(0.5F);
                 explosion.setIntentionalGameDesign(true);
