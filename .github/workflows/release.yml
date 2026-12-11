@@ -16,21 +16,39 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Set up Java
+      - name: Check out native Citadel dependency
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/citadel-port
+          ref: codex/publish-26.1.2
+          path: .local/dependencies/Citadel
+          persist-credentials: false
+      - name: Set up Java 21 toolchain
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Set up Java 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 25
           cache: gradle
+      - name: Expose Java 21 to Gradle toolchains
+        run: echo "JAVA21_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Build all production variants
-        run: ./gradlew --no-daemon clean build
+      - name: Build native Citadel dependency
+        working-directory: .local/dependencies/Citadel
+        run: ./gradlew --no-daemon clean build --console=plain
+      - name: Build native Alex's Caves production project
+        run: |
+          citadel_jar=$(find .local/dependencies/Citadel/build/libs -maxdepth 1 -name 'citadel-26.1.2-*.jar' ! -name '*-sources.jar' -print -quit)
+          test -n "$citadel_jar"
+          ./gradlew --no-daemon -PcitadelJar="$citadel_jar" clean build --console=plain
       - name: Validate production mod jars
         run: python3 .github/scripts/collect-production-jars.py
       - name: Publish GitHub release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: release-artifacts/*.jar
-          fail_on_unmatched_files: true
-          generate_release_notes: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release-artifacts/*.jar --verify-tag --generate-notes --title "$GITHUB_REF_NAME"
