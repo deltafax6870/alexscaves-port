@@ -241,16 +241,16 @@ public class BeholderEyeEntity extends ACBaseEntity implements PossessesCamera {
     private void loadChunksAround(boolean load) {
         if (this.level() instanceof ServerLevel serverLevel) {
             if(this.getUsingPlayer() instanceof ServerPlayer serverPlayer){
-                ChunkPos playerChunkPos = new ChunkPos(serverPlayer.blockPosition());
-                TICKET_CONTROLLER.forceChunk(serverLevel, this, playerChunkPos.x, playerChunkPos.z, load, load);
+                ChunkPos playerChunkPos = ChunkPos.containing(serverPlayer.blockPosition());
+                TICKET_CONTROLLER.forceChunk(serverLevel, this, playerChunkPos.x(), playerChunkPos.z(), load, load);
             }
-            ChunkPos chunkPos = new ChunkPos(this.blockPosition());
+            ChunkPos chunkPos = ChunkPos.containing(this.blockPosition());
             int dist = Math.max(LOAD_CHUNK_DISTANCE, serverLevel.getServer().getPlayerList().getViewDistance() / 2);
             for (int i = -dist; i <= dist; i++) {
                 for (int j = -dist; j <= dist; j++) {
-                    TICKET_CONTROLLER.forceChunk(serverLevel, this, chunkPos.x + i, chunkPos.z + j, load, load);
+                    TICKET_CONTROLLER.forceChunk(serverLevel, this, chunkPos.x() + i, chunkPos.z() + j, load, load);
                     if (load && this.getUsingPlayer() instanceof ServerPlayer serverPlayer) {
-                        serverPlayer.connection.send(new ClientboundLevelChunkWithLightPacket(level().getChunk(chunkPos.x + i, chunkPos.z + j), level().getLightEngine(), (BitSet)null, (BitSet)null));
+                        serverPlayer.connection.send(new ClientboundLevelChunkWithLightPacket(level().getChunk(chunkPos.x() + i, chunkPos.z() + j), level().getLightEngine(), (BitSet)null, (BitSet)null));
                     }
                 }
             }

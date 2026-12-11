@@ -149,11 +149,11 @@ public class NuclearExplosionEntity extends ACBaseEntity {
 
     private void loadChunksAround(boolean load) {
         if (this.level() instanceof ServerLevel serverLevel) {
-            ChunkPos chunkPos = new ChunkPos(this.blockPosition());
+            ChunkPos chunkPos = ChunkPos.containing(this.blockPosition());
             int dist = Math.max(getChunksAffected(), serverLevel.getServer().getPlayerList().getViewDistance() / 2);
             for (int i = -dist; i <= dist; i++) {
                 for (int j = -dist; j <= dist; j++) {
-                    TICKET_CONTROLLER.forceChunk(serverLevel, this, chunkPos.x + i, chunkPos.z + j, load, load);
+                    TICKET_CONTROLLER.forceChunk(serverLevel, this, chunkPos.x() + i, chunkPos.z() + j, load, load);
                 }
             }
         }
