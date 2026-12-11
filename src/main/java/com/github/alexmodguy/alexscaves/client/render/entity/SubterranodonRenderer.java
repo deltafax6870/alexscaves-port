@@ -5,10 +5,10 @@ import com.github.alexmodguy.alexscaves.client.model.SubterranodonModel;
 import com.github.alexmodguy.alexscaves.client.render.entity.layer.SubterranodonRiderLayer;
 import com.github.alexmodguy.alexscaves.server.entity.living.SubterranodonEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.MobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class SubterranodonRenderer extends MobRenderer<SubterranodonEntity, SubterranodonModel> {
+public class SubterranodonRenderer extends ACMobRenderer<SubterranodonEntity, SubterranodonModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/subterranodon.png");
     private static final Identifier TEXTURE_RETRO = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/subterranodon_retro.png");
     private static final Identifier TEXTURE_TECTONIC = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/subterranodon_tectonic.png");

@@ -17,7 +17,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
-public class ThrownWasteDrumEntityRenderer extends EntityRenderer<ThrownWasteDrumEntity> {
+public class ThrownWasteDrumEntityRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<ThrownWasteDrumEntity> {
 
     public ThrownWasteDrumEntityRenderer(EntityRendererProvider.Context context) {
         super(context);

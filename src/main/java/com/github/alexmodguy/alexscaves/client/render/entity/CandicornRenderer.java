@@ -8,10 +8,10 @@ import com.github.alexmodguy.alexscaves.server.entity.living.CandicornEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.MobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class CandicornRenderer extends MobRenderer<CandicornEntity, CandicornModel> {
+public class CandicornRenderer extends ACMobRenderer<CandicornEntity, CandicornModel> {
     private static final Identifier TEXTURE_0 = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/candicorn_0.png");
     private static final Identifier TEXTURE_1 = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/candicorn_1.png");
     private static final Identifier TEXTURE_2 = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/candicorn_2.png");

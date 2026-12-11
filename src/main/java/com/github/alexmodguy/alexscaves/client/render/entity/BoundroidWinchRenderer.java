@@ -14,9 +14,9 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -25,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-public class BoundroidWinchRenderer extends MobRenderer<BoundroidWinchEntity, BoundroidWinchModel> {
+public class BoundroidWinchRenderer extends ACMobRenderer<BoundroidWinchEntity, BoundroidWinchModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/boundroid_winch.png");
     private static final Identifier TEXTURE_GLOW = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/boundroid_winch_glow.png");
     private static final Identifier TEXTURE_CHAIN = Identifier.parse("minecraft:textures/block/chain.png");
@@ -114,7 +114,7 @@ public class BoundroidWinchRenderer extends MobRenderer<BoundroidWinchEntity, Bo
         poseStack.popPose();
     }
 
-    class LayerGlow extends RenderLayer<BoundroidWinchEntity, BoundroidWinchModel> {
+    class LayerGlow extends ACRenderLayer<BoundroidWinchEntity, BoundroidWinchModel> {
 
         public LayerGlow() {
             super(BoundroidWinchRenderer.this);
@@ -123,7 +123,7 @@ public class BoundroidWinchRenderer extends MobRenderer<BoundroidWinchEntity, Bo
         public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, BoundroidWinchEntity entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             VertexConsumer ivertexbuilder = bufferIn.getBuffer(ACRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW));
             float alpha = (float) (1F + Math.sin(ageInTicks * 0.1F + 2F)) * 0.1F + 0.5F;
-            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
+            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
         }
     }
 }

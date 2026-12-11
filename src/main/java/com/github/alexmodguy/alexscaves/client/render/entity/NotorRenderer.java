@@ -23,7 +23,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -38,7 +38,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class NotorRenderer extends MobRenderer<NotorEntity, NotorModel> {
+public class NotorRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer<NotorEntity, NotorModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/notor.png");
     private static final Identifier TEXTURE_GLOW = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/notor_glow.png");
     private static final Identifier TEXTURE_EYES = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/notor_eyes.png");
@@ -74,7 +74,7 @@ public class NotorRenderer extends MobRenderer<NotorEntity, NotorModel> {
             Vec3 hologramScanPos = entity.getBeamEndPosition(partialTicks);
             float beamProgress = entity.getBeamProgress(partialTicks);
             if (hologramEntity != null && entity.showingHologram()) {
-                PostEffectRegistry.renderEffectForNextTick(ClientProxy.HOLOGRAM_SHADER);
+                com.github.alexmodguy.alexscaves.client.render.state.ACGeometrySnapshot.requestEffect(ClientProxy.HOLOGRAM_SHADER);
                 poseStack.pushPose();
                 poseStack.translate(hologramScanPos.x - renderAt.x, hologramScanPos.y - renderAt.y, hologramScanPos.z - renderAt.z);
                 poseStack.scale(1F, entity.getHologramProgress(partialTicks), 1F);
@@ -100,7 +100,7 @@ public class NotorRenderer extends MobRenderer<NotorEntity, NotorModel> {
                 }
                 PoseStack.Pose posestack$pose = poseStack.last();
                 Matrix4f matrix4f1 = posestack$pose.pose();
-                PostEffectRegistry.renderEffectForNextTick(ClientProxy.HOLOGRAM_SHADER);
+                com.github.alexmodguy.alexscaves.client.render.state.ACGeometrySnapshot.requestEffect(ClientProxy.HOLOGRAM_SHADER);
                 VertexConsumer lightConsumer = source.getBuffer(ACRenderTypes.getHologramLights());
                 shineOriginVertex(lightConsumer, matrix4f1, 0, 0);
                 shineLeftCornerVertex(lightConsumer, matrix4f1, length, width, 0, 0);
@@ -113,9 +113,9 @@ public class NotorRenderer extends MobRenderer<NotorEntity, NotorModel> {
     }
 
     public static <E extends Entity> void renderEntityInHologram(E entityIn, double x, double y, double z, float yaw, float partialTicks, PoseStack matrixStack, MultiBufferSource bufferIn, int packedLight) {
-        PostEffectRegistry.renderEffectForNextTick(ClientProxy.HOLOGRAM_SHADER);
+        com.github.alexmodguy.alexscaves.client.render.state.ACGeometrySnapshot.requestEffect(ClientProxy.HOLOGRAM_SHADER);
 
-        EntityRenderer<? super E> render = null;
+        EntityRenderer<? super E, ?> render = null;
         EntityRenderDispatcher manager = Minecraft.getInstance().getEntityRenderDispatcher();
         try {
             render = manager.getRenderer(entityIn);
@@ -143,9 +143,9 @@ public class NotorRenderer extends MobRenderer<NotorEntity, NotorModel> {
                 entityIn.xRotO = 0;
                 entityIn.setYRot(0);
                 entityIn.yRotO = 0;
-                if (render instanceof LivingEntityRenderer renderer && renderer.getModel() != null) {
-                    EntityModel model = renderer.getModel();
-                    Identifier texture = render.getTextureLocation(entityIn);
+                if (render instanceof com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer renderer && renderer.getModel() != null) {
+                    com.github.alexthe666.citadel.client.model.basic.BasicEntityModel model = renderer.getModel();
+                    Identifier texture = renderer.getTextureLocation(living);
                     if(entityIn instanceof DeepOneMageEntity){
                         texture = DeepOneMageRenderer.TEXTURE;
                     }else if(entityIn instanceof GummyBearEntity gummyBearEntity && renderer instanceof GummyBearRenderer gummyBearRenderer){
@@ -158,11 +158,6 @@ public class NotorRenderer extends MobRenderer<NotorEntity, NotorModel> {
                     model.young = living.isBaby();
                     model.riding = shouldSit;
                     model.attackTime = living.getAttackAnim(partialTicks);
-                    boolean prevCrouching = false;
-                    if (model instanceof HumanoidModel<?> humanoidModel) {
-                        prevCrouching = humanoidModel.crouching;
-                        humanoidModel.crouching = false;
-                    }
                     if(model instanceof UnderzealotModel underzealotModel){
                         underzealotModel.noBurrowing = true;
                     }
@@ -193,27 +188,41 @@ public class NotorRenderer extends MobRenderer<NotorEntity, NotorModel> {
                         gummyBearModel.ignoreColor = true;
                     }
                     matrixStack.scale(-living.getScale(), -living.getScale(), living.getScale());
-                    ((LivingEntityRendererAccessor)renderer).scaleForHologram(living, matrixStack, partialTicks);
+                    renderer.scaleForHologram(living, matrixStack, partialTicks);
                     if(entityIn instanceof CaramelCubeEntity caramelCubeEntity){
                         float scaleBy = caramelCubeEntity.getSlimeSize() == 2 ? 4 : caramelCubeEntity.getSlimeSize() == 1 ? 2 : 1;
                         matrixStack.translate(0, -scaleBy * 0.25F, 0);
                     }
                     model.renderToBuffer(matrixStack, ivertexbuilder, 240, OverlayTexture.NO_OVERLAY, -1);
                     matrixStack.popPose();
-                    if (model instanceof HumanoidModel<?> humanoidModel) {
-                        humanoidModel.crouching = prevCrouching;
-                    }
                     if(model instanceof GummyBearModel gummyBearModel){
                         gummyBearModel.ignoreColor = false;
                     }
-                }else if(render instanceof FerrouslimeRenderer && living instanceof FerrouslimeEntity ferrouslime){
+                }else if(render instanceof FerrouslimeRenderer ferrouslimeRenderer && living instanceof FerrouslimeEntity ferrouslime){
                     matrixStack.pushPose();
                     matrixStack.translate(0, -1, 0);
                     matrixStack.scale(-living.getScale(), -living.getScale(), living.getScale());
-                    VertexConsumer ivertexbuilder = bufferIn.getBuffer(ACRenderTypes.getHologram(render.getTextureLocation(entityIn)));
+                    VertexConsumer ivertexbuilder = bufferIn.getBuffer(ACRenderTypes.getHologram(ferrouslimeRenderer.getTextureLocation(ferrouslime)));
                     FerrouslimeRenderer.FERROUSLIME_MODEL.setupAnim(ferrouslime, 0.0F, 0.0F, -0.1F, 0.0F, 0.0F);
                     FerrouslimeRenderer.FERROUSLIME_MODEL.renderToBuffer(matrixStack, ivertexbuilder, 240, OverlayTexture.NO_OVERLAY, -1);
                     matrixStack.popPose();
+                }
+                else if (render instanceof LivingEntityRenderer renderer) {
+                    // Native vanilla models consume a detached render state rather than a live mob.
+                    var state = (net.minecraft.client.renderer.entity.state.LivingEntityRenderState)renderer.createRenderState(living, partialTicks);
+                    state.bodyRot = state.yRot = state.xRot = 0;
+                    state.walkAnimationPos = state.walkAnimationSpeed = 0;
+                    state.ageInTicks = -0.1F;
+                    state.isUpsideDown = false;
+                    if (state instanceof net.minecraft.client.renderer.entity.state.HumanoidRenderState humanoid) humanoid.isCrouching = false;
+                    EntityModel nativeModel = renderer.getModel();
+                    nativeModel.setupAnim(state);
+                    matrixStack.pushPose();
+                    try {
+                        matrixStack.scale(-living.getScale(), -living.getScale(), living.getScale());
+                        ((LivingEntityRendererAccessor)renderer).scaleForHologram(living, matrixStack, partialTicks);
+                        nativeModel.renderToBuffer(matrixStack, bufferIn.getBuffer(ACRenderTypes.getHologram(renderer.getTextureLocation(state))), 240, OverlayTexture.NO_OVERLAY, -1);
+                    } finally { matrixStack.popPose(); }
                 }
                 entityIn.setXRot(xRot);
                 entityIn.xRotO = xRotOld;
@@ -224,7 +233,6 @@ public class NotorRenderer extends MobRenderer<NotorEntity, NotorModel> {
                 living.yBodyRot = yBodyRot;
                 living.yBodyRotO = yBodyRotOld;
             }
-            Minecraft.getInstance().getMainRenderTarget().bindWrite(false);
         } catch (Throwable throwable3) {
             CrashReport crashreport = CrashReport.forThrowable(throwable3, "Rendering entity in world");
             CrashReportCategory crashreportcategory = crashreport.addCategory("Entity being rendered");
@@ -254,7 +262,7 @@ public class NotorRenderer extends MobRenderer<NotorEntity, NotorModel> {
         return TEXTURE;
     }
 
-    class LayerGlow extends RenderLayer<NotorEntity, NotorModel> {
+    class LayerGlow extends ACRenderLayer<NotorEntity, NotorModel> {
 
         public LayerGlow() {
             super(NotorRenderer.this);
@@ -263,15 +271,15 @@ public class NotorRenderer extends MobRenderer<NotorEntity, NotorModel> {
         public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, NotorEntity entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             VertexConsumer ivertexbuilder = bufferIn.getBuffer(ACRenderTypes.getGhostly(TEXTURE_GLOW));
             float alpha = 1F;
-            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
+            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
             VertexConsumer ivertexbuilder2;
             if (entitylivingbaseIn.getBeamProgress(partialTicks) > 0) {
-                PostEffectRegistry.renderEffectForNextTick(ClientProxy.HOLOGRAM_SHADER);
+                com.github.alexmodguy.alexscaves.client.render.state.ACGeometrySnapshot.requestEffect(ClientProxy.HOLOGRAM_SHADER);
                 ivertexbuilder2 = bufferIn.getBuffer(ACRenderTypes.getHologram(TEXTURE_EYES));
             } else {
                 ivertexbuilder2 = bufferIn.getBuffer(RenderTypes.eyes(TEXTURE_EYES));
             }
-            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder2, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, 1.0F));
+            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder2, packedLightIn, com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, 1.0F));
 
         }
     }

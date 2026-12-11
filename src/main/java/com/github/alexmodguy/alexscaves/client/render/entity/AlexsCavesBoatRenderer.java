@@ -23,7 +23,7 @@ import org.joml.Quaternionf;
 
 import java.util.HashMap;
 
-public class AlexsCavesBoatRenderer<T extends Boat & AlexsCavesBoat> extends EntityRenderer<T> {
+public class AlexsCavesBoatRenderer<T extends Boat & AlexsCavesBoat> extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<T> {
 
     private final HashMap<AlexsCavesBoat.Type, Identifier> textureMap = new HashMap<>();
     private final HashMap<AlexsCavesBoat.Type, ACBoatModel> modelMap = new HashMap<>();

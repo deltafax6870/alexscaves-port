@@ -28,7 +28,7 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class SpinningPeppermintRenderer extends EntityRenderer<SpinningPeppermintEntity> {
+public class SpinningPeppermintRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<SpinningPeppermintEntity> {
 
     public SpinningPeppermintRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -37,7 +37,7 @@ public class SpinningPeppermintRenderer extends EntityRenderer<SpinningPeppermin
 
     public void render(SpinningPeppermintEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource source, int lightIn) {
         super.render(entity, entityYaw, partialTicks, poseStack, source, lightIn);
-        PostEffectRegistry.renderEffectForNextTick(ClientProxy.PURPLE_WITCH_SHADER);
+        com.github.alexmodguy.alexscaves.client.render.state.ACGeometrySnapshot.requestEffect(ClientProxy.PURPLE_WITCH_SHADER);
         float ageInTicks = partialTicks + entity.tickCount;
         float despawnsIn = entity.getDespawnTime(partialTicks);
         float minAge = Math.min(1F, Math.min(ageInTicks, despawnsIn) / 10F);

@@ -20,7 +20,7 @@ import org.joml.Matrix4f;
 
 import static net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY;
 
-public class WaterBoltRenderer extends EntityRenderer<WaterBoltEntity> {
+public class WaterBoltRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<WaterBoltEntity> {
 
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/deep_one/water_bolt.png");
     private static final Identifier OVERLAY_TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/deep_one/water_bolt_overlay.png");

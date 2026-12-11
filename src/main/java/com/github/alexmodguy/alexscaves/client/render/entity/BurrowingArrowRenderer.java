@@ -16,7 +16,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
-public class BurrowingArrowRenderer extends EntityRenderer<BurrowingArrowEntity> {
+public class BurrowingArrowRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<BurrowingArrowEntity> {
 
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/burrowing_arrow.png");
     private static final BurrowingArrowModel MODEL = new BurrowingArrowModel();

@@ -12,13 +12,13 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACItemInHandLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.resources.Identifier;
 
-public class DeepOneKnightRenderer extends MobRenderer<DeepOneKnightEntity, DeepOneKnightModel> {
+public class DeepOneKnightRenderer extends ACMobRenderer<DeepOneKnightEntity, DeepOneKnightModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/deep_one/deep_one_knight.png");
     private static final Identifier TEXTURE_NOON = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/deep_one/deep_one_knight_noon.png");
     private static final Identifier TEXTURE_GLOW = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/deep_one/deep_one_knight_glow.png");
@@ -26,7 +26,7 @@ public class DeepOneKnightRenderer extends MobRenderer<DeepOneKnightEntity, Deep
     public DeepOneKnightRenderer(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new DeepOneKnightModel(), 0.45F);
         this.addLayer(new LayerGlow());
-        this.addLayer(new ItemInHandLayer<>(this, renderManagerIn.getItemInHandRenderer()));
+        this.addLayer(new ACItemInHandLayer<>(this, renderManagerIn.getItemModelResolver()));
     }
 
     @Override
@@ -40,7 +40,7 @@ public class DeepOneKnightRenderer extends MobRenderer<DeepOneKnightEntity, Deep
         return entity.isNoon() ? TEXTURE_NOON : TEXTURE;
     }
 
-    class LayerGlow extends RenderLayer<DeepOneKnightEntity, DeepOneKnightModel> {
+    class LayerGlow extends ACRenderLayer<DeepOneKnightEntity, DeepOneKnightModel> {
 
         public LayerGlow() {
             super(DeepOneKnightRenderer.this);
@@ -50,7 +50,7 @@ public class DeepOneKnightRenderer extends MobRenderer<DeepOneKnightEntity, Deep
             if (!entitylivingbaseIn.isInvisible() && !entitylivingbaseIn.isNoon()) {
                 VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.eyes(TEXTURE_GLOW));
                 float alpha = 1.0F;
-                this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, 240, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
+                this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, 240, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
             }
         }
     }

@@ -19,9 +19,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -38,7 +38,7 @@ import java.util.Map;
 import java.util.UUID;
 
 
-public class MagnetronRenderer extends MobRenderer<MagnetronEntity, MagnetronModel> {
+public class MagnetronRenderer extends ACMobRenderer<MagnetronEntity, MagnetronModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/magnetron.png");
     private static final Identifier TEXTURE_GLOW_RED = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/magnetron_glow_red.png");
     private static final Identifier TEXTURE_GLOW_BLUE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/magnetron_glow_blue.png");
@@ -213,7 +213,7 @@ public class MagnetronRenderer extends MobRenderer<MagnetronEntity, MagnetronMod
         return TEXTURE;
     }
 
-    class LayerGlow extends RenderLayer<MagnetronEntity, MagnetronModel> {
+    class LayerGlow extends ACRenderLayer<MagnetronEntity, MagnetronModel> {
 
         public LayerGlow() {
             super(MagnetronRenderer.this);
@@ -222,12 +222,12 @@ public class MagnetronRenderer extends MobRenderer<MagnetronEntity, MagnetronMod
         public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, MagnetronEntity entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             float alpha1 = (float) (Math.sin(ageInTicks * 0.1F)) * 0.5F + 0.5F;
             VertexConsumer ivertexbuilder1 = bufferIn.getBuffer(ACRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW_BLUE));
-            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder1, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha1));
+            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder1, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha1));
             float alpha2 = (float) (Math.cos(ageInTicks * 0.1F)) * 0.5F + 0.5F;
             VertexConsumer ivertexbuilder2 = bufferIn.getBuffer(ACRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW_RED));
-            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder2, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha2));
+            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder2, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha2));
             VertexConsumer ivertexbuilder3 = bufferIn.getBuffer(RenderTypes.eyes(TEXTURE_GLOW_EYES));
-            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder3, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
+            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder3, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
         }
     }
 }

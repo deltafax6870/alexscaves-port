@@ -11,13 +11,13 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.MobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.entity.PartEntity;
 
 import javax.annotation.Nullable;
 
-public class GossamerWormRenderer extends MobRenderer<GossamerWormEntity, GossamerWormModel> implements CustomBookEntityRenderer {
+public class GossamerWormRenderer extends ACMobRenderer<GossamerWormEntity, GossamerWormModel> implements CustomBookEntityRenderer {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/gossamer_worm.png");
 
     private boolean sepia;
@@ -48,7 +48,7 @@ public class GossamerWormRenderer extends MobRenderer<GossamerWormEntity, Gossam
     protected RenderType getRenderType(GossamerWormEntity gossamerWorm, boolean normal, boolean translucent, boolean outline) {
         Identifier resourcelocation = this.getTextureLocation(gossamerWorm);
         if (translucent) {
-            return RenderType.itemEntityTranslucentCull(resourcelocation);
+            return net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucentCullItemTarget(resourcelocation);
         } else if (normal) {
             return sepia ? ACRenderTypes.getBookWidget(resourcelocation, true) : ACRenderTypes.getGhostly(resourcelocation);
         } else {

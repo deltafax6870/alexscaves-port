@@ -30,7 +30,7 @@ import org.joml.Matrix4f;
 
 import static net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY;
 
-public class SubmarineRenderer extends EntityRenderer<SubmarineEntity> {
+public class SubmarineRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<SubmarineEntity> {
 
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/submarine/submarine.png");
     private static final Identifier TEXTURE_EXPOSED = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/submarine/submarine_exposed.png");

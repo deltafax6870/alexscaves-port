@@ -13,15 +13,15 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.entity.PartEntity;
 
 import javax.annotation.Nullable;
 
-public class HullbreakerRenderer extends MobRenderer<HullbreakerEntity, HullbreakerModel> implements CustomBookEntityRenderer {
+public class HullbreakerRenderer extends ACMobRenderer<HullbreakerEntity, HullbreakerModel> implements CustomBookEntityRenderer {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/hullbreaker.png");
     private static final Identifier TEXTURE_GLOW = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/hullbreaker_glow.png");
     private boolean sepia;
@@ -40,7 +40,7 @@ public class HullbreakerRenderer extends MobRenderer<HullbreakerEntity, Hullbrea
     protected RenderType getRenderType(HullbreakerEntity mob, boolean normal, boolean translucent, boolean outline) {
         Identifier resourcelocation = this.getTextureLocation(mob);
         if (translucent) {
-            return RenderType.itemEntityTranslucentCull(resourcelocation);
+            return net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucentCullItemTarget(resourcelocation);
         } else if (normal) {
             return sepia ? ACRenderTypes.getBookWidget(resourcelocation, true) : RenderTypes.entityTranslucent(resourcelocation);
         } else {
@@ -77,7 +77,7 @@ public class HullbreakerRenderer extends MobRenderer<HullbreakerEntity, Hullbrea
         this.sepia = sepiaFlag;
     }
 
-    class LayerGlow extends RenderLayer<HullbreakerEntity, HullbreakerModel> {
+    class LayerGlow extends ACRenderLayer<HullbreakerEntity, HullbreakerModel> {
 
         public LayerGlow() {
             super(HullbreakerRenderer.this);
@@ -86,7 +86,7 @@ public class HullbreakerRenderer extends MobRenderer<HullbreakerEntity, Hullbrea
         public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, HullbreakerEntity entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             VertexConsumer ivertexbuilder = bufferIn.getBuffer(ACRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW));
             float alpha = (float) ((Math.sin(entitylivingbaseIn.getPulseAmount(partialTicks)) + 1.0F) * 0.5F);
-            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
+            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
         }
     }
 }

@@ -18,7 +18,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
-public class DinosaurSpiritRenderer  extends EntityRenderer<DinosaurSpiritEntity> {
+public class DinosaurSpiritRenderer  extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<DinosaurSpiritEntity> {
 
     private static final Identifier SUBTERRANODON_TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/subterranodon.png");
     private static final Identifier TREMORSAURUS_TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/tremorsaurus.png");

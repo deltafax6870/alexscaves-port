@@ -17,7 +17,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
-public class DarkArrowRenderer extends EntityRenderer<DarkArrowEntity> {
+public class DarkArrowRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<DarkArrowEntity> {
 
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/dark_arrow.png");
     private static final DarkArrowModel MODEL = new DarkArrowModel();

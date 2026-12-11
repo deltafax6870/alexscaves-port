@@ -20,7 +20,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-public class MineGuardianAnchorRenderer extends EntityRenderer<MineGuardianAnchorEntity> {
+public class MineGuardianAnchorRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<MineGuardianAnchorEntity> {
 
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/mine_guardian_anchor.png");
     private static final Identifier TEXTURE_CHAIN = Identifier.withDefaultNamespace("textures/block/chain.png");

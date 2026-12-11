@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 
-public class FloaterRenderer extends EntityRenderer<FloaterEntity> {
+public class FloaterRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<FloaterEntity> {
 
     private static final FloaterModel FLOATER_MODEL = new FloaterModel();
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/floater.png");

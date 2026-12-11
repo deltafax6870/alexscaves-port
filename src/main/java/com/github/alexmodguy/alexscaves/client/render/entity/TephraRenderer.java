@@ -16,7 +16,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 
-public class TephraRenderer extends EntityRenderer<TephraEntity> {
+public class TephraRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<TephraEntity> {
 
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/tephra.png");
     private static final TephraModel MODEL = new TephraModel();

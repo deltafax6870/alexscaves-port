@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class FallingTreeBlockRenderer extends EntityRenderer<FallingTreeBlockEntity> {
+public class FallingTreeBlockRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<FallingTreeBlockEntity> {
 
     public FallingTreeBlockRenderer(EntityRendererProvider.Context context) {
         super(context);

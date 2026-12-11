@@ -14,9 +14,9 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.joml.Matrix3f;
@@ -24,7 +24,7 @@ import org.joml.Matrix4f;
 
 import static net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY;
 
-public class MineGuardianRenderer extends MobRenderer<MineGuardianEntity, MineGuardianModel> {
+public class MineGuardianRenderer extends ACMobRenderer<MineGuardianEntity, MineGuardianModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/mine_guardian.png");
     private static final Identifier TEXTURE_SLEEPING = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/mine_guardian_sleeping.png");
     private static final Identifier TEXTURE_EYE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/mine_guardian_eye.png");
@@ -88,7 +88,7 @@ public class MineGuardianRenderer extends MobRenderer<MineGuardianEntity, MineGu
         }
     }
 
-    class LayerGlow extends RenderLayer<MineGuardianEntity, MineGuardianModel> {
+    class LayerGlow extends ACRenderLayer<MineGuardianEntity, MineGuardianModel> {
 
         public LayerGlow() {
             super(MineGuardianRenderer.this);
@@ -98,10 +98,10 @@ public class MineGuardianRenderer extends MobRenderer<MineGuardianEntity, MineGu
             float explodeProgress = entitylivingbaseIn.getExplodeProgress(partialTicks);
             if (!entitylivingbaseIn.isEyeClosed()) {
                 VertexConsumer ivertexbuilder1 = bufferIn.getBuffer(RenderTypes.eyes(TEXTURE_EYE));
-                this.getParentModel().renderToBuffer(poseStack, ivertexbuilder1, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
+                this.getParentModel().renderToBuffer(poseStack, ivertexbuilder1, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
             }
             VertexConsumer ivertexbuilder4 = bufferIn.getBuffer(ACRenderTypes.getEyesAlphaEnabled(TEXTURE_EXPLODE));
-            this.getParentModel().renderToBuffer(poseStack, ivertexbuilder4, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, explodeProgress));
+            this.getParentModel().renderToBuffer(poseStack, ivertexbuilder4, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, explodeProgress));
 
         }
     }

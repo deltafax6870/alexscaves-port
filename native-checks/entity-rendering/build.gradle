@@ -1,0 +1,29 @@
+plugins { id 'java-library'; id 'net.neoforged.moddev' }
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+neoForge { version = '26.1.2.122' }
+sourceSets.main.java {
+    setSrcDirs(['../../src/main/java','src/main/java'])
+    include 'com/github/alexmodguy/alexscaves/client/render/state/**'
+    include 'portchecks/entity/**'
+}
+dependencies { implementation files(providers.gradleProperty('citadelJar').orElse('../../.local/dependencies/citadel-26.1.2-2.7.1-port26.1.2-SNAPSHOT.jar').get()) }
+neoForge {
+    mods { alexscaves_entity_checks { sourceSet sourceSets.main } }
+    runs {
+        client {
+            client()
+            gameDirectory = rootProject.layout.projectDirectory.dir('.local/entity-probe-client')
+            jvmArguments.addAll(['-Xms256M','-Xmx2G'])
+            if (providers.gradleProperty('portFixtureRunId').isPresent()) jvmArguments.add('-Dportedmod.fixtureRun=' + providers.gradleProperty('portFixtureRunId').get())
+        }
+    }
+}
+tasks.named('jar') { doFirst { throw new GradleException('The entity rendering fixture cannot be packaged as a production mod.') } }
+tasks.named('runClient') {
+    doFirst {
+        def game = rootProject.file('.local/entity-probe-client'); game.mkdirs()
+        new File(game,'options.txt').text='onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:2\nsimulationDistance:5\nresourcePacks:[]\nincompatibleResourcePacks:[]\ntutorialStep:none\n'
+        new File(game,'native-entity-checks.passed').delete()
+    }
+    doLast { if (!rootProject.file('.local/entity-probe-client/native-entity-checks.passed').isFile()) throw new GradleException('Native entity capture checks did not complete.') }
+}

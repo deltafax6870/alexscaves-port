@@ -11,13 +11,13 @@ import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.ArmedModel;
+import com.github.alexmodguy.alexscaves.client.render.state.ACArmedModel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.phys.Vec3;
 
-public class DeepOneMageModel extends AdvancedEntityModel<DeepOneMageEntity> implements ArmedModel {
+public class DeepOneMageModel extends AdvancedEntityModel<DeepOneMageEntity> implements ACArmedModel {
     private final AdvancedModelBox body;
     private final AdvancedModelBox eye;
     private final AdvancedModelBox smTentaclefront;

@@ -17,3 +17,7 @@ if (providers.gradleProperty('portShaderProbe').isPresent()) {
     include 'renderProbe'
     project(':renderProbe').projectDir = file('native-checks/render-pipelines')
 }
+if (providers.gradleProperty('portEntityProbe').isPresent()) {
+    include 'entityProbe'
+    project(':entityProbe').projectDir = file('native-checks/entity-rendering')
+}

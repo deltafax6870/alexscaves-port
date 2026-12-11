@@ -7,17 +7,19 @@ import com.github.alexmodguy.alexscaves.server.entity.living.TremorsaurusEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.renderer.entity.layers.EnergySwirlLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayerParent;
+import com.github.alexmodguy.alexscaves.client.render.state.ACEnergySwirlLayer;
 import net.minecraft.resources.Identifier;
 
-public class GumbeeperEnergySwirlLayer extends EnergySwirlLayer<GumbeeperEntity, GumbeeperModel> {
+public class GumbeeperEnergySwirlLayer extends ACEnergySwirlLayer<GumbeeperEntity, GumbeeperModel> {
     private static final Identifier POWER_LOCATION = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/gumbeeper_charged.png");
     private final GumbeeperModel model = new GumbeeperModel(1.0F);
 
-    public GumbeeperEnergySwirlLayer(RenderLayerParent<GumbeeperEntity, GumbeeperModel> renderer) {
+    public GumbeeperEnergySwirlLayer(ACRenderLayerParent<GumbeeperEntity, GumbeeperModel> renderer) {
         super(renderer);
     }
+
+    @Override protected boolean isPowered(GumbeeperEntity entity) { return entity.isPowered(); }
 
     protected float xOffset(float f) {
         return f * 0.01F;
@@ -27,7 +29,7 @@ public class GumbeeperEnergySwirlLayer extends EnergySwirlLayer<GumbeeperEntity,
         return POWER_LOCATION;
     }
 
-    protected EntityModel<GumbeeperEntity> model() {
+    protected GumbeeperModel model() {
         return this.model;
     }
 }

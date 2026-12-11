@@ -16,7 +16,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
-public class ExtinctionSpearRenderer extends EntityRenderer<ExtinctionSpearEntity> {
+public class ExtinctionSpearRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<ExtinctionSpearEntity> {
 
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/extinction_spear.png");
     private static final ExtinctionSpearModel MODEL = new ExtinctionSpearModel();

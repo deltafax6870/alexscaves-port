@@ -10,12 +10,12 @@ import com.github.alexthe666.citadel.client.model.ModelAnimator;
 import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.model.ArmedModel;
+import com.github.alexmodguy.alexscaves.client.render.state.ACArmedModel;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.client.IArmPoseTransformer;
 
-public class LicowitchModel extends AdvancedEntityModel<LicowitchEntity> implements ArmedModel {
+public class LicowitchModel extends AdvancedEntityModel<LicowitchEntity> implements ACArmedModel {
     
     private final AdvancedModelBox main;
     private final AdvancedModelBox body;

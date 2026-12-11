@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 
-public class EmptyRenderer<T extends Entity> extends EntityRenderer<T> {
+public class EmptyRenderer<T extends Entity> extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<T> {
 
     public EmptyRenderer(EntityRendererProvider.Context context) {
         super(context);

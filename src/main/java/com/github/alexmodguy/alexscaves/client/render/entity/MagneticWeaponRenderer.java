@@ -29,7 +29,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-public class MagneticWeaponRenderer extends EntityRenderer<MagneticWeaponEntity> {
+public class MagneticWeaponRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<MagneticWeaponEntity> {
 
     private Map<UUID, LightningRender> lightningRenderMap = new HashMap<>();
 

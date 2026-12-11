@@ -16,7 +16,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
-public class LimestoneSpearRenderer extends EntityRenderer<LimestoneSpearEntity> {
+public class LimestoneSpearRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<LimestoneSpearEntity> {
 
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/limestone_spear.png");
     private static final LimestoneSpearModel MODEL = new LimestoneSpearModel();

@@ -11,12 +11,12 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.resources.Identifier;
 
-public class GammaroachRenderer extends MobRenderer<GammaroachEntity, GammaroachModel> {
+public class GammaroachRenderer extends ACMobRenderer<GammaroachEntity, GammaroachModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/gammaroach.png");
     private static final Identifier TEXTURE_EYES = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/gammaroach_eyes.png");
 
@@ -36,7 +36,7 @@ public class GammaroachRenderer extends MobRenderer<GammaroachEntity, Gammaroach
         return TEXTURE;
     }
 
-    class LayerGlow extends RenderLayer<GammaroachEntity, GammaroachModel> {
+    class LayerGlow extends ACRenderLayer<GammaroachEntity, GammaroachModel> {
 
         public LayerGlow() {
             super(GammaroachRenderer.this);
@@ -45,7 +45,7 @@ public class GammaroachRenderer extends MobRenderer<GammaroachEntity, Gammaroach
         public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, GammaroachEntity entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.eyes(TEXTURE_EYES));
             float alpha = 1.0F;
-            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
+            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
         }
     }
 }

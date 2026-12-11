@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class MovingMetalBlockRenderer extends EntityRenderer<MovingMetalBlockEntity> {
+public class MovingMetalBlockRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<MovingMetalBlockEntity> {
 
     public MovingMetalBlockRenderer(EntityRendererProvider.Context context) {
         super(context);

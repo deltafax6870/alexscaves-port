@@ -12,11 +12,11 @@ import net.minecraft.ReportedException;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
-public class SubterranodonRiderLayer extends RenderLayer<SubterranodonEntity, SubterranodonModel> {
+public class SubterranodonRiderLayer extends ACRenderLayer<SubterranodonEntity, SubterranodonModel> {
 
     public SubterranodonRiderLayer(SubterranodonRenderer render) {
         super(render);

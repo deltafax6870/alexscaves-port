@@ -18,15 +18,15 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACItemInHandLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.resources.Identifier;
 
 import javax.annotation.Nullable;
 
-public class GummyBearRenderer extends MobRenderer<GummyBearEntity, GummyBearModel> implements CustomBookEntityRenderer {
+public class GummyBearRenderer extends ACMobRenderer<GummyBearEntity, GummyBearModel> implements CustomBookEntityRenderer {
     public static final GummyBearModel OUTSIDE_MODEL = new GummyBearModel(0.0F);
     private static final Identifier TEXTURE_RED = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/gummy_bear_red.png");
     private static final Identifier TEXTURE_GREEN = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/gummy_bear_green.png");
@@ -39,7 +39,7 @@ public class GummyBearRenderer extends MobRenderer<GummyBearEntity, GummyBearMod
     public GummyBearRenderer(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new GummyBearModel(-1.8F), 0.85F);
         this.addLayer(new LayerOutside());
-        this.addLayer(new ItemInHandLayer<>(this, renderManagerIn.getItemInHandRenderer()));
+        this.addLayer(new ACItemInHandLayer<>(this, renderManagerIn.getItemModelResolver()));
         this.addLayer(new GummyBearHeldMobLayer(this));
         this.addLayer(new LicowitchPossessionLayer<>(this, new GummyBearModel(0.0F), this::getOutsideTextureLocation));
     }
@@ -62,7 +62,7 @@ public class GummyBearRenderer extends MobRenderer<GummyBearEntity, GummyBearMod
     protected RenderType getRenderType(GummyBearEntity gummyBearEntity, boolean notInvisible, boolean renderAsItemCull, boolean outline) {
         Identifier resourcelocation = this.getTextureLocation(gummyBearEntity);
         if (renderAsItemCull) {
-            return RenderType.itemEntityTranslucentCull(resourcelocation);
+            return net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucentCullItemTarget(resourcelocation);
         } else if (notInvisible) {
             return sepia ? ACRenderTypes.getBookWidget(resourcelocation, true) : RenderTypes.entityTranslucent(resourcelocation);
         } else {
@@ -91,7 +91,7 @@ public class GummyBearRenderer extends MobRenderer<GummyBearEntity, GummyBearMod
         this.sepia = sepiaFlag;
     }
 
-    class LayerOutside extends RenderLayer<GummyBearEntity, GummyBearModel> {
+    class LayerOutside extends ACRenderLayer<GummyBearEntity, GummyBearModel> {
 
 
         public LayerOutside() {
@@ -102,7 +102,7 @@ public class GummyBearRenderer extends MobRenderer<GummyBearEntity, GummyBearMod
             if (!entitylivingbaseIn.isInvisible()) {
                 this.getParentModel().copyPropertiesTo(OUTSIDE_MODEL);
                 OUTSIDE_MODEL.setupAnim(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-                OUTSIDE_MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(sepia ? ACRenderTypes.getBookWidget(getOutsideTextureLocation(entitylivingbaseIn), true) : RenderTypes.entityTranslucent(getOutsideTextureLocation(entitylivingbaseIn))), packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
+                OUTSIDE_MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(sepia ? ACRenderTypes.getBookWidget(getOutsideTextureLocation(entitylivingbaseIn), true) : RenderTypes.entityTranslucent(getOutsideTextureLocation(entitylivingbaseIn))), packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
             }
         }
     }

@@ -13,9 +13,9 @@ import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -23,7 +23,7 @@ import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nullable;
 
-public class SeaPigRenderer extends MobRenderer<SeaPigEntity, SeaPigModel> implements CustomBookEntityRenderer {
+public class SeaPigRenderer extends ACMobRenderer<SeaPigEntity, SeaPigModel> implements CustomBookEntityRenderer {
 
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/sea_pig.png");
     private static final Identifier TEXTURE_INNARDS = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/sea_pig_innards.png");
@@ -49,7 +49,7 @@ public class SeaPigRenderer extends MobRenderer<SeaPigEntity, SeaPigModel> imple
         this.sepia = sepiaFlag;
     }
 
-    class LayerOutside extends RenderLayer<SeaPigEntity, SeaPigModel> {
+    class LayerOutside extends ACRenderLayer<SeaPigEntity, SeaPigModel> {
 
         private ItemInHandRenderer itemInHandRenderer;
 
@@ -74,7 +74,7 @@ public class SeaPigRenderer extends MobRenderer<SeaPigEntity, SeaPigModel> imple
 
             }
             VertexConsumer ivertexbuilder1 = bufferIn.getBuffer(SeaPigRenderer.this.sepia ? ACRenderTypes.getBookWidget(TEXTURE, true) : RenderTypes.entityTranslucent(TEXTURE));
-            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder1, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
+            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder1, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
         }
     }
 

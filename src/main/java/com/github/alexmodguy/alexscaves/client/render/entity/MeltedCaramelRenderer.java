@@ -16,7 +16,7 @@ import net.minecraft.resources.Identifier;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-public class MeltedCaramelRenderer extends EntityRenderer<MeltedCaramelEntity> {
+public class MeltedCaramelRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<MeltedCaramelEntity> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/caramel_cube/melted_caramel.png");
 
     public MeltedCaramelRenderer(EntityRendererProvider.Context context) {

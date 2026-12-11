@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class CrushedBlockRenderer extends EntityRenderer<CrushedBlockEntity> {
+public class CrushedBlockRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<CrushedBlockEntity> {
 
     public CrushedBlockRenderer(EntityRendererProvider.Context context) {
         super(context);

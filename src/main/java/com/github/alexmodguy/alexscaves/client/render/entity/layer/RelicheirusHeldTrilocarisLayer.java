@@ -14,10 +14,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.world.entity.Entity;
 
-public class RelicheirusHeldTrilocarisLayer extends RenderLayer<RelicheirusEntity, RelicheirusModel> {
+public class RelicheirusHeldTrilocarisLayer extends ACRenderLayer<RelicheirusEntity, RelicheirusModel> {
 
     public RelicheirusHeldTrilocarisLayer(RelicheirusRenderer render) {
         super(render);
@@ -42,14 +42,14 @@ public class RelicheirusHeldTrilocarisLayer extends RenderLayer<RelicheirusEntit
     }
 
     public <E extends Entity> void renderEntity(E entityIn, double x, double y, double z, float yaw, float partialTicks, PoseStack matrixStack, MultiBufferSource bufferIn, int packedLight) {
-        EntityRenderer<? super E> render = null;
+        EntityRenderer<? super E, ?> render = null;
         EntityRenderDispatcher manager = Minecraft.getInstance().getEntityRenderDispatcher();
         try {
             render = manager.getRenderer(entityIn);
 
             if (render != null) {
                 try {
-                    render.render(entityIn, yaw, partialTicks, matrixStack, bufferIn, packedLight);
+                    com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer.renderNested(entityIn, yaw, partialTicks, matrixStack, bufferIn, packedLight);
                 } catch (Throwable throwable1) {
                     throw new ReportedException(CrashReport.forThrowable(throwable1, "Rendering entity in world"));
                 }

@@ -12,13 +12,15 @@ import org.spongepowered.asm.mixin.Shadow;
 @Mixin(LivingEntityRenderer.class)
 public abstract class LivingEntityRendererMixin extends EntityRenderer implements LivingEntityRendererAccessor {
 
-    @Shadow protected abstract void scale(LivingEntity living, PoseStack poseStack, float f);
+    @Shadow protected abstract void scale(net.minecraft.client.renderer.entity.state.LivingEntityRenderState state, PoseStack poseStack);
 
     protected LivingEntityRendererMixin(EntityRendererProvider.Context context) {
         super(context);
     }
 
     public void scaleForHologram(LivingEntity entity, PoseStack poseStack, float partialTicks) {
-        this.scale(entity, poseStack, partialTicks);
+        var renderer = (LivingEntityRenderer)(Object)this;
+        var state = (net.minecraft.client.renderer.entity.state.LivingEntityRenderState)renderer.createRenderState(entity, partialTicks);
+        this.scale(state, poseStack);
     }
 }

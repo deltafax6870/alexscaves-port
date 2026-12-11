@@ -12,15 +12,15 @@ import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nullable;
 
-public class VallumraptorRenderer extends MobRenderer<VallumraptorEntity, VallumraptorModel> {
+public class VallumraptorRenderer extends ACMobRenderer<VallumraptorEntity, VallumraptorModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/vallumraptor.png");
     private static final Identifier TEXTURE_ELDER = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/vallumraptor_elder.png");
     private static final Identifier TEXTURE_ALAN = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/vallumraptor_alan.png");
@@ -68,7 +68,7 @@ public class VallumraptorRenderer extends MobRenderer<VallumraptorEntity, Vallum
         }
     }
 
-    class ItemLayer extends RenderLayer<VallumraptorEntity, VallumraptorModel> {
+    class ItemLayer extends ACRenderLayer<VallumraptorEntity, VallumraptorModel> {
 
         public ItemLayer() {
             super(VallumraptorRenderer.this);

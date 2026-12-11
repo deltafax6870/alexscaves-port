@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[11,12)"
+license="Unpublished verification fixture"
+[[mods]]
+modId="alexscaves_entity_checks"
+version="1"
+displayName="Native entity capture checks"
+[[dependencies.alexscaves_entity_checks]]
+modId="citadel"
+type="required"
+versionRange="[2.7.1,)"
+ordering="AFTER"
+side="CLIENT"

@@ -9,12 +9,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.resources.Identifier;
 
-public class BoundroidRenderer extends MobRenderer<BoundroidEntity, BoundroidModel> {
+public class BoundroidRenderer extends ACMobRenderer<BoundroidEntity, BoundroidModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/boundroid.png");
     private static final Identifier TEXTURE_SCARED = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/boundroid_scared.png");
 
@@ -34,7 +34,7 @@ public class BoundroidRenderer extends MobRenderer<BoundroidEntity, BoundroidMod
         return entity.isScared() || super.isShaking(entity);
     }
 
-    class LayerGlow extends RenderLayer<BoundroidEntity, BoundroidModel> {
+    class LayerGlow extends ACRenderLayer<BoundroidEntity, BoundroidModel> {
 
         public LayerGlow() {
             super(BoundroidRenderer.this);
@@ -44,7 +44,7 @@ public class BoundroidRenderer extends MobRenderer<BoundroidEntity, BoundroidMod
             VertexConsumer ivertexbuilder = bufferIn.getBuffer(ACRenderTypes.getEyesAlphaEnabled(BoundroidRenderer.this.getTextureLocation(entitylivingbaseIn)));
             float alpha = (float) (1F + Math.sin(ageInTicks * 0.1F + 2F)) * 0.1F + 0.5F;
             this.getParentModel().hideChains();
-            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
+            this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
             this.getParentModel().showChains();
         }
     }

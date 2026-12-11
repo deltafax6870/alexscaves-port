@@ -1,0 +1,19 @@
+# Native entity rendering checks
+
+This optional client fixture compiles the production render-state bridge against native Minecraft 26.1.2 and NeoForge 26.1.2.122. It loads the real Citadel dependency; use a Citadel build containing `PartRenderCapture`.
+
+Run with Java 25:
+
+```sh
+./gradlew -PportEntityProbe :entityProbe:runClient
+```
+
+On a locked or headless desktop:
+
+```sh
+xvfb-run -a -s '-screen 0 1280x720x24 -nolisten tcp' ./gradlew -PportEntityProbe :entityProbe:runClient
+```
+
+The fixture creates its own disposable flat singleplayer world. Two native mobs use the production bridge to extract different posed Citadel parts, colors, and held-item states. A native vanilla cow is submitted as a carried mob through each captured state. Assertions check independent model data after shared-model mutation, held-item extraction, nested entity states, and dispatcher registration. A captured framebuffer and completion marker are written in `.local/entity-probe-client`.
+
+The fixture cannot produce a production JAR. Normal root compilation continues to include the complete mod source tree. Passing this focused check does not establish that Alex’s Caves as a whole compiles or is ready for gameplay. Software OpenGL validates rendering behavior here; it does not measure hardware gaming performance.

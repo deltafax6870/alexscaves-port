@@ -22,7 +22,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
-public class GumWormSegmentRenderer extends EntityRenderer<GumWormSegmentEntity> {
+public class GumWormSegmentRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<GumWormSegmentEntity> {
 
     private static final Identifier TEXTURE_0 = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/gum_worm_segment_0.png");
     private static final Identifier TEXTURE_1 = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/gum_worm_segment_1.png");

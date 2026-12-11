@@ -11,10 +11,10 @@ import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.model.ArmedModel;
+import com.github.alexmodguy.alexscaves.client.render.state.ACArmedModel;
 import net.minecraft.world.entity.HumanoidArm;
 
-public class GummyBearModel extends AdvancedEntityModel<GummyBearEntity> implements ArmedModel {
+public class GummyBearModel extends AdvancedEntityModel<GummyBearEntity> implements ACArmedModel {
     private final AdvancedModelBox main;
     private final AdvancedModelBox body;
     private final AdvancedModelBox head;

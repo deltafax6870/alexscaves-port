@@ -14,15 +14,15 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
 
-public class ForsakenRenderer extends MobRenderer<ForsakenEntity, ForsakenModel> {
+public class ForsakenRenderer extends ACMobRenderer<ForsakenEntity, ForsakenModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/forsaken.png");
     private static final Identifier TEXTURE_EYES = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/forsaken_eyes.png");
 
@@ -53,7 +53,7 @@ public class ForsakenRenderer extends MobRenderer<ForsakenEntity, ForsakenModel>
         return TEXTURE;
     }
 
-    class LayerGlow extends RenderLayer<ForsakenEntity, ForsakenModel> {
+    class LayerGlow extends ACRenderLayer<ForsakenEntity, ForsakenModel> {
 
         public LayerGlow() {
             super(ForsakenRenderer.this);
@@ -61,9 +61,9 @@ public class ForsakenRenderer extends MobRenderer<ForsakenEntity, ForsakenModel>
 
         public void render(PoseStack matrixStackIn, MultiBufferSource bufferIn, int packedLightIn, ForsakenEntity entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             VertexConsumer darnkessConsumer = bufferIn.getBuffer(RenderTypes.entityTranslucent(TEXTURE_DARKNESS));
-            this.getParentModel().renderToBuffer(matrixStackIn, darnkessConsumer, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, entitylivingbaseIn.getDarknessAmount(partialTicks)));
+            this.getParentModel().renderToBuffer(matrixStackIn, darnkessConsumer, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, entitylivingbaseIn.getDarknessAmount(partialTicks)));
             VertexConsumer eyesConsumer = bufferIn.getBuffer(RenderTypes.eyes(TEXTURE_EYES));
-            this.getParentModel().renderToBuffer(matrixStackIn, eyesConsumer, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
+            this.getParentModel().renderToBuffer(matrixStackIn, eyesConsumer, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
         }
     }
 }

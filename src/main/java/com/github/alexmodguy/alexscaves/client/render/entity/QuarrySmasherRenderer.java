@@ -30,7 +30,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-public class QuarrySmasherRenderer extends EntityRenderer<QuarrySmasherEntity> {
+public class QuarrySmasherRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<QuarrySmasherEntity> {
 
     private static final QuarrySmasherModel QUARRY_SMASHER_MODEL = new QuarrySmasherModel();
     private static final BoundroidModel BOUNDROID_MODEL = new BoundroidModel();

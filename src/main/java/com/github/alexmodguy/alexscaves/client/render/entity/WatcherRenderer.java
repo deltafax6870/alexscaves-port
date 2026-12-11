@@ -12,9 +12,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -25,7 +25,7 @@ import javax.annotation.Nullable;
 import net.neoforged.neoforge.common.NeoForge;
 import com.github.alexmodguy.alexscaves.client.render.ColorUtil;
 
-public class WatcherRenderer extends MobRenderer<WatcherEntity, WatcherModel> {
+public class WatcherRenderer extends ACMobRenderer<WatcherEntity, WatcherModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/watcher.png");
     private static final Identifier TEXTURE_MOTH = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/watcher_moth.png");
     private static final Identifier TEXTURE_EYESPOTS = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/watcher_eyespots.png");
@@ -119,7 +119,7 @@ public class WatcherRenderer extends MobRenderer<WatcherEntity, WatcherModel> {
         }
 
         if (!entity.isSpectator()) {
-            for (RenderLayer<WatcherEntity, WatcherModel> renderlayer : this.layers) {
+            for (ACRenderLayer<WatcherEntity, WatcherModel> renderlayer : this.layers) {
                 renderlayer.render(poseStack, bufferSource, light, entity, f5, f8, partialTicks, f7, f2, f6);
             }
         }
@@ -146,7 +146,7 @@ public class WatcherRenderer extends MobRenderer<WatcherEntity, WatcherModel> {
         return TEXTURE;
     }
 
-    class LayerGlow extends RenderLayer<WatcherEntity, WatcherModel> {
+    class LayerGlow extends ACRenderLayer<WatcherEntity, WatcherModel> {
 
         public LayerGlow() {
             super(WatcherRenderer.this);
@@ -154,9 +154,9 @@ public class WatcherRenderer extends MobRenderer<WatcherEntity, WatcherModel> {
 
         public void render(PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn, WatcherEntity entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             VertexConsumer ivertexbuilder1 = bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE_MOTH));
-            this.getParentModel().renderToBuffer(poseStack, ivertexbuilder1, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
+            this.getParentModel().renderToBuffer(poseStack, ivertexbuilder1, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
             VertexConsumer ivertexbuilder2 = bufferIn.getBuffer(ACRenderTypes.getEyesAlphaEnabled(TEXTURE_EYESPOTS));
-            this.getParentModel().renderToBuffer(poseStack, ivertexbuilder2, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, 0.66F));
+            this.getParentModel().renderToBuffer(poseStack, ivertexbuilder2, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, 0.66F));
         }
     }
 }

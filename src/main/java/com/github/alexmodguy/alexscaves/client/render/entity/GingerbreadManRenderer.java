@@ -21,10 +21,10 @@ import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACMobRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACItemInHandLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -34,7 +34,7 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-public class GingerbreadManRenderer extends MobRenderer<GingerbreadManEntity, GingerbreadManModel> {
+public class GingerbreadManRenderer extends ACMobRenderer<GingerbreadManEntity, GingerbreadManModel> {
     private static final Identifier[] TEXTURES_FOR_VARIANT = new Identifier[GingerbreadManEntity.MAX_VARIANTS + 1];
     private static final Identifier TEXTURE_ALEX = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/gingerbread_man/gingerbread_man_alex.png");
     private static final Identifier TEXTURE_CARRO = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/gingerbread_man/gingerbread_man_carro.png");
@@ -55,7 +55,7 @@ public class GingerbreadManRenderer extends MobRenderer<GingerbreadManEntity, Gi
 
     public GingerbreadManRenderer(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new GingerbreadManModel(), 0.25F);
-        this.addLayer(new ItemLayer(renderManagerIn.getItemInHandRenderer()));
+        this.addLayer(new ItemLayer(renderManagerIn.getItemModelResolver()));
         this.addLayer(new TeamOverlayLayer());
         this.addLayer(new LicowitchPossessionLayer<>(this));
     }
@@ -129,7 +129,7 @@ public class GingerbreadManRenderer extends MobRenderer<GingerbreadManEntity, Gi
         }
     }
 
-    class TeamOverlayLayer extends RenderLayer<GingerbreadManEntity, GingerbreadManModel> {
+    class TeamOverlayLayer extends ACRenderLayer<GingerbreadManEntity, GingerbreadManModel> {
 
         public TeamOverlayLayer() {
             super(GingerbreadManRenderer.this);
@@ -142,13 +142,13 @@ public class GingerbreadManRenderer extends MobRenderer<GingerbreadManEntity, Gi
                 float r = (float) ((color & 16711680) >> 16) / 255.0F;
                 float g = (float) ((color & '\uff00') >> 8) / 255.0F;
                 float b = (float) ((color & 255) >> 0) / 255.0F;
-                this.getParentModel().renderToBuffer(poseStack, ivertexbuilder2, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(r, g, b, 1.0F));
+                this.getParentModel().renderToBuffer(poseStack, ivertexbuilder2, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(r, g, b, 1.0F));
             }
 
         }
     }
 
-    private class ItemLayer extends ItemInHandLayer<GingerbreadManEntity, GingerbreadManModel> {
+    private class ItemLayer extends ACItemInHandLayer<GingerbreadManEntity, GingerbreadManModel> {
 
         private final ItemInHandRenderer witchItemInHandRenderer;
 

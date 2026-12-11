@@ -23,7 +23,7 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class DesolateDaggerRenderer extends EntityRenderer<DesolateDaggerEntity> {
+public class DesolateDaggerRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<DesolateDaggerEntity> {
 
     public DesolateDaggerRenderer(EntityRendererProvider.Context context) {
         super(context);

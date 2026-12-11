@@ -18,7 +18,7 @@ import net.minecraft.resources.Identifier;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-public class SugarStaffHexRenderer extends EntityRenderer<SugarStaffHexEntity> {
+public class SugarStaffHexRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<SugarStaffHexEntity> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/sugar_staff_hex.png");
 
     public SugarStaffHexRenderer(EntityRendererProvider.Context context) {
@@ -26,7 +26,7 @@ public class SugarStaffHexRenderer extends EntityRenderer<SugarStaffHexEntity> {
     }
 
     public void render(SugarStaffHexEntity entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight) {
-        PostEffectRegistry.renderEffectForNextTick(ClientProxy.PURPLE_WITCH_SHADER);
+        com.github.alexmodguy.alexscaves.client.render.state.ACGeometrySnapshot.requestEffect(ClientProxy.PURPLE_WITCH_SHADER);
         poseStack.pushPose();
         float despawnsIn = entity.getDespawnTime(partialTicks);
         float randomRotation = entity.getId() % 4 * 90;

@@ -7,18 +7,20 @@ import net.minecraft.client.model.monster.creeper.CreeperModel;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.renderer.entity.layers.EnergySwirlLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayerParent;
+import com.github.alexmodguy.alexscaves.client.render.state.ACEnergySwirlLayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.monster.Creeper;
 
-public class NucleeperEnergySwirlLayer  extends EnergySwirlLayer<NucleeperEntity, NucleeperModel> {
+public class NucleeperEnergySwirlLayer  extends ACEnergySwirlLayer<NucleeperEntity, NucleeperModel> {
     private static final Identifier POWER_LOCATION = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/nucleeper/nucleeper_charged.png");
     private final NucleeperModel model = new NucleeperModel(1.0F);
 
-    public NucleeperEnergySwirlLayer(RenderLayerParent<NucleeperEntity, NucleeperModel> renderer) {
+    public NucleeperEnergySwirlLayer(ACRenderLayerParent<NucleeperEntity, NucleeperModel> renderer) {
         super(renderer);
     }
+
+    @Override protected boolean isPowered(NucleeperEntity entity) { return entity.isPowered(); }
 
     protected float xOffset(float f) {
         return f * 0.01F;
@@ -28,7 +30,7 @@ public class NucleeperEnergySwirlLayer  extends EnergySwirlLayer<NucleeperEntity
         return POWER_LOCATION;
     }
 
-    protected EntityModel<NucleeperEntity> model() {
+    protected NucleeperModel model() {
         return this.model;
     }
 }

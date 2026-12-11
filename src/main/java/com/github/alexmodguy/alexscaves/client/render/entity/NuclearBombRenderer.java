@@ -23,7 +23,7 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 import javax.annotation.Nullable;
 import java.util.List;
 
-public class NuclearBombRenderer extends EntityRenderer<NuclearBombEntity> {
+public class NuclearBombRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<NuclearBombEntity> {
 
     public NuclearBombRenderer(EntityRendererProvider.Context context) {
         super(context);

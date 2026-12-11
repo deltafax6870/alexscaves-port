@@ -8,10 +8,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACRenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
-public class BrainiacBackBarrelLayer extends RenderLayer<BrainiacEntity, BrainiacModel> {
+public class BrainiacBackBarrelLayer extends ACRenderLayer<BrainiacEntity, BrainiacModel> {
 
     public BrainiacBackBarrelLayer(BrainiacRenderer render) {
         super(render);

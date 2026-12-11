@@ -9,10 +9,10 @@ import com.github.alexthe666.citadel.client.model.ModelAnimator;
 import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.model.ArmedModel;
+import com.github.alexmodguy.alexscaves.client.render.state.ACArmedModel;
 import net.minecraft.world.entity.HumanoidArm;
 
-public class DeepOneKnightModel extends AdvancedEntityModel<DeepOneKnightEntity> implements ArmedModel {
+public class DeepOneKnightModel extends AdvancedEntityModel<DeepOneKnightEntity> implements ACArmedModel {
     private final AdvancedModelBox body;
     private final AdvancedModelBox cube_r1;
     private final AdvancedModelBox cube_r2;

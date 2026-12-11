@@ -11,7 +11,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -30,7 +30,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
-public class CandyCaneHookRenderer extends EntityRenderer<CandyCaneHookEntity> {
+public class CandyCaneHookRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<CandyCaneHookEntity> {
 
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/candy_cane_hook.png");
     private static final CandyCaneHookModel MODEL = new CandyCaneHookModel();
@@ -100,7 +100,7 @@ public class CandyCaneHookRenderer extends EntityRenderer<CandyCaneHookEntity> {
             float f3;
             if ((this.entityRenderDispatcher.options == null || this.entityRenderDispatcher.options.getCameraType().isFirstPerson()) && player == Minecraft.getInstance().player) {
                 double d7 = 960.0D / (double) this.entityRenderDispatcher.options.fov().get().intValue();
-                Vec3 vec3 = this.entityRenderDispatcher.camera.getNearPlane().getPointOnPlane((float) i * 0.7F, -0.5F);
+                Vec3 vec3 = this.entityRenderDispatcher.camera.getNearPlane(this.entityRenderDispatcher.options.fov().get().floatValue()).getPointOnPlane((float) i * 0.7F, -0.5F);
                 vec3 = vec3.scale(d7);
                 vec3 = vec3.yRot(f1 * 0.5F);
                 vec3 = vec3.xRot(-f1 * 0.7F);
@@ -159,7 +159,7 @@ public class CandyCaneHookRenderer extends EntityRenderer<CandyCaneHookEntity> {
         float f = (float) vertIndex / 32.0F;
         int i = (int) Mth.lerp(f, (float) blockLightFrom, (float) blockLightTo);
         int j = (int) Mth.lerp(f, (float) skyLightFrom, (float) skyLightTo);
-        int k = LightTexture.pack(i, j);
+        int k = LightCoordsUtil.pack(i, j);
         boolean colorScheme = vertIndex % 2 == 0;
         float f2 = colorScheme ? LICORICE_COLOR_1_R : LICORICE_COLOR_2_R;
         float f3 = colorScheme ? LICORICE_COLOR_1_G : LICORICE_COLOR_2_G;

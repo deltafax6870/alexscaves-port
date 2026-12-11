@@ -18,7 +18,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
-public class FrostmintSpearRenderer extends EntityRenderer<FrostmintSpearEntity> {
+public class FrostmintSpearRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<FrostmintSpearEntity> {
 
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/frostmint_spear.png");
     private static final FrostmintSpearModel MODEL = new FrostmintSpearModel();
