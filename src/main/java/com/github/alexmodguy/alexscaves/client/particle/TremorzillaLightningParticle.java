@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
+
+import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.client.render.entity.TremorzillaRenderer;
 import com.github.alexmodguy.alexscaves.server.entity.living.TremorzillaEntity;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -90,7 +92,7 @@ public class TremorzillaLightningParticle extends TextureSheetParticle {
             this.spriteSet = spriteSet;
         }
 
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             TremorzillaLightningParticle particle = new TremorzillaLightningParticle(worldIn, x, y, z, (int) xSpeed, spriteSet);
             return particle;
         }

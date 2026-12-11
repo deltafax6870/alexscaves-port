@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
+
+import net.minecraft.util.RandomSource;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -75,7 +77,7 @@ public class SugarFlakeParticle extends TextureSheetParticle {
             this.spriteSet = spriteSet;
         }
 
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             Vec3 startPos = MagneticCavesAmbientParticle.getStartPosition(worldIn, false, x, y, z).add(0, 0.15F + 0.5F * worldIn.getRandom().nextFloat(), 0);
             SugarFlakeParticle particle = new SugarFlakeParticle(worldIn, x, startPos.y, z, spriteSet);
             return particle;

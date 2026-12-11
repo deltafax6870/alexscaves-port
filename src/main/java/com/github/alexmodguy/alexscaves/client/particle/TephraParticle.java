@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
+
+import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
@@ -78,7 +80,7 @@ public class TephraParticle extends TextureSheetParticle {
             this.spriteSet = spriteSet;
         }
 
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             TephraParticle particle = new TephraParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, spriteSet, false);
             return particle;
         }
@@ -92,7 +94,7 @@ public class TephraParticle extends TextureSheetParticle {
             this.spriteSet = spriteSet;
         }
 
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             TephraParticle particle = new TephraParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, spriteSet, false);
             particle.quadSize = 0.5F + worldIn.getRandom().nextFloat() * 0.25F;
             particle.lifetime = 10 + worldIn.getRandom().nextInt(10);
@@ -108,7 +110,7 @@ public class TephraParticle extends TextureSheetParticle {
             this.spriteSet = spriteSet;
         }
 
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             TephraParticle particle = new TephraParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, spriteSet, true);
             particle.quadSize = 0.5F + worldIn.getRandom().nextFloat() * 0.25F;
             particle.lifetime = 20 + worldIn.getRandom().nextInt(10);

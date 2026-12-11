@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
+
+import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.client.render.entity.ForsakenRenderer;
 import com.github.alexmodguy.alexscaves.server.entity.living.ForsakenEntity;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -182,7 +184,7 @@ public class ForsakenSonarParticle extends TextureSheetParticle {
             this.spriteSet = spriteSet;
         }
 
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             ForsakenSonarParticle particle = new ForsakenSonarParticle(worldIn, x, y, z, (int) xSpeed, (float) ySpeed, (float) zSpeed, false);
             particle.pickSprite(spriteSet);
             return particle;
@@ -197,7 +199,7 @@ public class ForsakenSonarParticle extends TextureSheetParticle {
             this.spriteSet = spriteSet;
         }
 
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             ForsakenSonarParticle particle = new ForsakenSonarParticle(worldIn, x, y, z, (int) xSpeed, (float) ySpeed, (float) zSpeed, true);
             particle.pickSprite(spriteSet);
             return particle;

@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
+
+import net.minecraft.util.RandomSource;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -122,7 +124,7 @@ public class RaygunBlastParticle extends TextureSheetParticle {
             this.spriteSet = spriteSet;
         }
 
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             Direction direction = Direction.from3DDataValue((int)xSpeed);
             RaygunBlastParticle particle = new RaygunBlastParticle(worldIn, x, y, z, direction);
             particle.pickSprite(spriteSet);
@@ -138,7 +140,7 @@ public class RaygunBlastParticle extends TextureSheetParticle {
             this.spriteSet = spriteSet;
         }
 
-        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
             Direction direction = Direction.from3DDataValue((int)xSpeed);
             RaygunBlastParticle particle = new RaygunBlastParticle(worldIn, x, y, z, direction);
             particle.pickSprite(spriteSet);
