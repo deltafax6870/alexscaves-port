@@ -164,7 +164,7 @@ public class DinosaurEggBlock extends Block {
             if (!(trampler instanceof LivingEntity)) {
                 return false;
             } else {
-                return trampler instanceof Player || net.neoforged.neoforge.event.EventHooks.canEntityGrief(worldIn, trampler);
+                return trampler instanceof Player || worldIn instanceof ServerLevel serverLevel && net.neoforged.neoforge.event.EventHooks.canEntityGrief(serverLevel, trampler);
             }
         } else {
             return false;

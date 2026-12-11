@@ -15,6 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
@@ -74,18 +75,18 @@ public class DepthChargeEntity extends ThrowableItemProjectile {
         }
         if(hitGround){
             this.setDeltaMovement(this.getDeltaMovement().multiply(0, 0, 0));
-            if(groundTime++ > 30 && !level().isClientSide()){
-                this.explode();
+            if (groundTime++ > 30 && this.level() instanceof ServerLevel serverLevel) {
+                this.explode(serverLevel);
             }
         }
     }
 
-    private void explode() {
+    private void explode(ServerLevel serverLevel) {
         this.remove(RemovalReason.KILLED);
-        Explosion.BlockInteraction blockinteraction = net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this) ? level().getGameRules().getBooleanOr(GameRules.RULE_MOB_EXPLOSION_DROP_DECAY, false) ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.DESTROY : Explosion.BlockInteraction.KEEP;
-        BlockState feetBlockState = level().getBlockState(blockPosition());
+        Explosion.BlockInteraction blockinteraction = net.neoforged.neoforge.event.EventHooks.canEntityGrief(serverLevel, this) ? serverLevel.getGameRules().getBooleanOr(GameRules.RULE_MOB_EXPLOSION_DROP_DECAY, false) ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.DESTROY : Explosion.BlockInteraction.KEEP;
+        BlockState feetBlockState = serverLevel.getBlockState(blockPosition());
         boolean inWater = feetBlockState != null && feetBlockState.getFluidState().is(FluidTags.WATER);
-        MineExplosion explosion = new MineExplosion(level(), this, this.getX(), this.getY(0.5), this.getZ(), 2.0F, inWater, blockinteraction);
+        MineExplosion explosion = new MineExplosion(serverLevel, this, this.getX(), this.getY(0.5), this.getZ(), 2.0F, inWater, blockinteraction);
         explosion.explode();
         explosion.finalizeExplosion(true);
 

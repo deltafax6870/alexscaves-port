@@ -159,14 +159,14 @@ public class TephraEntity extends Projectile {
 
     protected void onHitEntity(EntityHitResult hitResult) {
         super.onHitEntity(hitResult);
-        if (!this.level().isClientSide() && !ownedBy(hitResult.getEntity()) && !this.noPhysics) {
-            explode();
+        if (this.level() instanceof ServerLevel serverLevel && !ownedBy(hitResult.getEntity()) && !this.noPhysics) {
+            explode(serverLevel);
         }
     }
 
-    private void explode() {
-        Explosion.BlockInteraction blockinteraction = net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this) ? level().getGameRules().getBooleanOr(GameRules.RULE_MOB_EXPLOSION_DROP_DECAY, false) ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.DESTROY : Explosion.BlockInteraction.KEEP;
-        TephraExplosion explosion = new TephraExplosion(level(), this, this.getX(), this.getY(0.5), this.getZ(), 1.0F + getMaxScale(), blockinteraction);
+    private void explode(ServerLevel serverLevel) {
+        Explosion.BlockInteraction blockinteraction = net.neoforged.neoforge.event.EventHooks.canEntityGrief(serverLevel, this) ? serverLevel.getGameRules().getBooleanOr(GameRules.RULE_MOB_EXPLOSION_DROP_DECAY, false) ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.DESTROY : Explosion.BlockInteraction.KEEP;
+        TephraExplosion explosion = new TephraExplosion(serverLevel, this, this.getX(), this.getY(0.5), this.getZ(), 1.0F + getMaxScale(), blockinteraction);
         explosion.explode();
         explosion.finalizeExplosion(true);
         this.discard();
@@ -194,8 +194,8 @@ public class TephraEntity extends Projectile {
 
     protected void onHitBlock(BlockHitResult hitResult) {
         super.onHitBlock(hitResult);
-        if (!this.level().isClientSide() && !this.noPhysics) {
-            explode();
+        if (this.level() instanceof ServerLevel serverLevel && !this.noPhysics) {
+            explode(serverLevel);
         }
     }
 
