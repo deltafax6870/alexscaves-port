@@ -8,12 +8,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.Vec3i;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -43,7 +43,7 @@ public class GingerbarrelBlockEntity extends RandomizableContainerBlockEntity {
         protected void openerCountChanged(Level p_155066_, BlockPos p_155067_, BlockState p_155068_, int p_155069_, int p_155070_) {
         }
 
-        protected boolean isOwnContainer(Player p_155060_) {
+        public boolean isOwnContainer(Player p_155060_) {
             if (p_155060_.containerMenu instanceof ChestMenu) {
                 Container container = ((ChestMenu) p_155060_.containerMenu).getContainer();
                 return container == GingerbarrelBlockEntity.this;
@@ -61,41 +61,23 @@ public class GingerbarrelBlockEntity extends RandomizableContainerBlockEntity {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         HolderLookup.Provider registries = this.level != null ? this.level.registryAccess() : net.minecraft.core.RegistryAccess.EMPTY;
-        CompoundTag legacyTag = new CompoundTag();
-        writeLegacyCompoundData(legacyTag, registries);
-        ACNbtUtils.writeTag(output, legacyTag);
-    }
-    private void writeLegacyCompoundData(CompoundTag p_187459_, HolderLookup.Provider registries) {
-
         if (this.customName != null) {
-            p_187459_.putString("CustomName", Component.Serializer.toJson(this.customName, registries));
+            ACNbtUtils.writeComponentJson(output, "CustomName", this.customName, registries);
         }
-        var inventoryOutput = ACNbtUtils.createOutput(registries);
-        if (!this.trySaveLootTable(inventoryOutput)) {
-            ContainerHelper.saveAllItems(inventoryOutput, this.items);
+        if (!this.trySaveLootTable(output)) {
+            ContainerHelper.saveAllItems(output, this.items);
         }
-        p_187459_.merge(inventoryOutput.buildResult());
-
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         HolderLookup.Provider registries = input.lookup();
-        CompoundTag legacyTag = ACNbtUtils.readTag(input);
-        readLegacyCompoundData(legacyTag, registries);
-    }
-    private void readLegacyCompoundData(CompoundTag p_155055_, HolderLookup.Provider registries) {
-
-        if (p_155055_.contains("CustomName", 8)) {
-            this.customName = Component.Serializer.fromJson(p_155055_.getStringOr("CustomName", ""), registries);
-        }
+        this.customName = ACNbtUtils.readComponentJson(input, "CustomName", registries).orElse(null);
         this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-        var inventoryInput = ACNbtUtils.createInput(p_155055_, registries);
-        if (!this.tryLoadLootTable(inventoryInput)) {
-            ContainerHelper.loadAllItems(inventoryInput, this.items);
+        if (!this.tryLoadLootTable(input)) {
+            ContainerHelper.loadAllItems(input, this.items);
         }
-
     }
 
     public int getContainerSize() {
@@ -132,16 +114,16 @@ public class GingerbarrelBlockEntity extends RandomizableContainerBlockEntity {
         return new ChestMenu(MenuType.GENERIC_9x1, p_58598_, p_58599_, this, 1);
     }
 
-    public void startOpen(Player p_58616_) {
-        if (!this.remove && !p_58616_.isSpectator()) {
-            this.openersCounter.incrementOpeners(p_58616_, this.getLevel(), this.getBlockPos(), this.getBlockState());
+    public void startOpen(ContainerUser containerUser) {
+        if (!this.remove && !containerUser.getLivingEntity().isSpectator()) {
+            this.openersCounter.incrementOpeners(containerUser.getLivingEntity(), this.getLevel(), this.getBlockPos(), this.getBlockState(), containerUser.getContainerInteractionRange());
         }
 
     }
 
-    public void stopOpen(Player p_58614_) {
-        if (!this.remove && !p_58614_.isSpectator()) {
-            this.openersCounter.decrementOpeners(p_58614_, this.getLevel(), this.getBlockPos(), this.getBlockState());
+    public void stopOpen(ContainerUser containerUser) {
+        if (!this.remove && !containerUser.getLivingEntity().isSpectator()) {
+            this.openersCounter.decrementOpeners(containerUser.getLivingEntity(), this.getLevel(), this.getBlockPos(), this.getBlockState());
         }
 
     }
@@ -158,7 +140,7 @@ public class GingerbarrelBlockEntity extends RandomizableContainerBlockEntity {
     }
 
     private void playSound(BlockState p_58601_, SoundEvent p_58602_) {
-        Vec3i vec3i = p_58601_.getValue(BarrelBlock.FACING).getNormal();
+        Vec3i vec3i = p_58601_.getValue(BarrelBlock.FACING).getUnitVec3i();
         double d0 = (double) this.worldPosition.getX() + 0.5D + (double) vec3i.getX() / 2.0D;
         double d1 = (double) this.worldPosition.getY() + 0.5D + (double) vec3i.getY() / 2.0D;
         double d2 = (double) this.worldPosition.getZ() + 0.5D + (double) vec3i.getZ() / 2.0D;

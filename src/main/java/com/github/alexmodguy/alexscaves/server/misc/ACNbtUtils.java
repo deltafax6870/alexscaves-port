@@ -1,6 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.misc;
 
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -9,8 +10,14 @@ import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import com.google.gson.JsonParseException;
+import com.google.gson.JsonParser;
+import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 
+import java.util.Optional;
 import java.util.UUID;
 
 /** Helpers for reading and writing the mod's native NBT values. */
@@ -33,6 +40,24 @@ public final class ACNbtUtils {
     @SuppressWarnings("deprecation")
     public static void writeTag(ValueOutput output, CompoundTag tag) {
         output.store(MapCodec.assumeMapUnsafe(CompoundTag.CODEC), tag);
+    }
+
+    public static void writeComponentJson(ValueOutput output, String key, Component component, HolderLookup.Provider registries) {
+        String json = ComponentSerialization.CODEC.encodeStart(RegistryOps.create(JsonOps.INSTANCE, registries), component)
+                .result()
+                .orElseThrow()
+                .toString();
+        output.putString(key, json);
+    }
+
+    public static Optional<Component> readComponentJson(ValueInput input, String key, HolderLookup.Provider registries) {
+        return input.getString(key).flatMap(json -> {
+            try {
+                return ComponentSerialization.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, registries), JsonParser.parseString(json)).result();
+            } catch (JsonParseException exception) {
+                return Optional.empty();
+            }
+        });
     }
 
     public static ItemStack readItemStack(CompoundTag tag, String key, HolderLookup.Provider registries) {
