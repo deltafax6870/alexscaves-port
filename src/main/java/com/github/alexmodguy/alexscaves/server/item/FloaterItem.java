@@ -16,7 +16,7 @@ public class FloaterItem extends Item {
 
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
-        if(player.isInWaterOrBubble() && !player.isShiftKeyDown()){
+        if(player.isInWater() && !player.isShiftKeyDown()){
             FloaterEntity floaterEntity = ACEntityRegistry.FLOATER.get().create(level);
             floaterEntity.copyPosition(player);
             if(!level.isClientSide()){

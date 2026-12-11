@@ -175,7 +175,7 @@ public class RadgillEntity extends WaterAnimal implements Bucketable {
     }
 
     private boolean checkInLiquid() {
-        return this.isInWaterOrBubble() || this.isInAcid();
+        return this.isInWater() || this.isInAcid();
     }
 
     protected void handleAirSupply(int prevAir) {

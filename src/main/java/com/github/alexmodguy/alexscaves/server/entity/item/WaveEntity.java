@@ -179,7 +179,7 @@ public class WaveEntity extends Entity {
         if (isSlamming() && slamProgress == 10.0F) {
             this.discard();
         }
-        if (!this.isNoGravity() && !this.isInWaterOrBubble()) {
+        if (!this.isNoGravity() && !this.isInWater()) {
             this.setDeltaMovement(this.getDeltaMovement().add(0.0D, (double) -0.04F, 0.0D));
         }
         float f = Math.min(this.activeWaveTicks / 10F, 1F);

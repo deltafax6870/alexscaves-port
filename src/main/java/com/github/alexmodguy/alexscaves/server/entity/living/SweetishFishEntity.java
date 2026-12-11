@@ -142,7 +142,7 @@ public class SweetishFishEntity extends WaterAnimal implements Bucketable, HasGu
     }
 
     private boolean isInLiquidInternal() {
-        return this.isInWaterOrBubble() || this.isInSoda();
+        return this.isInWater() || this.isInSoda();
     }
 
     private boolean isInSoda() {

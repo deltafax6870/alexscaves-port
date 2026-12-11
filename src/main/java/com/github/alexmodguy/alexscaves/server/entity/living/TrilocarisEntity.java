@@ -150,7 +150,7 @@ public class TrilocarisEntity extends WaterAnimal implements Bucketable {
         }
         if (!level().isClientSide()) {
             float delta = (float) this.getDeltaMovement().horizontalDistance();
-            if (crawling || !this.isInWaterOrBubble()) {
+            if (crawling || !this.isInWater()) {
                 timeSwimming = 0;
                 if(delta > 0.01F){
                     if(tickCount - lastStepSoundTimestamp > 10){
@@ -175,7 +175,7 @@ public class TrilocarisEntity extends WaterAnimal implements Bucketable {
     }
 
     public void travel(Vec3 travelVector) {
-        if (this.isEffectiveAi() && this.isInWaterOrBubble()) {
+        if (this.isEffectiveAi() && this.isInWater()) {
             this.moveRelative(this.getSpeed(), travelVector);
             Vec3 delta = this.getDeltaMovement();
             this.move(MoverType.SELF, delta);
@@ -328,7 +328,7 @@ public class TrilocarisEntity extends WaterAnimal implements Bucketable {
         @Nullable
         protected Vec3 getPosition() {
             BlockPos water = findWaterBlock();
-            if (TrilocarisEntity.this.isInWaterOrBubble()) {
+            if (TrilocarisEntity.this.isInWater()) {
                 if (water == null) {
                     return null;
                 }
@@ -364,7 +364,7 @@ public class TrilocarisEntity extends WaterAnimal implements Bucketable {
             duration++;
             LivingEntity target = TrilocarisEntity.this.getTarget();
             if (target != null && target.isAlive()) {
-                if (target.isInWaterOrBubble()) {
+                if (target.isInWater()) {
                     TrilocarisEntity.this.getNavigation().moveTo(target, 1F);
                 }
                 if (TrilocarisEntity.this.distanceTo(target) < 1.2F && cooldown == 0) {

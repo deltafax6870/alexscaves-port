@@ -80,7 +80,7 @@ public class HullbreakerMeleeGoal extends Goal {
     private boolean tryAnimation(Animation animation) {
         if (hullbreaker.getAnimation() == IAnimatedEntity.NO_ANIMATION) {
             hullbreaker.setAnimation(animation);
-            if(hullbreaker.isInWaterOrBubble()){
+            if(hullbreaker.isInWater()){
                 hullbreaker.playSound(ACSoundRegistry.HULLBREAKER_ATTACK.get());
             }
             return true;

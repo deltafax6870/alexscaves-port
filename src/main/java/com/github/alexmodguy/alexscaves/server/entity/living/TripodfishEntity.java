@@ -102,7 +102,7 @@ public class TripodfishEntity extends WaterAnimal implements Bucketable {
     }
 
     public void travel(Vec3 travelVector) {
-        if (this.isEffectiveAi() && this.isInWaterOrBubble()) {
+        if (this.isEffectiveAi() && this.isInWater()) {
             this.moveRelative(this.getSpeed(), travelVector);
             Vec3 delta = this.getDeltaMovement();
             if (this.getTarget() == null && !this.isStanding()) {
@@ -182,14 +182,14 @@ public class TripodfishEntity extends WaterAnimal implements Bucketable {
             }
         }
         fishPitch = Mth.approachDegrees(fishPitch, Mth.clamp(pitchTarget, -1.4F, 1.4F) * -(float) (180F / (float) Math.PI), 5);
-        boolean grounded = !isInWaterOrBubble();
+        boolean grounded = !isInWater();
         if (grounded && landProgress < 5F) {
             landProgress++;
         }
         if (!grounded && landProgress > 0F) {
             landProgress--;
         }
-        if (!isInWaterOrBubble() && this.isAlive()) {
+        if (!isInWater() && this.isAlive()) {
             if (this.onGround()) {
                 this.setDeltaMovement(this.getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.2F, 0.5D, (this.random.nextFloat() * 2.0F - 1.0F) * 0.2F));
                 this.setYRot(this.random.nextFloat() * 360.0F);
@@ -430,7 +430,7 @@ public class TripodfishEntity extends WaterAnimal implements Bucketable {
         @Nullable
         protected Vec3 getPosition() {
             BlockPos water = findWaterBlock();
-            if (TripodfishEntity.this.isInWaterOrBubble()) {
+            if (TripodfishEntity.this.isInWater()) {
                 if (water == null) {
                     return null;
                 }

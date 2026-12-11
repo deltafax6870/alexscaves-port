@@ -169,7 +169,7 @@ public class SubmarineEntity extends Entity implements KeybindUsingMount {
                     floodlightToggleCooldown = 5;
                 }
             }
-            if (this.isVehicle() && this.isInWaterOrBubble() && this.isAlive()) {
+            if (this.isVehicle() && this.isInWater() && this.isAlive()) {
                 AlexsCaves.PROXY.playWorldSound(this, (byte) 15);
             }
         }
@@ -192,7 +192,7 @@ public class SubmarineEntity extends Entity implements KeybindUsingMount {
                 Vec3 vec3 = new Vec3(0, 0, Mth.clamp(acceleration, -0.25F, TOP_SPEED) * 0.2F).xRot(-this.getXRot() * ((float) Math.PI / 180F)).yRot(-this.getYRot() * ((float) Math.PI / 180F));
                 this.setDeltaMovement(this.getDeltaMovement().add(vec3));
             }
-            if (this.isInWaterOrBubble()) {
+            if (this.isInWater()) {
                 this.move(MoverType.SELF, this.getDeltaMovement());
                 this.setDeltaMovement(this.getDeltaMovement().multiply(0.8F, 0.8F, 0.8F));
             } else {

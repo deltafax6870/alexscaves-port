@@ -121,7 +121,7 @@ public class SeaPigEntity extends WaterAnimal implements Bucketable {
                 this.digestItem();
             }
         }
-        boolean grounded = this.onGround() && !isInWaterOrBubble();
+        boolean grounded = this.onGround() && !isInWater();
         if (grounded && squishProgress < 5F) {
             squishProgress++;
         }
@@ -140,7 +140,7 @@ public class SeaPigEntity extends WaterAnimal implements Bucketable {
     }
 
     protected void handleAirSupply(int prevAir) {
-        if (this.isAlive() && !isInWaterOrBubble()) {
+        if (this.isAlive() && !isInWater()) {
             this.setAirSupply(prevAir - 1);
             if (this.getAirSupply() == -20) {
                 this.setAirSupply(0);
@@ -152,7 +152,7 @@ public class SeaPigEntity extends WaterAnimal implements Bucketable {
     }
 
     public void travel(Vec3 travelVector) {
-        if (this.isEffectiveAi() && this.isInWaterOrBubble()) {
+        if (this.isEffectiveAi() && this.isInWater()) {
             this.moveRelative(this.getSpeed(), travelVector);
             Vec3 delta = this.getDeltaMovement();
             this.move(MoverType.SELF, delta);
@@ -352,7 +352,7 @@ public class SeaPigEntity extends WaterAnimal implements Bucketable {
         @javax.annotation.Nullable
         protected Vec3 getPosition() {
             BlockPos water = findWaterBlock();
-            if (SeaPigEntity.this.isInWaterOrBubble()) {
+            if (SeaPigEntity.this.isInWater()) {
                 if (water == null) {
                     return null;
                 }

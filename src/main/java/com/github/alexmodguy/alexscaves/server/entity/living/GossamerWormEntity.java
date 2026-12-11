@@ -125,7 +125,7 @@ public class GossamerWormEntity extends WaterAnimal implements Bucketable {
         this.yBodyRot = Mth.approachDegrees(this.yBodyRotO, yBodyRot, getHeadRotSpeed());
         fakeYRot = Mth.approachDegrees(fakeYRot, this.yBodyRot, 10);
         this.tickMultipart();
-        float targetPitch = isInWaterOrBubble() ? Mth.clamp((float) this.getDeltaMovement().y * 25, -1.4F, 1.4F) * -(float) (180F / (float) Math.PI) : 0;
+        float targetPitch = isInWater() ? Mth.clamp((float) this.getDeltaMovement().y * 25, -1.4F, 1.4F) * -(float) (180F / (float) Math.PI) : 0;
         fishPitch = Mth.approachDegrees(fishPitch, targetPitch, 1);
         if (fleeFor > 0) {
             fleeFor--;
@@ -133,7 +133,7 @@ public class GossamerWormEntity extends WaterAnimal implements Bucketable {
                 hurtPos = null;
             }
         }
-        boolean grounded = !isInWaterOrBubble();
+        boolean grounded = !isInWater();
         if (grounded && squishProgress < 5F) {
             squishProgress++;
         }
@@ -215,7 +215,7 @@ public class GossamerWormEntity extends WaterAnimal implements Bucketable {
     }
 
     public void travel(Vec3 travelVector) {
-        if (this.isEffectiveAi() && this.isInWaterOrBubble()) {
+        if (this.isEffectiveAi() && this.isInWater()) {
             this.moveRelative(this.getSpeed(), travelVector);
             Vec3 delta = this.getDeltaMovement();
             this.move(MoverType.SELF, delta);

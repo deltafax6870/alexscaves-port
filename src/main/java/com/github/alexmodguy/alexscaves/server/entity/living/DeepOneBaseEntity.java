@@ -141,7 +141,7 @@ public abstract class DeepOneBaseEntity extends PathfinderMob implements IAnimat
         super.tick();
         prevFishPitch = fishPitch;
         prevSummonedProgress = summonedProgress;
-        boolean water = this.isInWaterOrBubble();
+        boolean water = this.isInWater();
         if (water && this.isLandNavigator) {
             switchNavigator(false);
         }
@@ -418,7 +418,7 @@ public abstract class DeepOneBaseEntity extends PathfinderMob implements IAnimat
     }
 
     public void travel(Vec3 travelVector) {
-        if (this.isEffectiveAi() && this.isInWaterOrBubble()) {
+        if (this.isEffectiveAi() && this.isInWater()) {
             this.moveRelative(this.getSpeed(), travelVector);
             Vec3 delta = this.getDeltaMovement();
             if (Double.isNaN(delta.y)) {
@@ -723,7 +723,7 @@ public abstract class DeepOneBaseEntity extends PathfinderMob implements IAnimat
 
         @Override
         protected double getGroundY(Vec3 vec3) {
-            if (isDeepOneSwimming() || !DeepOneBaseEntity.this.isInWaterOrBubble()) {
+            if (isDeepOneSwimming() || !DeepOneBaseEntity.this.isInWater()) {
                 return super.getGroundY(vec3);
             } else {
                 BlockPos blockpos = BlockPos.containing(vec3);
