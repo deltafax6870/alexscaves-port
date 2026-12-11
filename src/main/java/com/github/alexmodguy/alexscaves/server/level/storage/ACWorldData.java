@@ -3,6 +3,7 @@ package com.github.alexmodguy.alexscaves.server.level.storage;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.living.LuxtructosaurusEntity;
 import com.github.alexmodguy.alexscaves.server.level.map.CaveBiomeMapWorldWorker;
+import com.github.alexmodguy.alexscaves.server.level.map.ACWorldWorkerManager;
 import it.unimi.dsi.fastutil.objects.ObjectArraySet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -15,7 +16,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.DimensionDataStorage;
-import net.neoforged.neoforge.common.WorldWorkerManager;
 import net.neoforged.neoforge.common.world.chunk.TicketHelper;
 import net.neoforged.neoforge.common.world.chunk.TicketSet;
 
@@ -130,7 +130,7 @@ public class ACWorldData extends SavedData {
             lastMapWorker.onWorkComplete(lastMapWorker.getLastFoundBiome());
         }
         lastMapWorker = new CaveBiomeMapWorldWorker(map, serverLevel, center, player, uuid);
-        WorldWorkerManager.addWorker(lastMapWorker);
+        ACWorldWorkerManager.addWorker(serverLevel.getServer(), lastMapWorker);
     }
 
     public boolean isCaveMapTicking(){

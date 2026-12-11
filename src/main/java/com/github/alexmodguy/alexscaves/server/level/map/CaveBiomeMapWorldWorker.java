@@ -25,7 +25,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
-import net.neoforged.neoforge.common.WorldWorkerManager;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -36,7 +35,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-public class CaveBiomeMapWorldWorker implements WorldWorkerManager.IWorker {
+public class CaveBiomeMapWorldWorker {
     private final Stopwatch stopwatch;
     private ItemStack map;
     private BlockPos center;
@@ -66,7 +65,6 @@ public class CaveBiomeMapWorldWorker implements WorldWorkerManager.IWorker {
         this.nextPos.set(center);
     }
 
-    @Override
     public boolean hasWork() {
         boolean ret = !complete && samples < AlexsCaves.COMMON_CONFIG.caveMapSearchAttempts.get() && !this.serverLevel.getServer().isStopped();
         if(!ret){
@@ -75,7 +73,6 @@ public class CaveBiomeMapWorldWorker implements WorldWorkerManager.IWorker {
         return ret;
     }
 
-    @Override
     public boolean doWork() {
         if (hasWork()) {
             samples++;
