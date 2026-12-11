@@ -468,7 +468,9 @@ public class NuclearFurnaceBlockEntity extends BaseContainerBlockEntity implemen
     }
 
     private Optional<RecipeHolder<AbstractCookingRecipe>> getRecipeFor(ItemStack itemStack) {
-        return this.quickCheck.getRecipeFor(new SingleRecipeInput(itemStack), this.level);
+        return this.level instanceof ServerLevel serverLevel
+                ? this.quickCheck.getRecipeFor(new SingleRecipeInput(itemStack), serverLevel)
+                : Optional.empty();
     }
 
     public void clearContent() {

@@ -639,7 +639,7 @@ public class TremorzillaEntity extends DinosaurEntity implements KeybindUsingMou
     public void aiStep() {
         super.aiStep();
         if (!this.level().isClientSide()) {
-            if (net.neoforged.neoforge.event.EventHooks.canEntityGrief(this.level(), this) && blockBreakCounter <= 0) {
+            if (this.level() instanceof ServerLevel serverLevel && net.neoforged.neoforge.event.EventHooks.canEntityGrief(serverLevel, this) && blockBreakCounter <= 0) {
                 this.breakBlocksInBoundingBox(0.1F);
                 blockBreakCounter = 10;
             }
@@ -898,7 +898,7 @@ public class TremorzillaEntity extends DinosaurEntity implements KeybindUsingMou
     }
 
     public boolean breakBlocksAround(Vec3 center, float radius, boolean square, boolean triggerExplosions, float dropChance) {
-        if (this.isBaby() || !net.neoforged.neoforge.event.EventHooks.canEntityGrief(this.level(), this) || level().isClientSide()) {
+        if (this.isBaby() || !(this.level() instanceof ServerLevel serverLevel) || !net.neoforged.neoforge.event.EventHooks.canEntityGrief(serverLevel, this)) {
             return false;
         }
         boolean flag = false;
@@ -909,7 +909,7 @@ public class TremorzillaEntity extends DinosaurEntity implements KeybindUsingMou
                 if (random.nextFloat() <= dropChance && !nuke) {
                     level().destroyBlock(blockpos, true);
                 } else {
-                    blockstate.onBlockExploded(level(), blockpos, dummyExplosion);
+                    blockstate.onBlockExploded(serverLevel, blockpos, dummyExplosion);
                 }
                 if (triggerExplosions) {
                     if (nuke) {
@@ -926,7 +926,7 @@ public class TremorzillaEntity extends DinosaurEntity implements KeybindUsingMou
     }
 
     public boolean breakBlocksInBoundingBox(float dropChance) {
-        if (this.isBaby() || !net.neoforged.neoforge.event.EventHooks.canEntityGrief(this.level(), this) || level().isClientSide()) {
+        if (this.isBaby() || !(this.level() instanceof ServerLevel serverLevel) || !net.neoforged.neoforge.event.EventHooks.canEntityGrief(serverLevel, this)) {
             return false;
         }
         boolean flag = false;
