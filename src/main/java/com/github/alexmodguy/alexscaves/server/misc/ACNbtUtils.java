@@ -1,8 +1,11 @@
 package com.github.alexmodguy.alexscaves.server.misc;
 
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.TagValueInput;
@@ -80,5 +83,29 @@ public final class ACNbtUtils {
 
     public static void putUUID(CompoundTag tag, String key, UUID value) {
         tag.putIntArray(key, UUIDUtil.uuidToIntArray(value));
+    }
+
+    public static Optional<BlockPos> readBlockPos(CompoundTag tag, String key) {
+        return tag.getIntArray(key)
+                .filter(encoded -> encoded.length == 3)
+                .map(encoded -> new BlockPos(encoded[0], encoded[1], encoded[2]));
+    }
+
+    public static void putBlockPos(CompoundTag tag, String key, BlockPos value) {
+        tag.putIntArray(key, new int[]{value.getX(), value.getY(), value.getZ()});
+    }
+
+    public static ListTag getCompoundListOrEmpty(CompoundTag tag, String key) {
+        return getListOfTypeOrEmpty(tag, key, Tag.TAG_COMPOUND);
+    }
+
+    public static ListTag getIntArrayListOrEmpty(CompoundTag tag, String key) {
+        return getListOfTypeOrEmpty(tag, key, Tag.TAG_INT_ARRAY);
+    }
+
+    private static ListTag getListOfTypeOrEmpty(CompoundTag tag, String key, byte elementType) {
+        return tag.getList(key)
+                .filter(list -> list.isEmpty() || list.get(0).getId() == elementType)
+                .orElseGet(ListTag::new);
     }
 }

@@ -26,7 +26,7 @@ public class CaveBookProgress {
 
     private CaveBookProgress(CompoundTag tag) {
         if (tag.contains("Pages")) {
-            ListTag listTag = tag.getList("Pages", 10);
+            ListTag listTag = ACNbtUtils.getCompoundListOrEmpty(tag, "Pages");
             for (int i = 0; i < listTag.size(); ++i) {
                 CompoundTag compoundtag = listTag.getCompoundOrEmpty(i);
                 unlockedPages.put(compoundtag.getStringOr("Category", ""), Subcategory.getByOrdinal(compoundtag.getIntOr("SubCategory", 0)));

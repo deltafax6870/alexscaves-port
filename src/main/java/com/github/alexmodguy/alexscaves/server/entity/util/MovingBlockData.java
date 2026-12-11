@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.util;
 
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -99,7 +100,7 @@ public class MovingBlockData {
     private static VoxelShape getShapeFromTag(CompoundTag data) {
         VoxelShape shape = Shapes.empty();
         if (data.contains("AABBs")) {
-            ListTag listtag = data.getList("AABBs", 10);
+            ListTag listtag = ACNbtUtils.getCompoundListOrEmpty(data, "AABBs");
             for (int i = 0; i < listtag.size(); ++i) {
                 CompoundTag innerTag = listtag.getCompoundOrEmpty(i);
                 AABB aabb = new AABB(innerTag.getDoubleOr("BoxMinX", 0.0D), innerTag.getDoubleOr("BoxMinY", 0.0D), innerTag.getDoubleOr("BoxMinZ", 0.0D), innerTag.getDoubleOr("BoxMaxX", 0.0D), innerTag.getDoubleOr("BoxMaxY", 0.0D), innerTag.getDoubleOr("BoxMaxZ", 0.0D));

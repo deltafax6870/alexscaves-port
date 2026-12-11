@@ -351,7 +351,7 @@ public class LicowitchEntity extends Monster implements IAnimatedEntity {
     }
     private void readLegacyCompoundData(CompoundTag compoundTag) {
 
-        ListTag listtag = compoundTag.getList("Possessed", 11);
+        ListTag listtag = ACNbtUtils.getIntArrayListOrEmpty(compoundTag, "Possessed");
         for (int i = 0; i < listtag.size(); ++i) {
             this.addPossessedUUID(NbtUtils.loadUUID(listtag.get(i)));
         }

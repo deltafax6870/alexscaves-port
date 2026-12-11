@@ -193,7 +193,7 @@ public abstract class AbstractMovingBlockEntity extends ACBaseEntity {
         List<MovingBlockData> list = new ArrayList<>();
         CompoundTag data = getAllBlockData();
         if (data.contains("BlockData")) {
-            ListTag listTag = data.getList("BlockData", 10);
+            ListTag listTag = ACNbtUtils.getCompoundListOrEmpty(data, "BlockData");
             for (int i = 0; i < listTag.size(); ++i) {
                 CompoundTag innerTag = listTag.getCompoundOrEmpty(i);
                 list.add(new MovingBlockData(level(), innerTag));

@@ -452,7 +452,7 @@ public class MagnetronEntity extends Monster {
         List<BlockState> list = new ArrayList<>();
         CompoundTag data = this.entityData.get(BLOCKSTATES);
         if (data.contains("BlockData")) {
-            ListTag listTag = data.getList("BlockData", 10);
+            ListTag listTag = ACNbtUtils.getCompoundListOrEmpty(data, "BlockData");
             for (int i = 0; i < listTag.size(); ++i) {
                 CompoundTag innerTag = listTag.getCompoundOrEmpty(i);
                 list.add(NbtUtils.readBlockState(this.level().holderLookup(Registries.BLOCK), innerTag));
@@ -475,10 +475,10 @@ public class MagnetronEntity extends Monster {
         List<BlockPos> list = new ArrayList<>();
         CompoundTag data = this.entityData.get(BLOCK_POSES);
         if (data.contains("BlockPos")) {
-            ListTag listTag = data.getList("BlockPos", 10);
+            ListTag listTag = ACNbtUtils.getCompoundListOrEmpty(data, "BlockPos");
             for (int i = 0; i < listTag.size(); ++i) {
                 CompoundTag innerTag = listTag.getCompoundOrEmpty(i);
-                NbtUtils.readBlockPos(innerTag, "pos").ifPresent(list::add);
+                ACNbtUtils.readBlockPos(innerTag, "pos").ifPresent(list::add);
             }
         }
         return list;
@@ -489,7 +489,7 @@ public class MagnetronEntity extends Monster {
         ListTag listTag = new ListTag();
         for (BlockPos pos : list) {
             CompoundTag posTag = new CompoundTag();
-            posTag.put("pos", NbtUtils.writeBlockPos(pos));
+            ACNbtUtils.putBlockPos(posTag, "pos", pos);
             listTag.add(posTag);
         }
         tag.put("BlockPos", listTag);

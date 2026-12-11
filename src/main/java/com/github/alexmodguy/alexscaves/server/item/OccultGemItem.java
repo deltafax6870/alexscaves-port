@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
 import com.github.alexmodguy.alexscaves.server.block.blockentity.BeholderBlockEntity;
@@ -9,7 +10,6 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -61,7 +61,7 @@ public class OccultGemItem extends Item {
         if (flag && flag1) {
             Optional<ResourceKey<Level>> optional = getBeholderDimension(tag);
             if (optional.isPresent()) {
-                Optional<BlockPos> blockposOpt = NbtUtils.readBlockPos(tag, "BeholderPos");
+                Optional<BlockPos> blockposOpt = ACNbtUtils.readBlockPos(tag, "BeholderPos");
                 if (blockposOpt.isPresent()) {
                     return GlobalPos.of(optional.get(), blockposOpt.get());
                 }
@@ -113,7 +113,7 @@ public class OccultGemItem extends Item {
                 }
                 Optional<ResourceKey<Level>> optional = getBeholderDimension(compoundtag);
                 if (optional.isPresent() && optional.get() == level.dimension() && compoundtag.contains("BeholderPos")) {
-                    Optional<BlockPos> blockposOpt = NbtUtils.readBlockPos(compoundtag, "BeholderPos");
+                    Optional<BlockPos> blockposOpt = ACNbtUtils.readBlockPos(compoundtag, "BeholderPos");
                     if (blockposOpt.isPresent()) {
                         BlockPos blockpos = blockposOpt.get();
                         boolean flag = false;
@@ -166,7 +166,7 @@ public class OccultGemItem extends Item {
     }
 
     private void addBeholderTags(ResourceKey<Level> levelResourceKey, BlockPos blockPos, CompoundTag tag) {
-        tag.put("BeholderPos", NbtUtils.writeBlockPos(blockPos));
+        ACNbtUtils.putBlockPos(tag, "BeholderPos", blockPos);
         Level.RESOURCE_KEY_CODEC.encodeStart(NbtOps.INSTANCE, levelResourceKey).result().ifPresent((p_40731_) -> {
             tag.put("BeholderDimension", p_40731_);
         });
@@ -177,7 +177,7 @@ public class OccultGemItem extends Item {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (!tag.isEmpty() && tag.contains("BeholderPos")) {
             Optional<ResourceKey<Level>> optional = getBeholderDimension(tag);
-            Optional<BlockPos> blockposOpt = NbtUtils.readBlockPos(tag, "BeholderPos");
+            Optional<BlockPos> blockposOpt = ACNbtUtils.readBlockPos(tag, "BeholderPos");
             return optional.isPresent() && blockposOpt.isPresent();
         }
         return super.isFoil(stack);
@@ -188,7 +188,7 @@ public class OccultGemItem extends Item {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (!tag.isEmpty() && tag.contains("BeholderPos")) {
             Optional<ResourceKey<Level>> optional = getBeholderDimension(tag);
-            Optional<BlockPos> blockposOpt = NbtUtils.readBlockPos(tag, "BeholderPos");
+            Optional<BlockPos> blockposOpt = ACNbtUtils.readBlockPos(tag, "BeholderPos");
             if (optional.isPresent() && blockposOpt.isPresent()) {
                 BlockPos blockpos = blockposOpt.get();
                 Component untranslated = Component.translatable("item.alexscaves.occult_gem.desc", blockpos.getX(), blockpos.getY(), blockpos.getZ()).withStyle(ChatFormatting.GRAY);

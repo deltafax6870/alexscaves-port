@@ -55,7 +55,7 @@ public class ACWorldData extends SavedData {
     public static ACWorldData load(CompoundTag nbt, HolderLookup.Provider provider) {
         ACWorldData data = new ACWorldData();
         if (nbt.contains("DeepOneReputations")) {
-            ListTag listtag = nbt.getList("DeepOneReputations", 10);
+            ListTag listtag = ACNbtUtils.getCompoundListOrEmpty(nbt, "DeepOneReputations");
             for (int i = 0; i < listtag.size(); ++i) {
                 CompoundTag innerTag = listtag.getCompoundOrEmpty(i);
                 data.deepOneReputations.put(ACNbtUtils.getUUID(innerTag, "UUID"), innerTag.getIntOr("Reputation", 0));

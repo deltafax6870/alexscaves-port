@@ -147,7 +147,7 @@ public class CaveMapItem extends Item implements UpdatesStackTags {
     public static int[] createBiomeArray(ItemStack stack) {
         CompoundTag tag = getCustomTag(stack);
         if (tag != null) {
-            ListTag listTag = tag.getList("MapBiomeList", 10);
+            ListTag listTag = ACNbtUtils.getCompoundListOrEmpty(tag, "MapBiomeList");
             Map<Byte, Integer> integerByteMap = new HashMap<>();
             for (int i = 0; i < listTag.size(); ++i) {
                 CompoundTag innerTag = listTag.getCompoundOrEmpty(i);
