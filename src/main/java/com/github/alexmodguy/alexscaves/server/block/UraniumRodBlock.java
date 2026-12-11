@@ -1,5 +1,9 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
+
+
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.block.fluid.ACFluidRegistry;
 import com.github.alexmodguy.alexscaves.server.item.ACItemRegistry;
@@ -84,18 +88,18 @@ public class UraniumRodBlock extends RotatedPillarBlock implements SimpleWaterlo
         }
     }
 
-    public BlockState updateShape(BlockState state, Direction direction, BlockState state1, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos1) {
+    public BlockState updateShape(BlockState state, LevelReader levelAccessor, ScheduledTickAccess ticks, BlockPos blockPos, Direction direction, BlockPos blockPos1, BlockState state1, RandomSource random) {
         int liquidType = state.getValue(LIQUID_LOGGED);
         if (liquidType == 1) {
-            levelAccessor.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
+            ticks.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
         } else if (liquidType == 2) {
-            levelAccessor.scheduleTick(blockPos, ACFluidRegistry.ACID_FLUID_SOURCE.get(), ACFluidRegistry.ACID_FLUID_SOURCE.get().getTickDelay(levelAccessor));
+            ticks.scheduleTick(blockPos, ACFluidRegistry.ACID_FLUID_SOURCE.get(), ACFluidRegistry.ACID_FLUID_SOURCE.get().getTickDelay(levelAccessor));
         }
         if (!levelAccessor.isClientSide()) {
-            levelAccessor.scheduleTick(blockPos, this, 1);
+            ticks.scheduleTick(blockPos, this, 1);
         }
 
-        return super.updateShape(state, direction, state1, levelAccessor, blockPos, blockPos1);
+        return super.updateShape(state, levelAccessor, ticks, blockPos, direction, blockPos1, state1, random);
     }
 
     @Nullable

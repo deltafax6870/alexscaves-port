@@ -1,5 +1,9 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
+
+
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.EntityType;
@@ -56,7 +60,7 @@ public class DepthGlassBlock extends TransparentBlock {
         return defaultBlockState().setValue(NORTH, northState.is(this)).setValue(NORTH, northState.is(this)).setValue(EAST, eastState.is(this)).setValue(SOUTH, southState.is(this)).setValue(WEST, westState.is(this)).setValue(UP, upState.is(this)).setValue(DOWN, downState.is(this));
     }
 
-    public BlockState updateShape(BlockState state, Direction direction, BlockState state2, LevelAccessor levelreader, BlockPos blockpos, BlockPos pos2) {
+    public BlockState updateShape(BlockState state, LevelReader levelreader, ScheduledTickAccess ticks, BlockPos blockpos, Direction direction, BlockPos pos2, BlockState state2, RandomSource random) {
         BlockPos n = blockpos.north();
         BlockPos e = blockpos.east();
         BlockPos s = blockpos.south();

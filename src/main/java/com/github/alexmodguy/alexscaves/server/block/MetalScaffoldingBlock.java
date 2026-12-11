@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
+
+import net.minecraft.world.level.ScheduledTickAccess;
 import com.github.alexmodguy.alexscaves.server.block.fluid.ACFluidRegistry;
 import com.github.alexmodguy.alexscaves.server.item.ACItemRegistry;
 import com.github.alexmodguy.alexscaves.server.misc.ACTagRegistry;
@@ -99,15 +101,15 @@ public class MetalScaffoldingBlock extends Block implements BucketPickup, Liquid
 
     }
 
-    public BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState1, LevelAccessor levelAccessor, BlockPos pos, BlockPos pos1) {
+    public BlockState updateShape(BlockState blockState, LevelReader levelAccessor, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos pos1, BlockState blockState1, RandomSource random) {
         int liquidType = blockState.getValue(LIQUID_LOGGED);
         if (liquidType == 1) {
-            levelAccessor.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
+            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
         } else if (liquidType == 2) {
-            levelAccessor.scheduleTick(pos, ACFluidRegistry.ACID_FLUID_SOURCE.get(), ACFluidRegistry.ACID_FLUID_SOURCE.get().getTickDelay(levelAccessor));
+            ticks.scheduleTick(pos, ACFluidRegistry.ACID_FLUID_SOURCE.get(), ACFluidRegistry.ACID_FLUID_SOURCE.get().getTickDelay(levelAccessor));
         }
         if (!levelAccessor.isClientSide()) {
-            levelAccessor.scheduleTick(pos, this, 1);
+            ticks.scheduleTick(pos, this, 1);
         }
 
         return blockState;

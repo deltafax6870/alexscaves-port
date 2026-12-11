@@ -1,5 +1,11 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
+
+
+
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -76,10 +82,10 @@ public class PingPongSpongeBlock extends BushBlock implements LiquidBlockContain
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState state1, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos1) {
-        BlockState prev = super.updateShape(state, direction, state1, levelAccessor, blockPos, blockPos1);
+    public BlockState updateShape(BlockState state, LevelReader levelAccessor, ScheduledTickAccess ticks, BlockPos blockPos, Direction direction, BlockPos blockPos1, BlockState state1, RandomSource random) {
+        BlockState prev = super.updateShape(state, levelAccessor, ticks, blockPos, direction, blockPos1, state1, random);
         if (!prev.isAir()) {
-            levelAccessor.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
+            ticks.scheduleTick(blockPos, Fluids.WATER, Fluids.WATER.getTickDelay(levelAccessor));
         }
         if (prev.getBlock() == this) {
             if (levelAccessor.getBlockState(blockPos.above()).getBlock() == this) {

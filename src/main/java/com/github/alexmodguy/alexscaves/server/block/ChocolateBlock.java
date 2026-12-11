@@ -1,5 +1,11 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
+
+
+
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.LevelAccessor;
@@ -13,11 +19,11 @@ public class ChocolateBlock extends RotatedPillarBlock {
         super(properties);
     }
 
-    public BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState1, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos1) {
+    public BlockState updateShape(BlockState blockState, LevelReader levelAccessor, ScheduledTickAccess ticks, BlockPos blockPos, Direction direction, BlockPos blockPos1, BlockState blockState1, RandomSource random) {
         if(direction == Direction.UP && levelAccessor.getBlockState(blockPos.above()).is(ACBlockRegistry.BLOCK_OF_FROSTING.get()) && blockState.getValue(AXIS) == Direction.Axis.Y){
             return  ACBlockRegistry.BLOCK_OF_FROSTED_CHOCOLATE.get().defaultBlockState();
         }
-        return super.updateShape(blockState, direction, blockState1, levelAccessor, blockPos, blockPos1);
+        return super.updateShape(blockState, levelAccessor, ticks, blockPos, direction, blockPos1, blockState1, random);
     }
 
 }

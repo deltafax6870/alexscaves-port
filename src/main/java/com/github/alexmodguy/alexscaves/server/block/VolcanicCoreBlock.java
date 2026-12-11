@@ -1,5 +1,9 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
+
+
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import com.mojang.serialization.MapCodec;
 import com.github.alexmodguy.alexscaves.server.block.blockentity.ACBlockEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.block.blockentity.VolcanicCoreBlockEntity;
@@ -57,12 +61,12 @@ public class VolcanicCoreBlock extends BaseEntityBlock {
         super.stepOn(level, blockPos, blockState, entity);
     }
 
-    public BlockState updateShape(BlockState state, Direction direction, BlockState blockState, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos1) {
+    public BlockState updateShape(BlockState state, LevelReader levelAccessor, ScheduledTickAccess ticks, BlockPos blockPos, Direction direction, BlockPos blockPos1, BlockState blockState, RandomSource random) {
         if (!this.scanForLava(levelAccessor, blockPos)) {
-            levelAccessor.scheduleTick(blockPos, this, 60 + levelAccessor.getRandom().nextInt(40));
+            ticks.scheduleTick(blockPos, this, 60 + levelAccessor.getRandom().nextInt(40));
         }
 
-        return super.updateShape(state, direction, blockState, levelAccessor, blockPos, blockPos1);
+        return super.updateShape(state, levelAccessor, ticks, blockPos, direction, blockPos1, blockState, random);
     }
 
     public void tick(BlockState state, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {

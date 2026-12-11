@@ -1,5 +1,9 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
+
+
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import com.github.alexmodguy.alexscaves.server.entity.living.LuxtructosaurusEntity;
 import com.github.alexmodguy.alexscaves.server.level.storage.ACWorldData;
 import net.minecraft.core.BlockPos;
@@ -106,9 +110,9 @@ public class PrimalMagmaBlock extends Block {
         }
     }
 
-    public BlockState updateShape(BlockState state, Direction direction, BlockState state1, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos1) {
-        BlockState newState = super.updateShape(state, direction, state1, levelAccessor, blockPos, blockPos1);
-        levelAccessor.scheduleTick(blockPos, this, 2);
+    public BlockState updateShape(BlockState state, LevelReader levelAccessor, ScheduledTickAccess ticks, BlockPos blockPos, Direction direction, BlockPos blockPos1, BlockState state1, RandomSource random) {
+        BlockState newState = super.updateShape(state, levelAccessor, ticks, blockPos, direction, blockPos1, state1, random);
+        ticks.scheduleTick(blockPos, this, 2);
         return newState;
     }
 

@@ -1,6 +1,10 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
 
+
+
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import com.github.alexmodguy.alexscaves.server.entity.living.GingerbreadManEntity;
 import net.minecraft.core.BlockPos;
@@ -67,8 +71,8 @@ public class GingerbreadDoorBlock extends Block {
         }
     }
 
-    public BlockState updateShape(BlockState blockState, Direction direction, BlockState state, LevelAccessor levelAccessor, BlockPos otherPos, BlockPos blockPos) {
-        return !blockState.canSurvive(levelAccessor, otherPos) ? Blocks.AIR.defaultBlockState() : super.updateShape(blockState, direction, state, levelAccessor, otherPos, blockPos);
+    public BlockState updateShape(BlockState blockState, LevelReader levelAccessor, ScheduledTickAccess ticks, BlockPos otherPos, Direction direction, BlockPos blockPos, BlockState state, RandomSource random) {
+        return !blockState.canSurvive(levelAccessor, otherPos) ? Blocks.AIR.defaultBlockState() : super.updateShape(blockState, levelAccessor, ticks, otherPos, direction, blockPos, state, random);
     }
 
     public boolean isPathfindable(BlockState blockState, BlockGetter getter, BlockPos blockPos, PathComputationType type) {

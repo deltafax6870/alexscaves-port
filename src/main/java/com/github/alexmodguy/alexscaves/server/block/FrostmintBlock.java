@@ -1,5 +1,9 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
+
+
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import com.github.alexmodguy.alexscaves.server.block.fluid.ACFluidRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.item.FallingFrostmintEntity;
 import com.github.alexmodguy.alexscaves.server.entity.item.FallingGuanoEntity;
@@ -32,9 +36,9 @@ public class FrostmintBlock extends SlabBlock implements Fallable {
     }
 
     @Override
-    public BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState1, LevelAccessor levelAccessor, BlockPos pos, BlockPos pos1) {
-        levelAccessor.scheduleTick(pos, this, this.getDelayAfterPlace());
-        return super.updateShape(blockState, direction, blockState1, levelAccessor, pos, pos1);
+    public BlockState updateShape(BlockState blockState, LevelReader levelAccessor, ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos pos1, BlockState blockState1, RandomSource random) {
+        ticks.scheduleTick(pos, this, this.getDelayAfterPlace());
+        return super.updateShape(blockState, levelAccessor, ticks, pos, direction, pos1, blockState1, random);
     }
 
     @Override

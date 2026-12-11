@@ -1,6 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
 
+
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import net.minecraft.core.BlockPos;
@@ -40,8 +42,8 @@ public class NeodymiumPillarBlock extends Block {
         return level.getBlockState(blockpos).isFaceSturdy(level, blockpos, direction);
     }
 
-    public BlockState updateShape(BlockState state, Direction direction, BlockState state1, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos1) {
-        BlockState pillar = super.updateShape(state, direction, state1, levelAccessor, blockPos, blockPos1);
+    public BlockState updateShape(BlockState state, LevelReader levelAccessor, ScheduledTickAccess ticks, BlockPos blockPos, Direction direction, BlockPos blockPos1, BlockState state1, RandomSource random) {
+        BlockState pillar = super.updateShape(state, levelAccessor, ticks, blockPos, direction, blockPos1, state1, random);
         if (levelAccessor.getBlockState(blockPos.relative(state.getValue(FACING))).getBlock() == getBlock()) {
             pillar = pillar.setValue(TOP, false);
         } else {

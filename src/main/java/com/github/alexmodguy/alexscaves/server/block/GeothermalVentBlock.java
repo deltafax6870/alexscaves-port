@@ -1,5 +1,9 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
+
+
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import com.mojang.serialization.MapCodec;
 import com.github.alexmodguy.alexscaves.server.block.blockentity.ACBlockEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.block.blockentity.GeothermalVentBlockEntity;
@@ -56,7 +60,7 @@ public class GeothermalVentBlock extends BaseEntityBlock {
         return this.defaultBlockState().setValue(SMOKE_TYPE, getSmokeType(levelaccessor, blockpos)).setValue(SPAWNING_PARTICLES, isSpawningParticles(blockpos, levelaccessor));
     }
 
-    public BlockState updateShape(BlockState state, Direction direction, BlockState state1, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos1) {
+    public BlockState updateShape(BlockState state, LevelReader levelAccessor, ScheduledTickAccess ticks, BlockPos blockPos, Direction direction, BlockPos blockPos1, BlockState state1, RandomSource random) {
         return state.setValue(SMOKE_TYPE, getSmokeType(levelAccessor, blockPos)).setValue(SPAWNING_PARTICLES, isSpawningParticles(blockPos, levelAccessor));
     }
 

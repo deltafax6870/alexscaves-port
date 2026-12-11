@@ -1,5 +1,9 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
+
+
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -21,10 +25,10 @@ public class GlowingAbyssmarineBlock extends Block implements ActivatedByAltar {
         serverLevel.setBlock(pos, updateDistance(state, serverLevel, pos), 3);
     }
 
-    public BlockState updateShape(BlockState state, Direction direction, BlockState state1, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos1) {
+    public BlockState updateShape(BlockState state, LevelReader levelAccessor, ScheduledTickAccess ticks, BlockPos blockPos, Direction direction, BlockPos blockPos1, BlockState state1, RandomSource random) {
         int i = ActivatedByAltar.getDistanceAt(state1) + 1;
         if (i != 1 || state.getValue(DISTANCE) != i) {
-            levelAccessor.scheduleTick(blockPos, this, 2);
+            ticks.scheduleTick(blockPos, this, 2);
         }
         return state;
     }
