@@ -30,7 +30,7 @@ public class ACRecipeMaker {
         for (ResourceKey<Biome> biome : ACBiomeRegistry.ALEXS_CAVES_BIOMES) {
             ItemStack scroll = CaveInfoItem.create(ACItemRegistry.CAVE_CODEX.get(), biome);
             ItemStack map = CaveMapItem.createMap(biome);
-            Identifier id = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "jei.cave_map_" + biome.location().getPath());
+            Identifier id = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "jei.cave_map_" + biome.identifier().getPath());
             Ingredient paper = Ingredient.of(Items.PAPER);
             Ingredient scrollIngredient = Ingredient.of(scroll);
             

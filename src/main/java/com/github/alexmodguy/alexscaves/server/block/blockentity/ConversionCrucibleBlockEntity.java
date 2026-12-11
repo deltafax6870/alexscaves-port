@@ -467,7 +467,7 @@ public class ConversionCrucibleBlockEntity extends BlockEntity {
             compound.put("DisplayStack", this.displayStack.saveOptional(registries));
         }
         if (convertingToBiome != null) {
-            compound.putString("ConvertingToBiome", convertingToBiome.location().toString());
+            compound.putString("ConvertingToBiome", convertingToBiome.identifier().toString());
         }
         compound.putInt("FilledLevel", filledLevel);
         compound.putInt("BiomeColor", biomeColor);
