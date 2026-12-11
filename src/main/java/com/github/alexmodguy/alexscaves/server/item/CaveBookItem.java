@@ -8,7 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
+
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -22,7 +22,7 @@ public class CaveBookItem extends Item {
         super(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     }
 
-    public InteractionResultHolder<ItemStack> use(Level worldIn, Player playerIn, InteractionHand handIn) {
+    public InteractionResult use(Level worldIn, Player playerIn, InteractionHand handIn) {
         ItemStack itemStackIn = playerIn.getItemInHand(handIn);
         if (playerIn instanceof ServerPlayer) {
             ServerPlayer serverplayerentity = (ServerPlayer) playerIn;
@@ -33,7 +33,7 @@ public class CaveBookItem extends Item {
         if (worldIn.isClientSide()) {
             AlexsCaves.PROXY.openBookGUI(itemStackIn);
         }
-        return new InteractionResultHolder(InteractionResult.PASS, itemStackIn);
+        return InteractionResult.PASS;
     }
 
     @Override

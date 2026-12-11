@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
+
+import net.minecraft.world.InteractionResult;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.level.biome.ACBiomeRegistry;
 import net.minecraft.ChatFormatting;
@@ -11,7 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -31,17 +33,17 @@ public class BiomeTreatItem extends CaveInfoItem {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
         if (itemstack.has(DataComponents.FOOD) && getCaveBiome(itemstack) == null) {
             if (player.canEat(itemstack.getFoodProperties(player).canAlwaysEat())) {
                 player.startUsingItem(hand);
-                return InteractionResultHolder.consume(itemstack);
+                return InteractionResult.CONSUME.heldItemTransformedTo(itemstack);
             } else {
-                return InteractionResultHolder.fail(itemstack);
+                return InteractionResult.FAIL;
             }
         } else {
-            return InteractionResultHolder.pass(player.getItemInHand(hand));
+            return InteractionResult.PASS;
         }
     }
 

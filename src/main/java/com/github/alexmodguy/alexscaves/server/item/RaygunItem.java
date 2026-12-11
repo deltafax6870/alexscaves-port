@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
+
+import net.minecraft.world.InteractionResult;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
@@ -23,7 +25,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -73,12 +75,12 @@ public class RaygunItem extends Item implements UpdatesStackTags, AlwaysCombinab
         return getCharge(stack) < MAX_CHARGE;
     }
 
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
+    public InteractionResult use(Level level, Player player, InteractionHand interactionHand) {
         ItemStack itemstack = player.getItemInHand(interactionHand);
         if (hasCharge(itemstack)) {
             player.startUsingItem(interactionHand);
             player.playSound(ACSoundRegistry.RAYGUN_START.get());
-            return InteractionResultHolder.consume(itemstack);
+            return InteractionResult.CONSUME.heldItemTransformedTo(itemstack);
         } else {
             ItemStack ammo = findAmmo(player);
             boolean flag = player.isCreative();
@@ -92,7 +94,7 @@ public class RaygunItem extends Item implements UpdatesStackTags, AlwaysCombinab
             } else {
                 player.level().playSound((Player) null, player.getX(), player.getY(), player.getZ(), ACSoundRegistry.RAYGUN_EMPTY.get(), player.getSoundSource(), 1.0F, 1.0F);
             }
-            return InteractionResultHolder.fail(itemstack);
+            return InteractionResult.FAIL;
         }
     }
 

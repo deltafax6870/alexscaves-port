@@ -1,9 +1,11 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
+
+import net.minecraft.world.InteractionResult;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.misc.ACTagRegistry;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -28,10 +30,10 @@ public class MothDustItem extends Item {
         return UseAnim.BOW;
     }
 
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
+    public InteractionResult use(Level level, Player player, InteractionHand interactionHand) {
         ItemStack itemstack = player.getItemInHand(interactionHand);
         player.startUsingItem(interactionHand);
-        return InteractionResultHolder.consume(itemstack);
+        return InteractionResult.CONSUME.heldItemTransformedTo(itemstack);
     }
 
     public void releaseUsing(ItemStack itemStack, Level level, LivingEntity living, int time) {

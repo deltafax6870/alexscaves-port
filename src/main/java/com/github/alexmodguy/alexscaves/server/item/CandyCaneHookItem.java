@@ -1,6 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
 
+
+import net.minecraft.world.InteractionResult;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.server.entity.item.CandyCaneHookEntity;
 import com.github.alexmodguy.alexscaves.server.entity.living.GumWormSegmentEntity;
@@ -13,7 +15,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -32,7 +34,7 @@ public class CandyCaneHookItem extends Item {
         super(new Item.Properties().durability(200));
     }
 
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
         ItemStack itemStackOpposite = player.getItemInHand(hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
         if(!level.isClientSide()){
@@ -50,7 +52,7 @@ public class CandyCaneHookItem extends Item {
                 player.awardStat(Stats.ITEM_USED.get(this));
                 player.gameEvent(GameEvent.ITEM_INTERACT_START);
                 player.swing(hand);
-                return InteractionResultHolder.consume(itemstack);
+                return InteractionResult.CONSUME.heldItemTransformedTo(itemstack);
             } else if(!(player.getRootVehicle() instanceof GumWormSegmentEntity) && !(itemStackOpposite.is(this) && !isActive(itemStackOpposite))){
                 if (isActive(itemstack)) {
                     InteractionHand oppositeHand = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
@@ -67,12 +69,12 @@ public class CandyCaneHookItem extends Item {
                         }
                         level.playSound(null, player.getX(), player.getY(), player.getZ(), ACSoundRegistry.CANDY_CANE_HOOK_REEL.get(), SoundSource.NEUTRAL, 1.0F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
                         player.gameEvent(GameEvent.ITEM_INTERACT_FINISH);
-                        return InteractionResultHolder.sidedSuccess(itemstack, level.isClientSide());
+                        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME).heldItemTransformedTo(itemstack);
                     }
                 }
             }
         }
-        return InteractionResultHolder.pass(itemstack);
+        return InteractionResult.PASS;
     }
 
     private boolean isHookLaunchedInWorld(Level level, ItemStack stack) {
