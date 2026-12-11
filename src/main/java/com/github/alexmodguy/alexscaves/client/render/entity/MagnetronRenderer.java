@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.MagnetronModel;
 import com.github.alexmodguy.alexscaves.client.render.ACRenderTypes;
@@ -224,7 +226,7 @@ public class MagnetronRenderer extends MobRenderer<MagnetronEntity, MagnetronMod
             float alpha2 = (float) (Math.cos(ageInTicks * 0.1F)) * 0.5F + 0.5F;
             VertexConsumer ivertexbuilder2 = bufferIn.getBuffer(ACRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW_RED));
             this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder2, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha2));
-            VertexConsumer ivertexbuilder3 = bufferIn.getBuffer(RenderType.eyes(TEXTURE_GLOW_EYES));
+            VertexConsumer ivertexbuilder3 = bufferIn.getBuffer(RenderTypes.eyes(TEXTURE_GLOW_EYES));
             this.getParentModel().renderToBuffer(matrixStackIn, ivertexbuilder3, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
         }
     }

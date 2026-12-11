@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.blockentity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.client.model.SauropodBaseModel;
 import com.github.alexmodguy.alexscaves.client.render.ColorUtil;
 import com.github.alexmodguy.alexscaves.server.block.blockentity.AmberMonolithBlockEntity;
@@ -85,7 +87,7 @@ public class AmberMonolithBlockRenderer<T extends AmberMonolithBlockEntity> impl
                 entityIn.yRotO = 0;
                 if (render instanceof LivingEntityRenderer<?, ?> renderer && renderer.getModel() != null) {
                     EntityModel model = renderer.getModel();
-                    VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityTranslucent(render.getTextureLocation(entityIn)));
+                    VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityTranslucent(render.getTextureLocation(entityIn)));
                     matrixStack.pushPose();
                     boolean shouldSit = entityIn.isPassenger() && (entityIn.getVehicle() != null && entityIn.getVehicle().shouldRiderSit());
                     model.young = living.isBaby();

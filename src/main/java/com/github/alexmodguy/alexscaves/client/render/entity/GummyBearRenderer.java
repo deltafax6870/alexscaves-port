@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.GummyBearModel;
 import com.github.alexmodguy.alexscaves.client.model.GummyBearModel;
@@ -62,9 +64,9 @@ public class GummyBearRenderer extends MobRenderer<GummyBearEntity, GummyBearMod
         if (renderAsItemCull) {
             return RenderType.itemEntityTranslucentCull(resourcelocation);
         } else if (notInvisible) {
-            return sepia ? ACRenderTypes.getBookWidget(resourcelocation, true) : RenderType.entityTranslucent(resourcelocation);
+            return sepia ? ACRenderTypes.getBookWidget(resourcelocation, true) : RenderTypes.entityTranslucent(resourcelocation);
         } else {
-            return outline ? RenderType.outline(resourcelocation) : null;
+            return outline ? RenderTypes.outline(resourcelocation) : null;
         }
     }
 
@@ -100,7 +102,7 @@ public class GummyBearRenderer extends MobRenderer<GummyBearEntity, GummyBearMod
             if (!entitylivingbaseIn.isInvisible()) {
                 this.getParentModel().copyPropertiesTo(OUTSIDE_MODEL);
                 OUTSIDE_MODEL.setupAnim(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-                OUTSIDE_MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(sepia ? ACRenderTypes.getBookWidget(getOutsideTextureLocation(entitylivingbaseIn), true) : RenderType.entityTranslucent(getOutsideTextureLocation(entitylivingbaseIn))), packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
+                OUTSIDE_MODEL.renderToBuffer(matrixStackIn, bufferIn.getBuffer(sepia ? ACRenderTypes.getBookWidget(getOutsideTextureLocation(entitylivingbaseIn), true) : RenderTypes.entityTranslucent(getOutsideTextureLocation(entitylivingbaseIn))), packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
             }
         }
     }

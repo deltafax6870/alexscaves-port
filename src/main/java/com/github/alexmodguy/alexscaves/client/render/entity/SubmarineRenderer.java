@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.SubmarineModel;
 import com.github.alexmodguy.alexscaves.client.render.ACRenderTypes;
@@ -95,15 +97,15 @@ public class SubmarineRenderer extends EntityRenderer<SubmarineEntity> {
             poseStack.popPose();
             AlexsCaves.PROXY.blockRenderingEntity(passenger.getUUID());
         }
-        VertexConsumer textureBuffer = source.getBuffer(RenderType.entityCutoutNoCull(getSubmarineBaseTexture(entity)));
+        VertexConsumer textureBuffer = source.getBuffer(RenderTypes.entityCutout(getSubmarineBaseTexture(entity)));
         MODEL.renderToBuffer(poseStack, textureBuffer, lightIn, OverlayTexture.NO_OVERLAY, -1);
-        VertexConsumer damageBuffer = source.getBuffer(RenderType.entityTranslucent(getSubmarineDamageTexture(entity)));
+        VertexConsumer damageBuffer = source.getBuffer(RenderTypes.entityTranslucent(getSubmarineDamageTexture(entity)));
         MODEL.renderToBuffer(poseStack, damageBuffer, lightIn, OverlayTexture.NO_OVERLAY, -1);
         if (entity.getDamageLevel() <= 3) {
             VertexConsumer buttonsBuffer = source.getBuffer(ACRenderTypes.getEyesAlphaEnabled(TEXTURE_BUTTONS));
             MODEL.renderToBuffer(poseStack, buttonsBuffer, lightIn, OverlayTexture.NO_OVERLAY, ColorUtil.packColor(1.0F, 1.0F, 1.0F, entity.getSonarFlashAmount(partialTicks)));
             if (entity.areLightsOn() && entity.isVehicle()) {
-                VertexConsumer glowBuffer = source.getBuffer(RenderType.eyes(TEXTURE_GLOW));
+                VertexConsumer glowBuffer = source.getBuffer(RenderTypes.eyes(TEXTURE_GLOW));
                 MODEL.renderToBuffer(poseStack, glowBuffer, lightIn, OverlayTexture.NO_OVERLAY, -1);
             }
         }

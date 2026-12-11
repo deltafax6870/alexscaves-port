@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.NucleeperModel;
 import com.github.alexmodguy.alexscaves.client.render.ACRenderTypes;
@@ -102,7 +104,7 @@ public class NucleeperRenderer extends MobRenderer<NucleeperEntity, NucleeperMod
             float explodeProgress = entitylivingbaseIn.getExplodeProgress(partialTicks);
             VertexConsumer ivertexbuilder1 = bufferIn.getBuffer(ACRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW));
             this.getParentModel().renderToBuffer(poseStack, ivertexbuilder1, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
-            VertexConsumer ivertexbuilder2 = bufferIn.getBuffer(RenderType.entityTranslucent(TEXTURE_GLASS));
+            VertexConsumer ivertexbuilder2 = bufferIn.getBuffer(RenderTypes.entityTranslucent(TEXTURE_GLASS));
             this.getParentModel().renderToBuffer(poseStack, ivertexbuilder2, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
             Identifier buttons;
             int buttonDiv = entitylivingbaseIn.tickCount / 5 % 6;
@@ -116,7 +118,7 @@ public class NucleeperRenderer extends MobRenderer<NucleeperEntity, NucleeperMod
             } else {
                 buttons = TEXTURE_BUTTONS_2;
             }
-            VertexConsumer ivertexbuilder3 = bufferIn.getBuffer(RenderType.eyes(buttons));
+            VertexConsumer ivertexbuilder3 = bufferIn.getBuffer(RenderTypes.eyes(buttons));
             this.getParentModel().renderToBuffer(poseStack, ivertexbuilder3, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), -1);
             VertexConsumer ivertexbuilder4 = bufferIn.getBuffer(ACRenderTypes.getEyesAlphaEnabled(TEXTURE_EXPLODE));
             this.getParentModel().renderToBuffer(poseStack, ivertexbuilder4, packedLightIn, LivingEntityRenderer.getOverlayCoords(entitylivingbaseIn, 0.0F), ColorUtil.packColor(1.0F, 1.0F, 1.0F, explodeProgress));

@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.blockentity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.server.block.MagnetBlock;
 import com.github.alexmodguy.alexscaves.server.block.blockentity.MagnetBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -55,11 +57,11 @@ public class MagnetBlockRenderer<T extends MagnetBlockEntity> implements BlockEn
                     aabb2 = magnet.getRangeBB(magnet.getEffectiveRange() - advance, false).inflate(-0.002F);
                 }
                 if (aabb2 != null && (magnet.canAddRange() || magnet.canRemoveRange())) {
-                    LevelRenderer.renderLineBox(stack, bufferIn.getBuffer(RenderType.lines()), aabb2, r, g, b, 0.3F * magnet.getRangeVisuality(partialTicks));
+                    LevelRenderer.renderLineBox(stack, bufferIn.getBuffer(RenderTypes.lines()), aabb2, r, g, b, 0.3F * magnet.getRangeVisuality(partialTicks));
 
                 }
             }
-            LevelRenderer.renderLineBox(stack, bufferIn.getBuffer(RenderType.lines()), aabb, r, g, b, 0.6F * magnet.getRangeVisuality(partialTicks));
+            LevelRenderer.renderLineBox(stack, bufferIn.getBuffer(RenderTypes.lines()), aabb, r, g, b, 0.6F * magnet.getRangeVisuality(partialTicks));
             stack.popPose();
         }
     }

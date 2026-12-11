@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.CandyCaneHookModel;
 import com.github.alexmodguy.alexscaves.server.entity.item.CandyCaneHookEntity;
@@ -65,7 +67,7 @@ public class CandyCaneHookRenderer extends EntityRenderer<CandyCaneHookEntity> {
         poseStack.translate(0.0D, 1.5F, -0.15D);
         poseStack.mulPose(Axis.XP.rotationDegrees(180));
         float ageInTicks = entity.tickCount + partialTicks;
-        RenderType renderType = RenderType.entityCutoutNoCull(this.getTextureLocation(entity));
+        RenderType renderType = RenderTypes.entityCutout(this.getTextureLocation(entity));
         VertexConsumer vertexconsumer = bufferSource.getBuffer(renderType);
         MODEL.setupAnim(entity, 0.0F, 0.0F, ageInTicks, 0.0F, 0.0F);
         MODEL.renderToBuffer(poseStack, vertexconsumer, lighting, OverlayTexture.NO_OVERLAY, -1);
@@ -138,7 +140,7 @@ public class CandyCaneHookRenderer extends EntityRenderer<CandyCaneHookEntity> {
         float f = (float) (to.x - d3);
         float f1 = (float) (to.y - d4);
         float f2 = (float) (to.z - d5);
-        VertexConsumer vertexconsumer = bufferSource.getBuffer(RenderType.leash());
+        VertexConsumer vertexconsumer = bufferSource.getBuffer(RenderTypes.leash());
         Matrix4f matrix4f = poseStack.last().pose();
         BlockPos blockpos = BlockPos.containing(fromVec);
         BlockPos blockpos1 = BlockPos.containing(to);

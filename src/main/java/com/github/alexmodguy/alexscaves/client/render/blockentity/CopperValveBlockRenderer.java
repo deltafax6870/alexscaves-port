@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.blockentity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.CopperValveModel;
 import com.github.alexmodguy.alexscaves.client.render.ColorUtil;
@@ -46,7 +48,7 @@ public class CopperValveBlockRenderer<T extends CopperValveBlockEntity> implemen
         poseStack.mulPose(dir.getOpposite().getRotation());
 
         MODEL.setupAnim(null, 0, 0, valve.getDownAmount(partialTicks), 0, 0);
-        MODEL.renderToBuffer(poseStack, bufferIn.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), combinedLightIn, combinedOverlayIn, ColorUtil.packColor(1.0F, 1.0F, 1.0F, 1.0F));
+        MODEL.renderToBuffer(poseStack, bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE)), combinedLightIn, combinedOverlayIn, ColorUtil.packColor(1.0F, 1.0F, 1.0F, 1.0F));
         poseStack.popPose();
 
     }

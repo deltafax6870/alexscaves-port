@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.blockentity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import net.minecraft.util.ARGB;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.ClientProxy;
@@ -74,7 +76,7 @@ public class ConversionCrucibleBlockRenderer<T extends ConversionCrucibleBlockEn
         MODEL.hideSauce(true);
         MODEL.setupAnim(null, splashProgress, conversionProgress, ageInTicks, 0, 0);
         MODEL.setFilledLevel(crucible.getFilledLevel());
-        MODEL.renderToBuffer(poseStack, bufferIn.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), combinedLightIn, combinedOverlayIn, ColorUtil.packColor(1.0F, 1.0F, 1.0F, 1.0F));
+        MODEL.renderToBuffer(poseStack, bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE)), combinedLightIn, combinedOverlayIn, ColorUtil.packColor(1.0F, 1.0F, 1.0F, 1.0F));
         if(conversionProgress > 0){
             poseStack.pushPose();
             poseStack.translate(0, 1.3F, 0);

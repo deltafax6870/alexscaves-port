@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.blockentity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.client.render.ACRenderTypes;
 import com.github.alexmodguy.alexscaves.server.block.blockentity.AmbersolBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -109,7 +111,7 @@ public class AmbersolBlockRenderer<T extends AmbersolBlockEntity> implements Blo
             //minecrafts janky render system wont do transparent blocks unless you render a selection box behind it.
             PoseStack.Pose posestack$pose = matrixStackIn.last();
             Matrix4f matrix4f = posestack$pose.pose();
-            VertexConsumer lines = bufferIn.getBuffer(RenderType.lines());
+            VertexConsumer lines = bufferIn.getBuffer(RenderTypes.lines());
             matrixStackIn.popPose();
         }
     }

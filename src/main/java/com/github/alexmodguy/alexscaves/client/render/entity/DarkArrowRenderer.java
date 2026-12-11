@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.DarkArrowModel;
 import com.github.alexmodguy.alexscaves.client.render.ColorUtil;
@@ -38,7 +40,7 @@ public class DarkArrowRenderer extends EntityRenderer<DarkArrowEntity> {
         float ageInTicks = entity.tickCount + partialTicks;
         float invFade = 1.0F - entity.getFadeOut(ageInTicks - entity.tickCount);
         float alpha = Math.min(ageInTicks / 4F, 1F) * invFade;
-        RenderType renderType = RenderType.entityTranslucent(this.getTextureLocation(entity));
+        RenderType renderType = RenderTypes.entityTranslucent(this.getTextureLocation(entity));
         VertexConsumer vertexconsumer = bufferSource.getBuffer(renderType);
         MODEL.setupAnim(entity, 0.0F, 0.0F, ageInTicks, 0.0F, 0.0F);
         MODEL.renderToBuffer(poseStack, vertexconsumer, 240, OverlayTexture.NO_OVERLAY, ColorUtil.packColor(entity.getArrowRed(partialTicks), 0.0F, 0.0F, alpha));

@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.misc;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import net.minecraft.util.ARGB;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.item.CaveMapItem;
@@ -37,8 +39,8 @@ public class CaveMapRenderer {
     private static final Map<ItemStack, CaveMapRenderer> CAVE_MAPS_ITEM_FRAME = new HashMap<>();
     private static final Map<ItemStack, CaveMapRenderer> CAVE_MAPS_HAND = new HashMap<>();
     public static final Identifier MAP_BACKGROUND = Identifier.withDefaultNamespace("textures/map/map_background.png");
-    public static final RenderType CAVE_MAP_PLAYER_TEXTURE = RenderType.text(Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/misc/map/cave_map_player.png"));
-    public static final RenderType CAVE_MAP_PLAYER_DIRECTION_TEXTURE = RenderType.text(Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/misc/map/cave_map_player_direction.png"));
+    public static final RenderType CAVE_MAP_PLAYER_TEXTURE = RenderTypes.text(Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/misc/map/cave_map_player.png"));
+    public static final RenderType CAVE_MAP_PLAYER_DIRECTION_TEXTURE = RenderTypes.text(Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/misc/map/cave_map_player_direction.png"));
     private final RenderType renderType;
 
     public BlockPos target;
@@ -56,7 +58,7 @@ public class CaveMapRenderer {
         this.mapBiomes = mapBiomes;
         this.texture = new DynamicTexture(128, 128, true);
         Identifier resourcelocation = Minecraft.getInstance().getTextureManager().register("cave_map/" + index + (transparent ? "" : "_frame"), this.texture);
-        this.renderType = RenderType.text(resourcelocation);
+        this.renderType = RenderTypes.text(resourcelocation);
         updateTexture();
         updateLabels();
     }

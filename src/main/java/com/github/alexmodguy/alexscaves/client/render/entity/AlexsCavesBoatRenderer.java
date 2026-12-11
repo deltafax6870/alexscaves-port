@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.ACBoatChestModel;
 import com.github.alexmodguy.alexscaves.client.model.ACBoatModel;
@@ -66,14 +68,14 @@ public class AlexsCavesBoatRenderer<T extends Boat & AlexsCavesBoat> extends Ent
         if (isChest) {
             poseStack.pushPose();
             poseStack.translate(0.0F, -0.25F, 0.5F);
-            CHEST_MODEL.renderToBuffer(poseStack, bufferIn.getBuffer(RenderType.entityCutoutNoCull(CHEST_TEXTURE)), packedLightIn, OverlayTexture.NO_OVERLAY, -1);
+            CHEST_MODEL.renderToBuffer(poseStack, bufferIn.getBuffer(RenderTypes.entityCutout(CHEST_TEXTURE)), packedLightIn, OverlayTexture.NO_OVERLAY, -1);
             poseStack.popPose();
         }
         model.setupAnim(entity, partialTicks, 0.0F, -0.1F, 0.0F, 0.0F);
-        VertexConsumer vertexconsumer = bufferIn.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity)));
+        VertexConsumer vertexconsumer = bufferIn.getBuffer(RenderTypes.entityCutout(getTextureLocation(entity)));
         model.renderToBuffer(poseStack, vertexconsumer, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
         if (!entity.isUnderWater()) {
-            VertexConsumer vertexconsumer1 = bufferIn.getBuffer(RenderType.waterMask());
+            VertexConsumer vertexconsumer1 = bufferIn.getBuffer(RenderTypes.waterMask());
             model.getWaterMask().render(poseStack, vertexconsumer1, packedLightIn, OverlayTexture.NO_OVERLAY);
         }
         poseStack.popPose();

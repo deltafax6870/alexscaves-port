@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.TephraModel;
 import com.github.alexmodguy.alexscaves.client.render.ACRenderTypes;
@@ -31,7 +33,7 @@ public class TephraRenderer extends EntityRenderer<TephraEntity> {
         poseStack.translate(0, 0.25F, 0F);
         poseStack.scale(scale, scale, scale);
         MODEL.setupAnim(entityIn, 0.0F, 0.0F, entityIn.tickCount + partialTicks, 0.0F, 0.0F);
-        VertexConsumer ivertexbuilder1 = bufferIn.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
+        VertexConsumer ivertexbuilder1 = bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE));
         MODEL.renderToBuffer(poseStack, ivertexbuilder1, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
         VertexConsumer ivertexbuilder2 = bufferIn.getBuffer(ACRenderTypes.getEyesAlphaEnabled(TEXTURE));
         MODEL.renderToBuffer(poseStack, ivertexbuilder2, 240, OverlayTexture.NO_OVERLAY, ColorUtil.packColor(1.0F, 1.0F, 1.0F, glowAmount));

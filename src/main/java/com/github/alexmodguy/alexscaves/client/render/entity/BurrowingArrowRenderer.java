@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.BurrowingArrowModel;
 import com.github.alexmodguy.alexscaves.server.entity.item.BurrowingArrowEntity;
@@ -34,7 +36,7 @@ public class BurrowingArrowRenderer extends EntityRenderer<BurrowingArrowEntity>
             float f10 = -Mth.sin(f9 * 3.0F) * f9;
             poseStack.mulPose(Axis.ZP.rotationDegrees(f10));
         }
-        VertexConsumer vertexconsumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(this.getTextureLocation(entity)));
+        VertexConsumer vertexconsumer = bufferSource.getBuffer(RenderTypes.entityCutout(this.getTextureLocation(entity)));
         MODEL.setupAnim(entity, 0.0F, 0.0F, entity.tickCount + partialTicks, 0.0F, 0.0F);
         MODEL.renderToBuffer(poseStack, vertexconsumer, lighting, OverlayTexture.NO_OVERLAY, -1);
         poseStack.popPose();

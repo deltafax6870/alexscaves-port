@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.CaniacModel;
 import com.github.alexmodguy.alexscaves.client.model.GingerbreadManModel;
@@ -135,7 +137,7 @@ public class GingerbreadManRenderer extends MobRenderer<GingerbreadManEntity, Gi
 
         public void render(PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn, GingerbreadManEntity entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
             if(entitylivingbaseIn.isOvenSpawned()){
-                VertexConsumer ivertexbuilder2 = bufferIn.getBuffer(RenderType.entityCutoutNoCull(TEXTURE_TEAM_OVERLAY));
+                VertexConsumer ivertexbuilder2 = bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE_TEAM_OVERLAY));
                 int color = entitylivingbaseIn.getGingerbreadTeamColor();
                 float r = (float) ((color & 16711680) >> 16) / 255.0F;
                 float g = (float) ((color & '\uff00') >> 8) / 255.0F;

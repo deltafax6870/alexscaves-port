@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.VallumraptorModel;
 import com.github.alexmodguy.alexscaves.server.entity.living.VallumraptorEntity;
@@ -60,7 +62,7 @@ public class VallumraptorRenderer extends MobRenderer<VallumraptorEntity, Vallum
     protected RenderType getRenderType(VallumraptorEntity entity, boolean defColor, boolean invis, boolean v) {
         if (entity.getHideProgress(1.0F) > 0.0F) {
             Identifier resourcelocation = this.getTextureLocation(entity);
-            return RenderType.entityTranslucent(resourcelocation);
+            return RenderTypes.entityTranslucent(resourcelocation);
         } else {
             return super.getRenderType(entity, defColor, invis, v);
         }

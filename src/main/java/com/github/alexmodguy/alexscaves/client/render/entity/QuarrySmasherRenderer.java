@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.BoundroidModel;
 import com.github.alexmodguy.alexscaves.client.model.QuarrySmasherModel;
@@ -66,7 +68,7 @@ public class QuarrySmasherRenderer extends EntityRenderer<QuarrySmasherEntity> {
         poseStack.translate(0.0D, (double) 1.5F, 0.0D);
         poseStack.mulPose(Axis.XP.rotationDegrees(180));
         QUARRY_SMASHER_MODEL.setupAnim(entity, 0.0F, 0.0F, ageInTicks, 0.0F, 0.0F);
-        VertexConsumer textureVertexConsumer = bufferIn.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
+        VertexConsumer textureVertexConsumer = bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE));
         QUARRY_SMASHER_MODEL.renderToBuffer(poseStack, textureVertexConsumer, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
         VertexConsumer activeVertexConsumer = bufferIn.getBuffer(ACRenderTypes.getEyesAlphaEnabled(TEXTURE_GLOW));
         QUARRY_SMASHER_MODEL.renderToBuffer(poseStack, activeVertexConsumer, 240, OverlayTexture.NO_OVERLAY, ColorUtil.packColor(1.0F, 1.0F, 1.0F, 1F - inactive));
@@ -124,13 +126,13 @@ public class QuarrySmasherRenderer extends EntityRenderer<QuarrySmasherEntity> {
             poseStack.translate(0.0D, (double) 1.5F, 0.0D);
             poseStack.mulPose(Axis.XP.rotationDegrees(180));
             BOUNDROID_MODEL.animateForQuarry(ageInTicks, Math.max(headStill, inactive));
-            VertexConsumer boundroidVertexConsumer = bufferIn.getBuffer(RenderType.entityCutoutNoCull(TEXTURE_BOUNDROID));
+            VertexConsumer boundroidVertexConsumer = bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE_BOUNDROID));
             BOUNDROID_MODEL.renderToBuffer(poseStack, boundroidVertexConsumer, packedLightIn, OverlayTexture.NO_OVERLAY, -1);
             poseStack.popPose();
 
             Vec3 chainOffset = new Vec3(0, -0.75F, 0);
             Vec3 chainTo = entity.getPosition(partialTicks).add(chainOffset).subtract(entity.headPart.getPosition(partialTicks).add(0, -0.25F, 0));
-            VertexConsumer chainBuffer = bufferIn.getBuffer(RenderType.entityCutoutNoCull(TEXTURE_CHAIN));
+            VertexConsumer chainBuffer = bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE_CHAIN));
             poseStack.pushPose();
             poseStack.translate(boundroidTop.x - chainOffset.x, boundroidTop.y - chainOffset.y, boundroidTop.z - chainOffset.z);
             BoundroidWinchRenderer.renderChain(chainTo, poseStack, chainBuffer, packedLightIn, OverlayTexture.NO_OVERLAY);

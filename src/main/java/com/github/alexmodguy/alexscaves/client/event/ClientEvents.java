@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.event;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.ClientProxy;
 import com.github.alexmodguy.alexscaves.client.gui.ACAdvancementTabs;
@@ -119,7 +121,7 @@ public class ClientEvents {
     public static PoseStack lastVanillaMapPoseStack;
     public static MultiBufferSource lastVanillaMapRenderBuffer;
     public static int lastVanillaMapRenderPackedLight;
-    private static final RenderType UNDERGROUND_CABIN_MAP_ICONS = RenderType.text(
+    private static final RenderType UNDERGROUND_CABIN_MAP_ICONS = RenderTypes.text(
             Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/misc/underground_cabin_map_icons.png"));
 
     @SubscribeEvent
@@ -180,7 +182,7 @@ public class ClientEvents {
             Vec3 bottomAngleVec = new Vec3(0, -trailHeight, 0);
             Vec3 drawFrom = trailOffset;
             VertexConsumer vertexconsumer = event.getMultiBufferSource()
-                    .getBuffer(RenderType.entityTranslucent(TRAIL_TEXTURE));
+                    .getBuffer(RenderTypes.entityTranslucent(TRAIL_TEXTURE));
             float trailA = DarknessIncarnateEffect.getIntensity(entity, partialTick, 20F);
             int packedLightIn = event.getPackedLight();
             while (samples < sampleSize) {

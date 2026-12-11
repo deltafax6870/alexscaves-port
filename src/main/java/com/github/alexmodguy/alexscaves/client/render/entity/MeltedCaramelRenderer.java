@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.item.MeltedCaramelEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -33,7 +35,7 @@ public class MeltedCaramelRenderer extends EntityRenderer<MeltedCaramelEntity> {
         float alpha = despawnAlpha;
         poseStack.translate(0, randomYOffset, 0);
         poseStack.mulPose(Axis.YP.rotationDegrees(randomRotation));
-        VertexConsumer vertexconsumer = multiBufferSource.getBuffer(RenderType.entityTranslucent(getTextureLocation(entity)));
+        VertexConsumer vertexconsumer = multiBufferSource.getBuffer(RenderTypes.entityTranslucent(getTextureLocation(entity)));
         vertex(vertexconsumer, matrix4f, matrix3f, packedLight, 0.0F, 0, 0, 1, alpha);
         vertex(vertexconsumer, matrix4f, matrix3f, packedLight, 1.0F, 0, 1, 1, alpha);
         vertex(vertexconsumer, matrix4f, matrix3f, packedLight, 1.0F, 1, 1, 0, alpha);

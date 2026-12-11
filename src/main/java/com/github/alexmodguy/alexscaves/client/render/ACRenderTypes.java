@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.client.ClientProxy;
 import com.github.alexthe666.citadel.client.shader.PostEffectRegistry;
 import com.mojang.blaze3d.pipeline.RenderTarget;
@@ -262,7 +264,7 @@ public class ACRenderTypes extends RenderType {
                     .setOverlayState(OVERLAY)
                     .createCompositeState(true));
         }else{
-            return RenderType.entityTranslucent(locationIn);
+            return RenderTypes.entityTranslucent(locationIn);
         }
 
     }

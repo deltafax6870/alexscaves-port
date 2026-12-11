@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity.layer;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.ClientProxy;
 import com.github.alexmodguy.alexscaves.client.render.ACRenderTypes;
@@ -132,7 +134,7 @@ public class ACPotionEffectLayer extends RenderLayer {
                 poseStack.popPose();
             }
             if (living.hasEffect(ACEffectRegistry.SUGAR_RUSH) && getParentModel() instanceof HumanoidModel<?>) {
-                VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityCutoutNoCull(TEXTURE_SUGAR_RUSH));
+                VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE_SUGAR_RUSH));
                 this.getParentModel().renderToBuffer(poseStack, ivertexbuilder, packedLightIn,
                         LivingEntityRenderer.getOverlayCoords((LivingEntity) entity, 0), ColorUtil.packColor(1.0F, 1.0F, 1.0F, 1.0F));
             }

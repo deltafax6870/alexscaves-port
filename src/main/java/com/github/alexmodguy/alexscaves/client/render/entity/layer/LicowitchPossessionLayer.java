@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity.layer;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.client.ClientProxy;
 import com.github.alexmodguy.alexscaves.client.render.ACRenderTypes;
 import com.github.alexmodguy.alexscaves.client.render.ColorUtil;
@@ -55,7 +57,7 @@ public class LicowitchPossessionLayer<T extends LivingEntity & PossessedByLicowi
                 }
                 float possessAlpha = (float) (0.35F + (1F + Math.sin(ageInTicks * 0.2F)) * 0.15F);
                 PostEffectRegistry.renderEffectForNextTick(ClientProxy.PURPLE_WITCH_SHADER);
-                model.renderToBuffer(poseStack, bufferIn.getBuffer(RenderType.entityTranslucent(texture)), packedLightIn, LivingEntityRenderer.getOverlayCoords(entity, 0.0F), ColorUtil.packColor(possessAlpha, 1.0F, 0.3F, 1.0F));
+                model.renderToBuffer(poseStack, bufferIn.getBuffer(RenderTypes.entityTranslucent(texture)), packedLightIn, LivingEntityRenderer.getOverlayCoords(entity, 0.0F), ColorUtil.packColor(possessAlpha, 1.0F, 0.3F, 1.0F));
                 model.renderToBuffer(poseStack, bufferIn.getBuffer(ACRenderTypes.getPurpleWitch(texture)), packedLightIn, LivingEntityRenderer.getOverlayCoords(entity, 0), ColorUtil.packColor(1.0F, 1F, 1F, 1F));
             }
         }

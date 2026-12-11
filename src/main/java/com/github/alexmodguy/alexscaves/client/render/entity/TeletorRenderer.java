@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.TeletorModel;
 import com.github.alexmodguy.alexscaves.client.render.ACRenderTypes;
@@ -138,7 +140,7 @@ public class TeletorRenderer extends MobRenderer<TeletorEntity, TeletorModel> {
         Vec3 topAngleVec = new Vec3(0, trailHeight, 0).zRot(trailZRot);
         Vec3 bottomAngleVec = new Vec3(0, -trailHeight, 0).zRot(trailZRot);
         Vec3 drawFrom = entityIn.getTrailPosition(0, side, partialTicks);
-        VertexConsumer vertexconsumer = bufferIn.getBuffer(RenderType.entityTranslucent(TRAIL_TEXTURE));
+        VertexConsumer vertexconsumer = bufferIn.getBuffer(RenderTypes.entityTranslucent(TRAIL_TEXTURE));
         while (samples < sampleSize) {
             Vec3 sample = entityIn.getTrailPosition(samples + 2, side, partialTicks);
             float u1 = samples / (float) sampleSize;

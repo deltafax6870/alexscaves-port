@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.GumWormSegmentModel;
 import com.github.alexmodguy.alexscaves.server.entity.living.GumWormEntity;
@@ -58,7 +60,7 @@ public class GumWormSegmentRenderer extends EntityRenderer<GumWormSegmentEntity>
         poseStack.translate(0.0D, (double) -0.5F, 0.0D);
         MODEL.setGumVisible(frontAttachedEntity != null, backAttachedEntity != null);
         MODEL.setupAnim(entity, 0.0F, 0.0F, entity.tickCount + partialTicks, 0.0F, 0.0F);
-        VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(entity)));
+        VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityCutout(getTextureLocation(entity)));
         MODEL.renderToBuffer(poseStack, ivertexbuilder, packedLightIn, getOverlayCoords(entity, 0.0F), -1);
         super.render(entity, entityYaw, partialTicks, poseStack, bufferIn, packedLightIn);
         poseStack.popPose();
@@ -76,7 +78,7 @@ public class GumWormSegmentRenderer extends EntityRenderer<GumWormSegmentEntity>
                 zBack = -1.7F;
             }
             Vec3 to = attachment.add(new Vec3(0F, yUp, zBack).xRot(-(float) Math.toRadians(theirXRotLerp)).yRot(-(float) Math.toRadians(theirYRotLerp))).subtract(entity.getPosition(partialTicks));
-            VertexConsumer gumConsumer = bufferIn.getBuffer(RenderType.entityCutoutNoCull(TEXTURE_CONNECTOR));
+            VertexConsumer gumConsumer = bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE_CONNECTOR));
             poseStack.pushPose();
             poseStack.translate(from.x, from.y, from.z);
             renderGum(to.subtract(from), poseStack, gumConsumer, packedLightIn, getOverlayCoords(entity, 0.0F));
