@@ -11,10 +11,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.client.particle.ParticleRenderType;
+
 import net.minecraft.client.renderer.BiomeColors;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -22,10 +23,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
-public class BigSplashParticle extends Particle {
+public class BigSplashParticle extends Particle implements ACCustomParticleRenderer {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/particle/splash.png");
     private static final Identifier TEXTURE_OVERLAY = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/particle/splash_overlay.png");
-    private static final SplashModel MODEL = new SplashModel();
+    private final SplashModel model = new SplashModel();
     private float scale;
     private final int waterColor;
 
@@ -61,32 +62,31 @@ public class BigSplashParticle extends Particle {
         super.remove();
     }
 
-    public void render(VertexConsumer vertexConsumer, Camera camera, float partialTick) {
-        Vec3 vec3 = camera.position();
-        float f = (float) (Mth.lerp((double) partialTick, this.xo, this.x) - vec3.x());
-        float f1 = (float) (Mth.lerp((double) partialTick, this.yo, this.y) - vec3.y());
-        float f2 = (float) (Mth.lerp((double) partialTick, this.zo, this.z) - vec3.z());
-        int packedLight = getLightCoords(partialTick);
-        float colorR = (waterColor >> 16 & 255) / 255F;
-        float colorG = (waterColor >> 8 & 255) / 255F;
-        float colorB = (waterColor & 255) / 255F;
-        PoseStack posestack = new PoseStack();
-        posestack.pushPose();
-        posestack.translate(f, f1 - 0.5F, f2);
-        posestack.scale(-scale, -scale, scale);
-        MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
-        MODEL.setupAnim(null, 0, lifetime, age + partialTick, 0, 0);
-        VertexConsumer baseConsumer = multibuffersource$buffersource.getBuffer(RenderType.entityTranslucent(TEXTURE));
-        MODEL.renderToBuffer(posestack, baseConsumer, packedLight, OverlayTexture.NO_OVERLAY, ColorUtil.packColor(colorR, colorG, colorB, alpha));
-        VertexConsumer overlayconsumer = multibuffersource$buffersource.getBuffer(RenderType.entityTranslucent(TEXTURE_OVERLAY));
-        MODEL.renderToBuffer(posestack, overlayconsumer, packedLight, OverlayTexture.NO_OVERLAY, ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
-        multibuffersource$buffersource.endBatch();
-        posestack.popPose();
+    @Override
+    public ParticleRenderType getGroup() {
+        return ACCustomParticleGroup.TYPE;
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.CUSTOM;
+    public void submitCustomGeometry(SubmitNodeCollector collector, Camera camera, float partialTick) {
+        Vec3 cameraPosition = camera.position();
+        float x = (float) (Mth.lerp((double) partialTick, this.xo, this.x) - cameraPosition.x());
+        float y = (float) (Mth.lerp((double) partialTick, this.yo, this.y) - cameraPosition.y());
+        float z = (float) (Mth.lerp((double) partialTick, this.zo, this.z) - cameraPosition.z());
+        int lightCoords = this.getLightCoords(partialTick);
+        float colorR = (waterColor >> 16 & 255) / 255F;
+        float colorG = (waterColor >> 8 & 255) / 255F;
+        float colorB = (waterColor & 255) / 255F;
+        this.model.setupAnim(null, 0, lifetime, age + partialTick, 0, 0);
+        PoseStack poseStack = new PoseStack();
+        poseStack.translate(x, y - 0.5F, z);
+        poseStack.scale(-scale, -scale, scale);
+        int baseColor = ColorUtil.packColor(colorR, colorG, colorB, alpha);
+        int overlayColor = ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha);
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(TEXTURE),
+                (pose, vertices) -> this.model.renderToBuffer(ACCustomParticleRenderer.copyPose(pose), vertices, lightCoords, OverlayTexture.NO_OVERLAY, baseColor));
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(TEXTURE_OVERLAY),
+                (pose, vertices) -> this.model.renderToBuffer(ACCustomParticleRenderer.copyPose(pose), vertices, lightCoords, OverlayTexture.NO_OVERLAY, overlayColor));
     }
 
     public static class Factory implements ParticleProvider<SimpleParticleType> {

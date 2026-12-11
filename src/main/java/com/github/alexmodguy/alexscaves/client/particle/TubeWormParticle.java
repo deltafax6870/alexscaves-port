@@ -13,9 +13,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,9 +29,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-public class TubeWormParticle extends Particle {
+public class TubeWormParticle extends Particle implements ACCustomParticleRenderer {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/particle/tube_worm.png");
-    private static final TubeWormModel MODEL = new TubeWormModel();
+    private final TubeWormModel model = new TubeWormModel();
     private BlockPos blockPos;
     private int checkScareCooldown;
     private float tuckAmount;
@@ -89,28 +90,25 @@ public class TubeWormParticle extends Particle {
         ((ClientProxy) AlexsCaves.PROXY).removeParticleAt(this.blockPos);
     }
 
-    public void render(VertexConsumer vertexConsumer, Camera camera, float partialTick) {
-        Vec3 vec3 = camera.position();
-        float scale = 1;
-        float f = (float) (Mth.lerp((double) partialTick, this.xo, this.x) - vec3.x());
-        float f1 = (float) (Mth.lerp((double) partialTick, this.yo, this.y) - vec3.y());
-        float f2 = (float) (Mth.lerp((double) partialTick, this.zo, this.z) - vec3.z());
-        float lerpedTuck = prevTuckAmount + (tuckAmount - prevTuckAmount) * partialTick;
-        PoseStack posestack = new PoseStack();
-        posestack.pushPose();
-        posestack.translate(f, f1 + 1, f2);
-        posestack.scale(-scale, -scale, scale);
-        MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
-        MODEL.animateParticle(age, lerpedTuck, this.animationOffset, this.yRot, partialTick);
-        VertexConsumer baseConsumer = multibuffersource$buffersource.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
-        MODEL.renderToBuffer(posestack, baseConsumer, getLightCoords(partialTick), OverlayTexture.NO_OVERLAY, -1);
-        multibuffersource$buffersource.endBatch();
-        posestack.popPose();
+    @Override
+    public ParticleRenderType getGroup() {
+        return ACCustomParticleGroup.TYPE;
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.CUSTOM;
+    public void submitCustomGeometry(SubmitNodeCollector collector, Camera camera, float partialTick) {
+        Vec3 cameraPosition = camera.position();
+        float x = (float) (Mth.lerp((double) partialTick, this.xo, this.x) - cameraPosition.x());
+        float y = (float) (Mth.lerp((double) partialTick, this.yo, this.y) - cameraPosition.y());
+        float z = (float) (Mth.lerp((double) partialTick, this.zo, this.z) - cameraPosition.z());
+        float lerpedTuck = prevTuckAmount + (tuckAmount - prevTuckAmount) * partialTick;
+        this.model.animateParticle(age, lerpedTuck, this.animationOffset, this.yRot, partialTick);
+        PoseStack poseStack = new PoseStack();
+        poseStack.translate(x, y + 1, z);
+        poseStack.scale(-1, -1, 1);
+        int lightCoords = this.getLightCoords(partialTick);
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(TEXTURE),
+                (pose, vertices) -> this.model.renderToBuffer(ACCustomParticleRenderer.copyPose(pose), vertices, lightCoords, OverlayTexture.NO_OVERLAY, -1));
     }
 
     public static class Factory implements ParticleProvider<SimpleParticleType> {
