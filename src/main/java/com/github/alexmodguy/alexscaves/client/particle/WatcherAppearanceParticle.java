@@ -4,9 +4,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.WatcherModel;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -14,18 +12,19 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.Identifier;
 
 import net.minecraft.util.Mth;
 
-public class WatcherAppearanceParticle extends Particle {
+public class WatcherAppearanceParticle extends Particle implements ACCustomParticleRenderer {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/watcher_appearance.png");
     private final WatcherModel model = new WatcherModel();
-    private final RenderType renderType = RenderType.entityTranslucent(TEXTURE);
+
 
     private WatcherAppearanceParticle(ClientLevel lvl, double x, double y, double z) {
         super(lvl, x, y, z);
@@ -34,35 +33,28 @@ public class WatcherAppearanceParticle extends Particle {
         this.lifetime = 30;
     }
 
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.CUSTOM;
+    @Override
+    public ParticleRenderType getGroup() {
+        return ACCustomParticleGroup.TYPE;
     }
 
-    public void render(VertexConsumer vertexConsumer, Camera camera, float partialTick) {
-        float fogBefore = RenderSystem.getShaderFogEnd();
-        RenderSystem.setShaderFogEnd(40);
+    @Override
+    public void submitCustomGeometry(SubmitNodeCollector collector, Camera camera, float partialTick) {
         float age = this.age + partialTick;
-        float f = (age - 5) / (float) (this.lifetime - 5);
-        float initalFlip = Math.min(f, 0.1F) / 0.1F;
-        float scale = 1;
-        float alpha = Mth.clamp(1 - f * f, 0F, 1F);
+        float progress = (age - 5) / (float) (this.lifetime - 5);
+        float initialFlip = Math.min(progress, 0.1F) / 0.1F;
+        float alpha = Mth.clamp(1 - progress * progress, 0F, 1F);
         int color = ARGB.colorFromFloat(alpha, 1.0F, 1.0F, 1.0F);
-        
-        PoseStack posestack = new PoseStack();
-        posestack.pushPose();
-        posestack.mulPose(camera.rotation());
-        posestack.mulPose(Axis.YP.rotationDegrees(180F));
-        posestack.translate(0.0D, 0F, -1.2F);
-        posestack.scale(-scale, -scale, scale);
-        posestack.translate(0.0D, 0.5F, 2 + (1F - initalFlip));
-        
-        MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
-        VertexConsumer vertexconsumer = multibuffersource$buffersource.getBuffer(this.renderType);
+
+        PoseStack poseStack = new PoseStack();
+        poseStack.mulPose(camera.rotation());
+        poseStack.mulPose(Axis.YP.rotationDegrees(180F));
+        poseStack.translate(0.0D, 0F, -1.2F);
+        poseStack.scale(-1, -1, 1);
+        poseStack.translate(0.0D, 0.5F, 2 + (1F - initialFlip));
         this.model.positionForParticle(partialTick, age);
-        this.model.renderToBuffer(posestack, vertexconsumer, 240, OverlayTexture.NO_OVERLAY, color);
-        multibuffersource$buffersource.endBatch();
-        posestack.popPose();
-        RenderSystem.setShaderFogEnd(fogBefore);
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(TEXTURE),
+                (pose, vertices) -> this.model.renderToBuffer(ACCustomParticleRenderer.copyPose(pose), vertices, 240, OverlayTexture.NO_OVERLAY, color));
     }
 
     public static class Factory implements ParticleProvider<SimpleParticleType> {
