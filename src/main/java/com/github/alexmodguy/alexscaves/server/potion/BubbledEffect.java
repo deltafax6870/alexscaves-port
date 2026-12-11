@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.potion;
 
+import net.minecraft.server.level.ServerLevel;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.message.UpdateEffectVisualityEntityMessage;
 import com.github.alexmodguy.alexscaves.server.misc.ACTagRegistry;
@@ -22,9 +23,9 @@ public class BubbledEffect extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(ServerLevel serverLevel, LivingEntity entity, int amplifier) {
         // Periodically sync effect to clients to ensure visual stays in sync
-        if (!entity.level().isClientSide() && entity.tickCount % 40 == 0) {
+        if (entity.tickCount % 40 == 0) {
             MobEffectInstance instance = entity.getEffect(ACEffectRegistry.BUBBLED);
             if (instance != null) {
                 AlexsCaves.sendMSGToAll(new UpdateEffectVisualityEntityMessage(entity.getId(), entity.getId(), 1, instance.getDuration()));
@@ -46,12 +47,12 @@ public class BubbledEffect extends MobEffect {
                 Vec3 vec3 = entity.getDeltaMovement();
 
                 for (int i = 0; i < 8; ++i) {
-                    double d2 = entity.getRandom().nextDouble() - entity.getRandom().nextDouble();
-                    double d3 = entity.getRandom().nextDouble() - entity.getRandom().nextDouble();
-                    double d4 = entity.getRandom().nextDouble() - entity.getRandom().nextDouble();
-                    entity.level().addParticle(ParticleTypes.BUBBLE, entity.getX() + d2, entity.getY() + d3, entity.getZ() + d4, vec3.x, vec3.y, vec3.z);
+                    double d2 = serverLevel.getRandom().nextDouble() - serverLevel.getRandom().nextDouble();
+                    double d3 = serverLevel.getRandom().nextDouble() - serverLevel.getRandom().nextDouble();
+                    double d4 = serverLevel.getRandom().nextDouble() - serverLevel.getRandom().nextDouble();
+                    serverLevel.sendParticles(ParticleTypes.BUBBLE, entity.getX() + d2, entity.getY() + d3, entity.getZ() + d4, 0, vec3.x, vec3.y, vec3.z, 0);
                 }
-                entity.hurt(entity.damageSources().drown(), 2.0F);
+                entity.hurtServer(serverLevel, entity.damageSources().drown(), 2.0F);
             }
         }
         return true;

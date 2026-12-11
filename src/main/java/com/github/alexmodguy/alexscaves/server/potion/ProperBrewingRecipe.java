@@ -8,31 +8,16 @@ import javax.annotation.Nonnull;
 
 class ProperBrewingRecipe extends BrewingRecipe {
 
-    private final Ingredient input;
+    private final ItemStack input;
 
-    public ProperBrewingRecipe(Ingredient input, Ingredient ingredient, ItemStack output) {
-        super(input, ingredient, output);
-        this.input = input;
+    public ProperBrewingRecipe(ItemStack input, Ingredient ingredient, ItemStack output) {
+        super(Ingredient.of(input.getItem()), ingredient, output);
+        this.input = input.copy();
     }
 
     @Override
     public boolean isInput(@Nonnull ItemStack stack) {
-        if (stack == null) {
-            return false;
-        } else {
-            ItemStack[] matchingStacks = input.getItems();
-            if (matchingStacks.length == 0) {
-                return stack.isEmpty();
-            } else {
-                for (ItemStack itemstack : matchingStacks) {
-                    if (ItemStack.isSameItemSameComponents(itemstack, stack)) {
-                        return true;
-                    }
-                }
-
-                return false;
-            }
-        }
+        return ItemStack.isSameItemSameComponents(input, stack);
     }
 
 }

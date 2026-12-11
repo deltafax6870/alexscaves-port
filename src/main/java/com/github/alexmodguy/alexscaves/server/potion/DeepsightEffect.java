@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.potion;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -28,10 +29,11 @@ public class DeepsightEffect extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
-        if (!entity.level().isClientSide()) {
-            return true;
-        }
+    public boolean applyEffectTick(ServerLevel serverLevel, LivingEntity entity, int amplifier) {
+        return true;
+    }
+
+    private void rememberStartDuration(LivingEntity entity) {
         MobEffectInstance instance = entity.getEffect(ACEffectRegistry.DEEPSIGHT);
         if (instance != null) {
             int duration = instance.getDuration();
@@ -39,7 +41,6 @@ public class DeepsightEffect extends MobEffect {
                 entityStartDurations.put(entity, duration);
             }
         }
-        return true;
     }
 
     @Override
@@ -49,10 +50,12 @@ public class DeepsightEffect extends MobEffect {
 
     @Override
     public void onEffectStarted(LivingEntity entity, int amplifier) {
-        MobEffectInstance instance = entity.getEffect(ACEffectRegistry.DEEPSIGHT);
-        if (instance != null) {
-            entityStartDurations.put(entity, instance.getDuration());
-        }
+        rememberStartDuration(entity);
+    }
+
+    @Override
+    public void onEffectAdded(LivingEntity entity, int amplifier) {
+        rememberStartDuration(entity);
     }
 
     public static float getIntensity(Player player, float partialTicks) {

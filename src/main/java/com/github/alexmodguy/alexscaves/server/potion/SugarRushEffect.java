@@ -28,11 +28,15 @@ public class SugarRushEffect extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
-        if(entity.level().isClientSide()){
-            AlexsCaves.PROXY.playWorldSound(entity, (byte)18);
-        }
+    public boolean applyEffectTick(ServerLevel serverLevel, LivingEntity entity, int amplifier) {
         return true;
+    }
+
+    @Override
+    public void onEffectAdded(LivingEntity entity, int amplifier) {
+        if (entity.level().isClientSide()) {
+            AlexsCaves.PROXY.playWorldSound(entity, (byte) 18);
+        }
     }
 
     public static void enterSlowMotion(Player entity, Level level, int duration, float speed) {

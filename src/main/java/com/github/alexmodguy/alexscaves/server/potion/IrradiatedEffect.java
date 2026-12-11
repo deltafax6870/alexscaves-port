@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.potion;
 
+import net.minecraft.server.level.ServerLevel;
 import com.github.alexmodguy.alexscaves.server.entity.living.RaycatEntity;
 import com.github.alexmodguy.alexscaves.server.item.HazmatArmorItem;
 import com.github.alexmodguy.alexscaves.server.misc.ACDamageTypes;
@@ -20,14 +21,14 @@ public class IrradiatedEffect extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int tick) {
+    public boolean applyEffectTick(ServerLevel serverLevel, LivingEntity entity, int tick) {
         int hazmat = HazmatArmorItem.getWornAmount(entity);
         float damageScale = 1F - hazmat * 0.25F;
         if (entity instanceof Player player && hazmat == 0) {
             player.causeFoodExhaustion(0.4F);
         }
-        if (!(entity instanceof RaycatEntity) && entity.level().getRandom().nextFloat() < damageScale + 0.1F) {
-            entity.hurt(ACDamageTypes.causeRadiationDamage(entity.level().registryAccess()), damageScale);
+        if (!(entity instanceof RaycatEntity) && serverLevel.getRandom().nextFloat() < damageScale + 0.1F) {
+            entity.hurtServer(serverLevel, ACDamageTypes.causeRadiationDamage(serverLevel.registryAccess()), damageScale);
         }
         return true;
     }

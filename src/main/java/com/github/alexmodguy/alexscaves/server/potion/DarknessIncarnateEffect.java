@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.potion;
 
+import net.minecraft.server.level.ServerLevel;
 import com.github.alexmodguy.alexscaves.server.entity.util.DarknessIncarnateUserAccessor;
 import com.github.alexmodguy.alexscaves.server.misc.ACSoundRegistry;
 import net.minecraft.core.BlockPos;
@@ -26,7 +27,7 @@ public class DarknessIncarnateEffect extends MobEffect {
 
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(ServerLevel serverLevel, LivingEntity entity, int amplifier) {
         toggleFlight(entity, true);
         if (entity.onGround()) {
             entity.setDeltaMovement(entity.getDeltaMovement().add(0, 0.1, 0));
@@ -41,9 +42,22 @@ public class DarknessIncarnateEffect extends MobEffect {
         return List.of();
     }
 
-    public void onEffectStarted(LivingEntity entity, int i) {
-        lastDuration = -1;
-        firstDuration = -1;
+    @Override
+    public void onEffectStarted(LivingEntity entity, int amplifier) {
+        captureStartDuration(entity);
+    }
+
+    @Override
+    public void onEffectAdded(LivingEntity entity, int amplifier) {
+        captureStartDuration(entity);
+    }
+
+    private void captureStartDuration(LivingEntity entity) {
+        MobEffectInstance instance = entity.getEffect(ACEffectRegistry.DARKNESS_INCARNATE);
+        if (instance != null) {
+            firstDuration = instance.getDuration();
+            lastDuration = instance.getDuration();
+        }
     }
 
     public int getActiveTime() {
@@ -107,8 +121,12 @@ public class DarknessIncarnateEffect extends MobEffect {
             return scaleBy;
         } else {
             DarknessIncarnateEffect effect = (DarknessIncarnateEffect) instance.getEffect().value();
-            float j = effect.getActiveTime() + partialTicks;
             int duration = instance.getDuration();
+            if (effect.firstDuration == -1) {
+                effect.firstDuration = duration;
+            }
+            effect.lastDuration = duration;
+            float j = effect.getActiveTime() + partialTicks;
             return Math.min(scaleBy, (Math.min(j, duration + partialTicks))) / scaleBy;
         }
     }
@@ -116,7 +134,10 @@ public class DarknessIncarnateEffect extends MobEffect {
     public static boolean isInLight(LivingEntity living, int threshold) {
         BlockPos samplePos = living.getRootVehicle().blockPosition();
         int lightLevel = living.level().getBrightness(LightLayer.BLOCK, samplePos);
-        float timeOfDay = living.level().getTimeOfDay(1.0F); //night starts at 0.259 and ends at 0.74
+        double time = living.level().getDefaultClockTime() / 24000.0D - 0.25D;
+        time -= Math.floor(time);
+        double smoothTime = 0.5D - Math.cos(time * Math.PI) * 0.5D;
+        float timeOfDay = (float) ((2.0D * time + smoothTime) / 3.0D); //night starts at 0.259 and ends at 0.74
         if (living.level().canSeeSky(samplePos) && (timeOfDay < 0.259 || timeOfDay > 0.74)) {
             lightLevel = 15;
         }
