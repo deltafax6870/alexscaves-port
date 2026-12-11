@@ -384,21 +384,20 @@ public class CommonEvents {
         ACBiomeRarity.init();
         //moved from citadel
         RegistryAccess registryAccess = event.getServer().registryAccess();
-        Registry<Biome> allBiomes = registryAccess.registryOrThrow(Registries.BIOME);
-        Registry<LevelStem> levelStems = registryAccess.registryOrThrow(Registries.LEVEL_STEM);
+        HolderLookup.RegistryLookup<Biome> allBiomes = registryAccess.lookupOrThrow(Registries.BIOME);
+        HolderLookup.RegistryLookup<LevelStem> levelStems = registryAccess.lookupOrThrow(Registries.LEVEL_STEM);
         Map<ResourceKey<Biome>, Holder<Biome>> biomeMap = new HashMap<>();
-        for (ResourceKey<Biome> biomeResourceKey : allBiomes.registryKeySet()) {
-            Optional<Holder.Reference<Biome>> holderOptional = allBiomes.getHolder(biomeResourceKey);
-            holderOptional.ifPresent(biomeHolder -> biomeMap.put(biomeResourceKey, biomeHolder));
+        for (Holder.Reference<Biome> biomeHolder : allBiomes.listElements().toList()) {
+            biomeMap.put(biomeHolder.key(), biomeHolder);
         }
-        for (ResourceKey<LevelStem> levelStemResourceKey : levelStems.registryKeySet()) {
-            Optional<Holder.Reference<LevelStem>> holderOptional = levelStems.getHolder(levelStemResourceKey);
-            if (holderOptional.isPresent() && holderOptional.get().value().generator().getBiomeSource() instanceof BiomeSourceAccessor expandedBiomeSource) {
+        for (Holder.Reference<LevelStem> levelStemHolder : levelStems.listElements().toList()) {
+            ResourceKey<LevelStem> levelStemResourceKey = levelStemHolder.key();
+            if (levelStemHolder.value().generator().getBiomeSource() instanceof BiomeSourceAccessor expandedBiomeSource) {
                 expandedBiomeSource.setResourceKeyMap(biomeMap);
                 if (levelStemResourceKey.equals(LevelStem.OVERWORLD)) {
                     ImmutableSet.Builder<Holder<Biome>> biomeHolders = ImmutableSet.builder();
                     for (ResourceKey<Biome> biomeResourceKey : ACBiomeRegistry.ALEXS_CAVES_BIOMES) {
-                        allBiomes.getHolder(biomeResourceKey).ifPresent(biomeHolders::add);
+                        allBiomes.get(biomeResourceKey).ifPresent(biomeHolders::add);
                     }
                     expandedBiomeSource.expandBiomesWith(biomeHolders.build());
                 }

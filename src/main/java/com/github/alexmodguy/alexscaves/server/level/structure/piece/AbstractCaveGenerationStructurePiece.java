@@ -73,7 +73,7 @@ public abstract class AbstractCaveGenerationStructurePiece extends StructurePiec
           return;
         }
         try {
-            Holder<Biome> biomeHolder = level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(with);
+            Holder<Biome> biomeHolder = level.registryAccess().lookupOrThrow(Registries.BIOME).get(with).orElseThrow();
             ChunkAccess chunkAccess = level.getChunk(this.chunkCorner);
             int stopY = level.getSeaLevel() - belowLevel;
             BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();

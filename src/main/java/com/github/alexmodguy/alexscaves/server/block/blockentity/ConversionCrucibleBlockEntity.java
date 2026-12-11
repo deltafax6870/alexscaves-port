@@ -96,8 +96,8 @@ public class ConversionCrucibleBlockEntity extends BlockEntity {
         entity.prevItemDisplayProgress = entity.itemDisplayProgress;
 
         if (entity.biomeColor == -1 && entity.convertingToBiome != null) {
-            Registry<Biome> registry = level.registryAccess().registryOrThrow(Registries.BIOME);
-            Optional<Holder.Reference<Biome>> biomeHolder = registry.getHolder(entity.convertingToBiome);
+            HolderLookup.RegistryLookup<Biome> registry = level.registryAccess().lookupOrThrow(Registries.BIOME);
+            Optional<Holder.Reference<Biome>> biomeHolder = registry.get(entity.convertingToBiome);
             if (biomeHolder.isPresent()) {
                 entity.biomeColor = calculateBiomeColor(biomeHolder);
             } else {
@@ -241,8 +241,8 @@ public class ConversionCrucibleBlockEntity extends BlockEntity {
         bottomBlockForBiome = Blocks.STONE.defaultBlockState();
         if (level instanceof ServerLevel serverLevel && convertingToBiome != null) {
             try {
-                Registry<Biome> registry = serverLevel.registryAccess().registryOrThrow(Registries.BIOME);
-                Optional<Holder.Reference<Biome>> biomeHolder = registry.getHolder(convertingToBiome);
+                HolderLookup.RegistryLookup<Biome> registry = serverLevel.registryAccess().lookupOrThrow(Registries.BIOME);
+                Optional<Holder.Reference<Biome>> biomeHolder = registry.get(convertingToBiome);
                 ChunkAccess chunkaccess = serverLevel.getChunk(this.getBlockPos());
                 ResourceKey<NoiseGeneratorSettings> dimensionType = NoiseGeneratorSettings.OVERWORLD;
                 if (biomeHolder.isPresent()) {
@@ -255,7 +255,7 @@ public class ConversionCrucibleBlockEntity extends BlockEntity {
                     middleBlockForBiome = getFallbackMiddleBlock(biomeHolder.get());
                     bottomBlockForBiome = getFallbackBottomBlock(biomeHolder.get());
                 }
-                Holder<NoiseGeneratorSettings> settings = serverLevel.registryAccess().registryOrThrow(Registries.NOISE_SETTINGS).getHolderOrThrow(dimensionType);
+                Holder<NoiseGeneratorSettings> settings = serverLevel.registryAccess().lookupOrThrow(Registries.NOISE_SETTINGS).get(dimensionType).orElseThrow();
                 //for compat with other world types, like flat worlds, we cannot assume the chunk generator of the world is noise-based so we must create a new one
                 NoiseBasedChunkGenerator noiseBasedChunkGenerator = new NoiseBasedChunkGenerator(new ACDummyBiomeSource(), settings);
                 //get or create a dummy noise chunk
@@ -323,7 +323,7 @@ public class ConversionCrucibleBlockEntity extends BlockEntity {
     }
 
     public void convertBiome() {
-        Optional<Holder.Reference<Biome>> biomeHolder = level.registryAccess().registryOrThrow(Registries.BIOME).getHolder(convertingToBiome);
+        Optional<Holder.Reference<Biome>> biomeHolder = level.registryAccess().lookupOrThrow(Registries.BIOME).get(convertingToBiome);
         if(biomeHolder.isEmpty()){
             return;
         }
@@ -577,8 +577,8 @@ public class ConversionCrucibleBlockEntity extends BlockEntity {
         if (this.isWitchMode()) {
             this.wantStack = new ItemStack(ACItemRegistry.LICOWITCH_RADIANT_ESSENCE.get());
         } else if (getFilledLevel() > MAX_FILL_AMOUNT - 2) {
-            Registry<Biome> registry = level.registryAccess().registryOrThrow(Registries.BIOME);
-            Optional<Holder.Reference<Biome>> biomeHolder = registry.getHolder(this.convertingToBiome);
+            HolderLookup.RegistryLookup<Biome> registry = level.registryAccess().lookupOrThrow(Registries.BIOME);
+            Optional<Holder.Reference<Biome>> biomeHolder = registry.get(this.convertingToBiome);
             this.wantStack = biomeHolder.isPresent() ? getFinalSacrificeForBiome(biomeHolder.get()) : new ItemStack(Items.DIAMOND);
         } else {
             int choice = level.getRandom().nextInt(2);
