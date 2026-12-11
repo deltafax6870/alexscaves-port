@@ -60,7 +60,7 @@ public class HullbreakerRenderer extends ACMobRenderer<HullbreakerEntity, Hullbr
             return true;
         } else {
             for (PartEntity part : entity.getParts()) {
-                if (camera.isVisible(part.getBoundingBoxForCulling())) {
+                if (camera.isVisible(part.getBoundingBox())) {
                     return true;
                 }
             }

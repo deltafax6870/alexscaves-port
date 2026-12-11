@@ -8,7 +8,7 @@ import com.github.alexmodguy.alexscaves.server.entity.living.VallumraptorEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -91,8 +91,8 @@ public class VallumraptorRenderer extends ACMobRenderer<VallumraptorEntity, Vall
                 matrixStackIn.translate(left ? -0.2F : 0.2F, 0.2F, -0.3F);
                 matrixStackIn.mulPose(Axis.XP.rotationDegrees(180));
                 matrixStackIn.mulPose(Axis.ZP.rotationDegrees(-10));
-                ItemInHandRenderer renderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
-                renderer.renderItem(entitylivingbaseIn, itemstack, ItemDisplayContext.GROUND, false, matrixStackIn, bufferIn, packedLightIn);
+                ItemModelResolver renderer = Minecraft.getInstance().getItemModelResolver();
+                com.github.alexmodguy.alexscaves.client.render.state.ACItemModels.render(renderer,entitylivingbaseIn,itemstack,ItemDisplayContext.GROUND,matrixStackIn,packedLightIn,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
                 matrixStackIn.popPose();
                 matrixStackIn.popPose();
             }

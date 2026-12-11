@@ -42,6 +42,11 @@ public final class EntityCaptureChecks {
         }
         if(!requested){
             if(!(client.screen instanceof net.minecraft.client.gui.screens.TitleScreen))return;requested=true;
+            if(Boolean.getBoolean("portchecks.quadOnly")){
+                try {QuadCaptureChecks.run();Files.writeString(Path.of("native-entity-checks.passed"),"Native quad attribute equivalence and benchmark completed.\n");}
+                catch(Exception error){throw new RuntimeException(error);}
+                client.stop();return;
+            }
             var settings=new net.minecraft.world.level.LevelSettings("Native entity validation",net.minecraft.world.level.GameType.CREATIVE,new net.minecraft.world.level.LevelSettings.DifficultySettings(net.minecraft.world.Difficulty.PEACEFUL,false,false),true,net.minecraft.world.level.WorldDataConfiguration.DEFAULT);
             client.createWorldOpenFlows().createFreshLevel("native-entities-"+System.currentTimeMillis(),settings,new net.minecraft.world.level.levelgen.WorldOptions(12345L,false,false),net.minecraft.world.level.levelgen.presets.WorldPresets::createFlatWorldDimensions,client.screen);return;
         }
@@ -64,8 +69,9 @@ public final class EntityCaptureChecks {
         for(var pig:pigs){
             var renderer=client.getEntityRenderDispatcher().getRenderer(pig);if(!(renderer instanceof Renderer))throw new AssertionError("Native dispatcher did not use the production bridge");
             var state=((Renderer)renderer).createRenderState(pig,0.5F);
-            if(state.geometry==null || state.geometry.batches().isEmpty() || state.geometry.items().size()!=1 || state.geometry.entities().size()!=1 || state.geometry.entities().getFirst().state().entityType!=EntityType.COW)throw new AssertionError("Model/item commands were not extracted");
+            if(state.geometry==null || state.geometry.batches().isEmpty() || state.geometry.items().size()!=1 || state.geometry.blocks().size()!=1 || state.geometry.entities().size()!=1 || state.geometry.entities().getFirst().state().entityType!=EntityType.COW)throw new AssertionError("Model/item commands were not extracted");
         }
+        try {QuadCaptureChecks.run();} catch(Exception error){throw new RuntimeException(error);}
         screenshot=true;Screenshot.takeScreenshot(client.getMainRenderTarget(),image->{try(image){image.writeToFile(Path.of("native-entity-capture.png"));captured=true;}catch(Throwable error){failure=error;}});
     }
     private static final class Renderer extends ACMobRenderer<Pig,Model>{
@@ -73,6 +79,13 @@ public final class EntityCaptureChecks {
         @Override public void render(Pig pig,float yaw,float partial,PoseStack pose,net.minecraft.client.renderer.MultiBufferSource buffers,int light){
             super.render(pig,yaw,partial,pose,buffers,light);
             if(carried==null){carried=EntityType.COW.create(pig.level(),EntitySpawnReason.TRIGGERED);if(carried==null)throw new AssertionError("Native carried mob creation failed");}
+            pose.pushPose();
+            try {
+                pose.translate(0.55,0,-0.5);pose.scale(0.45F,0.45F,0.45F);
+                ACBlockModels.render(net.minecraft.world.level.block.Blocks.GLASS.defaultBlockState(),pose,light,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+                pose.translate(-3,0,0);
+                ACBlockModels.renderTinted(net.minecraft.world.level.block.Blocks.IRON_BLOCK.defaultBlockState(),pose,buffers,0.2F,1,0.3F,light,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+            } finally {pose.popPose();}
             carried.setPos(pig.position());
             pose.pushPose();
             try {pose.translate(0,1.1,0);pose.scale(0.45F,0.45F,0.45F);ACEntityRenderer.renderNested(carried,yaw,partial,pose,buffers,light);}

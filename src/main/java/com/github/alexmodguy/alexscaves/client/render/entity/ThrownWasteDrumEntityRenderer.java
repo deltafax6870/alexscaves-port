@@ -10,12 +10,10 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.data.ModelData;
 
 public class ThrownWasteDrumEntityRenderer extends com.github.alexmodguy.alexscaves.client.render.state.ACEntityRenderer<ThrownWasteDrumEntity> {
 
@@ -45,13 +43,7 @@ public class ThrownWasteDrumEntityRenderer extends com.github.alexmodguy.alexsca
         }
         poseStack.translate(-0.5D, -0.5D, -0.5D);
         BlockState state = ACBlockRegistry.WASTE_DRUM.get().defaultBlockState();
-        BakedModel bakedmodel = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
-        float f = 1.0F - progress * 0.5F;
-        float f1 = 1.0F + progress;
-        float f2 = 1.0F - progress;
-        for (net.minecraft.client.renderer.RenderType rt : bakedmodel.getRenderTypes(state, RandomSource.create(42), ModelData.EMPTY)) {
-            NuclearBombRenderer.renderModel(poseStack.last(), source.getBuffer(net.neoforged.neoforge.client.RenderTypeHelper.getEntityRenderType(rt, false)), state, bakedmodel, f, f1, f2, lightIn, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, rt);
-        }
+        com.github.alexmodguy.alexscaves.client.render.state.ACBlockModels.renderTinted(state,poseStack,source,1.0F-progress*0.5F,1.0F+progress,1.0F-progress,lightIn,OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
         poseStack.popPose();
     }

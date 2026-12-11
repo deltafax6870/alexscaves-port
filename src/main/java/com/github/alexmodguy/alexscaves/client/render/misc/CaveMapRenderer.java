@@ -281,7 +281,7 @@ public class CaveMapRenderer {
         for (BiomeLabel label : labels) {
             poseStack.pushPose();
             Font font = Minecraft.getInstance().font;
-            Component component = Component.translatable(getBiomeString(label.biome.location().toString()));
+            Component component = Component.translatable(getBiomeString(label.biome.identifier().toString()));
             int textWidth = font.width(component.getVisualOrderText());
             float distFromCenter = (float) Math.sqrt((label.x() - 64) * (label.x() - 64) + (label.y() - 64) * (label.y() - 64));
             float textScale = (float) Mth.clamp((128 - distFromCenter) / 128, 0.5F, 1F) * Math.min(100F / (float) textWidth, 1F);

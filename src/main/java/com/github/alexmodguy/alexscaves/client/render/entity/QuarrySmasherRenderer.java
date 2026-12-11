@@ -51,7 +51,7 @@ public class QuarrySmasherRenderer extends com.github.alexmodguy.alexscaves.clie
             return true;
         } else {
             for (PartEntity part : entity.getParts()) {
-                if (camera.isVisible(part.getBoundingBoxForCulling())) {
+                if (camera.isVisible(part.getBoundingBox())) {
                     return true;
                 }
             }

@@ -25,10 +25,7 @@ public class ACItemInHandLayer<T extends LivingEntity,M extends BasicEntityModel
         try {
             getParentModel().translateToHand(arm,pose);pose.mulPose(Axis.XP.rotationDegrees(-90));pose.mulPose(Axis.YP.rotationDegrees(180));
             pose.translate((arm==HumanoidArm.LEFT?-1:1)/16.0F,0.125F,-0.625F);
-            var item=new ItemStackRenderState();itemModelResolver.updateForLiving(item,stack,context,entity);
-            var capture=ACGeometrySnapshot.Capture.current();
-            if(capture==null)throw new IllegalStateException("Held items require native entity extraction");
-            capture.addItem(item,pose.last(),light,OverlayTexture.NO_OVERLAY,0);
+            ACItemModels.render(itemModelResolver,entity,stack,context,pose,light,OverlayTexture.NO_OVERLAY);
         } finally {pose.popPose();}
     }
 }

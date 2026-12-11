@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.client.render.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.ClientProxy;
 import com.github.alexmodguy.alexscaves.client.model.GumbeeperModel;
@@ -18,7 +20,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -75,7 +77,7 @@ public class LicowitchRenderer extends ACMobRenderer<LicowitchEntity, LicowitchM
                 posestack.scale(-scale, -scale, scale);
                 posestack.mulPose(Axis.YN.rotationDegrees(180 - bodyYaw));
                 MultiBufferSource.BufferSource bufferSource = Minecraft.getInstance().renderBuffers().bufferSource();
-                VertexConsumer textureBuffer = bufferSource.getBuffer(RenderType.entityTranslucentCull(LicowitchRenderer.TEXTURE));
+                VertexConsumer textureBuffer = bufferSource.getBuffer(RenderTypes.entityTranslucentCullItemTarget(LicowitchRenderer.TEXTURE));
                 TELEPORTING_MODEL.setupAnim(licowitch, licowitch.walkAnimation.position(partialTick), licowitch.walkAnimation.speed(partialTick), licowitch.tickCount + partialTick, netHeadYaw, headPitch);
                 TELEPORTING_MODEL.renderToBuffer(posestack, textureBuffer, 240, ACLivingEntityRenderer.getOverlayCoords(licowitch, 0.0F), ColorUtil.packColor(1.0F, 1.0F - (1F - progress), 1.0F, progress));
                 com.github.alexmodguy.alexscaves.client.render.state.ACGeometrySnapshot.requestEffect(ClientProxy.PURPLE_WITCH_SHADER);
@@ -109,9 +111,9 @@ public class LicowitchRenderer extends ACMobRenderer<LicowitchEntity, LicowitchM
 
     private class ItemLayer extends ACItemInHandLayer<LicowitchEntity, LicowitchModel> {
 
-        private final ItemInHandRenderer witchItemInHandRenderer;
+        private final ItemModelResolver witchItemInHandRenderer;
 
-        private ItemLayer(ItemInHandRenderer itemInHandRenderer) {
+        private ItemLayer(ItemModelResolver itemInHandRenderer) {
             super(LicowitchRenderer.this, itemInHandRenderer);
             this.witchItemInHandRenderer = itemInHandRenderer;
         }
@@ -163,7 +165,7 @@ public class LicowitchRenderer extends ACMobRenderer<LicowitchEntity, LicowitchM
                     float animationIntensity = ACMath.cullAnimationTick(licowitch.getAnimationTick(), 4, LicowitchEntity.ANIMATION_EAT, partialTicks, 0);
                     poseStack.mulPose(Axis.XP.rotationDegrees(animationIntensity * 30.0F));
                 }
-                this.witchItemInHandRenderer.renderItem(livingEntity, itemStack, displayContext, flag, poseStack, multiBufferSource, packedLight);
+                com.github.alexmodguy.alexscaves.client.render.state.ACItemModels.render(this.witchItemInHandRenderer,livingEntity,itemStack,displayContext,poseStack,packedLight,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
                 poseStack.popPose();
             }
         }
@@ -188,7 +190,7 @@ public class LicowitchRenderer extends ACMobRenderer<LicowitchEntity, LicowitchM
                     Vec3 vec3 = to.subtract(witch.getPosition(partialTicks));
                     if (vec3.length() > 0.5F) {
                         com.github.alexmodguy.alexscaves.client.render.state.ACGeometrySnapshot.requestEffect(ClientProxy.PURPLE_WITCH_SHADER);
-                        VertexConsumer textureBuffer2 = bufferIn.getBuffer(RenderType.entityTranslucentCull(LicowitchRenderer.this.getTextureLocation(witch)));
+                        VertexConsumer textureBuffer2 = bufferIn.getBuffer(RenderTypes.entityTranslucentCullItemTarget(LicowitchRenderer.this.getTextureLocation(witch)));
                         this.getParentModel().renderToBuffer(poseStack, textureBuffer2, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(witch, 0.0F), ColorUtil.packColor(1.0F, 1.0F - progress, 1.0F, progress));
                         VertexConsumer witchEffectBuffer2 = bufferIn.getBuffer(ACRenderTypes.getPurpleWitch(LicowitchRenderer.this.getTextureLocation(witch)));
                         this.getParentModel().renderToBuffer(poseStack, witchEffectBuffer2, packedLightIn, ACLivingEntityRenderer.getOverlayCoords(witch, 0.0F), ColorUtil.packColor(1.0F, 0.0F, 1.0F, progress));

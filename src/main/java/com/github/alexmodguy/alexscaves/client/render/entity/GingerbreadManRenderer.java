@@ -17,7 +17,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -150,9 +150,9 @@ public class GingerbreadManRenderer extends ACMobRenderer<GingerbreadManEntity, 
 
     private class ItemLayer extends ACItemInHandLayer<GingerbreadManEntity, GingerbreadManModel> {
 
-        private final ItemInHandRenderer witchItemInHandRenderer;
+        private final ItemModelResolver witchItemInHandRenderer;
 
-        private ItemLayer(ItemInHandRenderer itemInHandRenderer) {
+        private ItemLayer(ItemModelResolver itemInHandRenderer) {
             super(GingerbreadManRenderer.this, itemInHandRenderer);
             this.witchItemInHandRenderer = itemInHandRenderer;
         }
@@ -171,7 +171,7 @@ public class GingerbreadManRenderer extends ACMobRenderer<GingerbreadManEntity, 
                 poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
                 poseStack.mulPose(Axis.YP.rotationDegrees(carryItemProgress * 90F));
                 poseStack.translate(0, 0, -0.1F * carryItemProgress);
-                this.witchItemInHandRenderer.renderItem(livingEntity, itemStack, displayContext, flag, poseStack, multiBufferSource, packedLight);
+                com.github.alexmodguy.alexscaves.client.render.state.ACItemModels.render(this.witchItemInHandRenderer,livingEntity,itemStack,displayContext,poseStack,packedLight,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
                 poseStack.popPose();
             }
         }

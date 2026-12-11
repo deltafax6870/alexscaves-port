@@ -14,6 +14,7 @@ neoForge {
             client()
             gameDirectory = rootProject.layout.projectDirectory.dir('.local/entity-probe-client')
             jvmArguments.addAll(['-Xms256M','-Xmx2G'])
+            if (providers.gradleProperty('portQuadBenchmarkOnly').isPresent()) jvmArguments.add('-Dportchecks.quadOnly=true')
             if (providers.gradleProperty('portFixtureRunId').isPresent()) jvmArguments.add('-Dportedmod.fixtureRun=' + providers.gradleProperty('portFixtureRunId').get())
         }
     }

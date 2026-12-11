@@ -77,7 +77,7 @@ public class LuxtructosaurusRenderer extends ACMobRenderer<LuxtructosaurusEntity
             return true;
         } else {
             for (PartEntity part : entity.getParts()) {
-                if (camera.isVisible(part.getBoundingBoxForCulling())) {
+                if (camera.isVisible(part.getBoundingBox())) {
                     return true;
                 }
             }

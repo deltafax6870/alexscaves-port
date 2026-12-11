@@ -34,13 +34,7 @@ public class FallingTreeBlockRenderer extends com.github.alexmodguy.alexscaves.c
                 stack.pushPose();
                 stack.translate(-0.5D, -0.5D, -0.5D);
                 stack.translate(data.getOffset().getX(), data.getOffset().getY(), data.getOffset().getZ());
-                if (blockstate.getRenderShape() == RenderShape.ENTITYBLOCK_ANIMATED && blockstate.hasProperty(HorizontalDirectionalBlock.FACING)) {
-                    float f = blockstate.getValue(HorizontalDirectionalBlock.FACING).toYRot();
-                    stack.translate(0.5D, 0.5D, 0.5D);
-                    stack.mulPose(Axis.YP.rotationDegrees(-f));
-                    stack.translate(-0.5D, -0.5D, -0.5D);
-                }
-                Minecraft.getInstance().getBlockRenderer().renderSingleBlock(blockstate, stack, source, i, OverlayTexture.NO_OVERLAY);
+                com.github.alexmodguy.alexscaves.client.render.state.ACBlockModels.render(blockstate,stack,i,OverlayTexture.NO_OVERLAY);
                 stack.popPose();
             }
         }

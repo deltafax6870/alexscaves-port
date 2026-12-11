@@ -99,7 +99,7 @@ public class MagnetronRenderer extends ACMobRenderer<MagnetronEntity, MagnetronM
                         rotateHandFor(poseStack, part, entityIn.getPrevAttackPose(), priorPoseProgress);
                         poseStack.translate(-0.5D, -0.5D, -0.5D);
                     }
-                    Minecraft.getInstance().getBlockRenderer().renderSingleBlock(blockstate, poseStack, bufferIn, packedLightIn, OverlayTexture.NO_OVERLAY);
+                    com.github.alexmodguy.alexscaves.client.render.state.ACBlockModels.render(blockstate,poseStack,packedLightIn,OverlayTexture.NO_OVERLAY);
                     poseStack.popPose();
                 }
                 if (part.getJoint() == MagnetronJoint.SHOULDER) {

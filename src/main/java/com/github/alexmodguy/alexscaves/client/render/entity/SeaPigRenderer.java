@@ -9,7 +9,7 @@ import com.github.alexmodguy.alexscaves.server.entity.living.SeaPigEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -31,7 +31,7 @@ public class SeaPigRenderer extends ACMobRenderer<SeaPigEntity, SeaPigModel> imp
 
     public SeaPigRenderer(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new SeaPigModel(), 0.4F);
-        this.addLayer(new LayerOutside(renderManagerIn.getItemInHandRenderer()));
+        this.addLayer(new LayerOutside(renderManagerIn.getItemModelResolver()));
     }
 
     @Override
@@ -51,9 +51,9 @@ public class SeaPigRenderer extends ACMobRenderer<SeaPigEntity, SeaPigModel> imp
 
     class LayerOutside extends ACRenderLayer<SeaPigEntity, SeaPigModel> {
 
-        private ItemInHandRenderer itemInHandRenderer;
+        private ItemModelResolver itemInHandRenderer;
 
-        public LayerOutside(ItemInHandRenderer itemInHandRenderer) {
+        public LayerOutside(ItemModelResolver itemInHandRenderer) {
             super(SeaPigRenderer.this);
             this.itemInHandRenderer = itemInHandRenderer;
         }
@@ -69,7 +69,7 @@ public class SeaPigRenderer extends ACMobRenderer<SeaPigEntity, SeaPigModel> imp
                 matrixStackIn.scale(invProgress, invProgress, invProgress);
                 matrixStackIn.mulPose(Axis.XN.rotationDegrees(200F));
                 matrixStackIn.mulPose(Axis.ZN.rotationDegrees((float) (Math.sin(progress * 15) * 4F)));
-                this.itemInHandRenderer.renderItem(entitylivingbaseIn, itemStack, ItemDisplayContext.GROUND, false, matrixStackIn, bufferIn, packedLightIn);
+                com.github.alexmodguy.alexscaves.client.render.state.ACItemModels.render(this.itemInHandRenderer,entitylivingbaseIn,itemStack,ItemDisplayContext.GROUND,matrixStackIn,packedLightIn,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
                 matrixStackIn.popPose();
 
             }

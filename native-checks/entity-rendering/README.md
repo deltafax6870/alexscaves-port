@@ -17,3 +17,7 @@ xvfb-run -a -s '-screen 0 1280x720x24 -nolisten tcp' ./gradlew -PportEntityProbe
 The fixture creates its own disposable flat singleplayer world. Two native mobs use the production bridge to extract different posed Citadel parts, colors, and held-item states. A native vanilla cow is submitted as a carried mob through each captured state. Assertions check independent model data after shared-model mutation, held-item extraction, nested entity states, and dispatcher registration. A captured framebuffer and completion marker are written in `.local/entity-probe-client`.
 
 The fixture cannot produce a production JAR. Normal root compilation continues to include the complete mod source tree. Passing this focused check does not establish that Alex’s Caves as a whole compiles or is ready for gameplay. Software OpenGL validates rendering behavior here; it does not measure hardware gaming performance.
+
+The quad checks compare the production deferred path with native baked-quad emission, including colors, light, overlays, UVs, normals, outline color, caller mutation, and six uniform/non-uniform parent/local scale combinations. After equivalence passes, paired warmed samples measure both extraction and extraction plus actual native vertex-buffer emission. Raw samples are saved as `native-quad-capture-benchmark.json` in the fixture game directory. These measurements are allocation per operation and CPU time, not retained game heap or FPS.
+
+For numerical checks and the benchmark without generating the disposable world, add `-PportQuadBenchmarkOnly`.

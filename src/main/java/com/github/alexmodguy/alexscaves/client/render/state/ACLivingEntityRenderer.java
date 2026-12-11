@@ -65,7 +65,8 @@ public abstract class ACLivingEntityRenderer<T extends LivingEntity,M extends Ba
         } finally {pose.popPose();}
         super.render(entity,yaw,partial,pose,buffers,light);
     }
-    protected void setupRotations(T entity,PoseStack pose,float age,float body,float partial){
+    protected void setupRotations(T entity,PoseStack pose,float age,float body,float partial){setupRotations(entity,pose,age,body,partial,entity.getScale());}
+    protected void setupRotations(T entity,PoseStack pose,float age,float body,float partial,float entityScale){
         if(isShaking(entity))body+=(float)(Math.cos(Math.floor(age)*3.25F)*Math.PI*0.4F);
         if(!entity.hasPose(Pose.SLEEPING))pose.mulPose(Axis.YP.rotationDegrees(180-body));
         if(entity.deathTime>0){float fall=Math.min(1,Mth.sqrt((entity.deathTime+partial-1)/20*1.6F));pose.mulPose(Axis.ZP.rotationDegrees(fall*getFlipDegrees(entity)));}
@@ -73,6 +74,6 @@ public abstract class ACLivingEntityRenderer<T extends LivingEntity,M extends Ba
         else if(entity.hasPose(Pose.SLEEPING)){
             Direction bed=entity.getBedOrientation();float angle=bed==null?body:switch(bed){case SOUTH->90;case NORTH->270;case EAST->180;default->0;};
             pose.mulPose(Axis.YP.rotationDegrees(angle));pose.mulPose(Axis.ZP.rotationDegrees(getFlipDegrees(entity)));pose.mulPose(Axis.YP.rotationDegrees(270));
-        } else if(isEntityUpsideDown(entity)){pose.translate(0,(entity.getBbHeight()+0.1F)/entity.getScale(),0);pose.mulPose(Axis.ZP.rotationDegrees(180));}
+        } else if(isEntityUpsideDown(entity)){pose.translate(0,(entity.getBbHeight()+0.1F)/entityScale,0);pose.mulPose(Axis.ZP.rotationDegrees(180));}
     }
 }

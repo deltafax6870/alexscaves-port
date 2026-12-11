@@ -452,7 +452,7 @@ public class SpelunkeryTableScreen extends AbstractContainerScreen<SpelunkeryTab
 
     private String getMinigameStr(ItemStack stack) {
         ResourceKey<Biome> biomeResourceKey = CaveInfoItem.getCaveBiome(stack);
-        return biomeResourceKey == null ? "magnetic_caves" : biomeResourceKey.location().getPath();
+        return biomeResourceKey == null ? "magnetic_caves" : biomeResourceKey.identifier().getPath();
     }
 
     private void clearWordWidgets() {

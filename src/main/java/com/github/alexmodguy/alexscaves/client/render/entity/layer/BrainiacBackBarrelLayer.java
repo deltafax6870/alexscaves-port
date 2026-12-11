@@ -29,7 +29,7 @@ public class BrainiacBackBarrelLayer extends ACRenderLayer<BrainiacEntity, Brain
             } else {
                 matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90));
             }
-            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(ACBlockRegistry.WASTE_DRUM.get().defaultBlockState(), matrixStackIn, bufferIn, packedLightIn, OverlayTexture.NO_OVERLAY);
+            com.github.alexmodguy.alexscaves.client.render.state.ACBlockModels.render(ACBlockRegistry.WASTE_DRUM.get().defaultBlockState(), matrixStackIn, packedLightIn, OverlayTexture.NO_OVERLAY);
             matrixStackIn.popPose();
         }
     }
