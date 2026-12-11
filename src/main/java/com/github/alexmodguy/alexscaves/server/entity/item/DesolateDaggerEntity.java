@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.entity.ACBaseEntity;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -28,7 +29,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-public class DesolateDaggerEntity extends Entity {
+public class DesolateDaggerEntity extends ACBaseEntity {
 
     private static final EntityDataAccessor<Integer> TARGET_ID = SynchedEntityData.defineId(DesolateDaggerEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> STAB = SynchedEntityData.defineId(DesolateDaggerEntity.class, EntityDataSerializers.FLOAT);

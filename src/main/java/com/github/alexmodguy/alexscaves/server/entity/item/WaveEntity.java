@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.entity.ACBaseEntity;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
@@ -25,7 +26,7 @@ import net.minecraft.world.phys.Vec3;
 import javax.annotation.Nullable;
 import java.util.UUID;
 
-public class WaveEntity extends Entity {
+public class WaveEntity extends ACBaseEntity {
 
     private static final EntityDataAccessor<Boolean> SLAMMING = SynchedEntityData.defineId(WaveEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> LIFESPAN = SynchedEntityData.defineId(WaveEntity.class, EntityDataSerializers.INT);

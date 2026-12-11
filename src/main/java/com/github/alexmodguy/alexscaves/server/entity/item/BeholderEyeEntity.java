@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.entity.ACBaseEntity;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityDataRegistry;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -32,7 +33,7 @@ import java.util.BitSet;
 import java.util.Optional;
 import java.util.UUID;
 
-public class BeholderEyeEntity extends Entity implements PossessesCamera {
+public class BeholderEyeEntity extends ACBaseEntity implements PossessesCamera {
 
     public static final TicketController TICKET_CONTROLLER = new TicketController(Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "beholder_eye"));
 

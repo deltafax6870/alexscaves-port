@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.entity.ACBaseEntity;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -39,7 +40,7 @@ import net.neoforged.neoforge.common.world.chunk.TicketController;
 import java.util.List;
 import java.util.Stack;
 
-public class NuclearExplosionEntity extends Entity {
+public class NuclearExplosionEntity extends ACBaseEntity {
 
     public static final TicketController TICKET_CONTROLLER = new TicketController(Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "nuclear_explosion"));
 

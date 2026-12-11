@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.entity.ACBaseEntity;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -35,7 +36,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.stream.Stream;
 
-public class NuclearBombEntity extends Entity {
+public class NuclearBombEntity extends ACBaseEntity {
 
     private static final EntityDataAccessor<Integer> TIME = SynchedEntityData.defineId(NuclearBombEntity.class, EntityDataSerializers.INT);
     public static final int MAX_TIME = 300;

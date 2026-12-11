@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.entity.ACBaseEntity;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
@@ -25,7 +26,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Optional;
 import java.util.UUID;
 
-public class SpinningPeppermintEntity extends Entity {
+public class SpinningPeppermintEntity extends ACBaseEntity {
 
     private static EntityDataAccessor<Optional<Vec3>> SPIN_AROUND = SynchedEntityData.defineId(SpinningPeppermintEntity.class, ACEntityDataRegistry.OPTIONAL_VEC_3.get());
     private static final EntityDataAccessor<Float> SPIN_RADIUS = SynchedEntityData.defineId(SpinningPeppermintEntity.class, EntityDataSerializers.FLOAT);

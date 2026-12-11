@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.entity.ACBaseEntity;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
@@ -20,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.UUID;
 
-public class SugarStaffHexEntity extends Entity {
+public class SugarStaffHexEntity extends ACBaseEntity {
 
     private static final EntityDataAccessor<Integer> LIFESPAN = SynchedEntityData.defineId(SugarStaffHexEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> HEX_SCALE = SynchedEntityData.defineId(SugarStaffHexEntity.class, EntityDataSerializers.FLOAT);
