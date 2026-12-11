@@ -130,6 +130,9 @@ public class MagicConchItem extends Item {
     }
 
     private DeepOneBaseEntity summonDeepOne(EntityType type, LivingEntity summoner, int time) {
+        if (!(summoner.level() instanceof ServerLevel serverLevel)) {
+            return null;
+        }
         RandomSource random = summoner.getRandom();
         BlockPos randomPos = summoner.blockPosition().offset(random.nextInt(20) - 10, 7, random.nextInt(20) - 10);
         while ((summoner.level().getFluidState(randomPos).is(FluidTags.WATER) || summoner.level().isEmptyBlock(randomPos)) && randomPos.getY() > summoner.level().getMinY()) {
@@ -140,16 +143,16 @@ public class MagicConchItem extends Item {
             return null;
         }
         Vec3 at = Vec3.atCenterOf(randomPos).add(0, 0.5, 0);
-        Entity created = type.create(summoner.level(), EntitySpawnReason.TRIGGERED);
+        Entity created = type.create(serverLevel, EntitySpawnReason.TRIGGERED);
         if (created instanceof DeepOneBaseEntity deepOne) {
             float f = random.nextFloat() * 360;
             deepOne.moveTo(at.x, at.y, at.z, f, -60);
             deepOne.yBodyRot = f;
             deepOne.setYHeadRot(f);
             deepOne.setSummonedBy(summoner, time);
-            deepOne.finalizeSpawn((ServerLevel) summoner.level(), summoner.level().getCurrentDifficultyAt(BlockPos.containing(at)), EntitySpawnReason.TRIGGERED, (SpawnGroupData) null);
+            deepOne.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(BlockPos.containing(at)), EntitySpawnReason.TRIGGERED, (SpawnGroupData) null);
             if (deepOne.checkSpawnObstruction(summoner.level())) {
-                summoner.level().addFreshEntity(deepOne);
+                serverLevel.addFreshEntity(deepOne);
                 deepOne.copyTarget(summoner);
                 return deepOne;
             }

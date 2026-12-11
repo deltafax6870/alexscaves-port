@@ -135,9 +135,9 @@ public class AmberMonolithBlockEntity extends BlockEntity {
                     entity.moveTo(d0, (double) blockpos.getY(), d1, level.getRandom().nextFloat() * 360.0F, 0.0F);
                     if (entity instanceof Mob) {
                         Mob mob = (Mob) entity;
-                        if (net.neoforged.neoforge.event.EventHooks.checkSpawnPosition(mob, (ServerLevelAccessor) level, EntitySpawnReason.CHUNK_GENERATION)) {
-                            spawngroupdata = mob.finalizeSpawn((ServerLevelAccessor) level, level.getCurrentDifficultyAt(mob.blockPosition()), EntitySpawnReason.CHUNK_GENERATION, spawngroupdata);
-                            ((ServerLevel) level).addFreshEntityWithPassengers(mob);
+                        if (level instanceof ServerLevelAccessor serverLevelAccessor && net.neoforged.neoforge.event.EventHooks.checkSpawnPosition(mob, serverLevelAccessor, EntitySpawnReason.CHUNK_GENERATION)) {
+                            spawngroupdata = mob.finalizeSpawn(serverLevelAccessor, serverLevelAccessor.getCurrentDifficultyAt(mob.blockPosition()), EntitySpawnReason.CHUNK_GENERATION, spawngroupdata);
+                            serverLevelAccessor.addFreshEntityWithPassengers(mob);
                             spawned = true;
                             flag = true;
                             Vec3 center = this.getBlockPos().getCenter();
