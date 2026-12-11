@@ -7,6 +7,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.util.AlexsCavesBoat;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -88,9 +89,9 @@ public class AlexsCavesChestBoatEntity extends ChestBoat implements AlexsCavesBo
                     }
 
                     this.causeFallDamage(this.fallDistance, 1.0F, this.damageSources().fall());
-                    if (!this.level().isClientSide() && !this.isRemoved()) {
+                    if (this.level() instanceof ServerLevel serverLevel && !this.isRemoved()) {
                         this.kill();
-                        if (this.level().getGameRules().getBooleanOr(GameRules.RULE_DOENTITYDROPS, false)) {
+                        if (serverLevel.getGameRules().get(GameRules.ENTITY_DROPS)) {
                             for (int i = 0; i < 3; ++i) {
                                 ACEntitySpawnUtils.spawnAtLocation(this, this.getACBoatType().getPlankSupplier().get());
                             }

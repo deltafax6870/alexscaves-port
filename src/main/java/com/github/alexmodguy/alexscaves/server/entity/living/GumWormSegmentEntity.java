@@ -367,10 +367,10 @@ public class GumWormSegmentEntity extends Entity implements ICustomCollisions, K
     private void pushEntities() {
         if (this.level().isClientSide()) {
             this.level().getEntities(EntityTypeTest.forClass(Player.class), this.getBoundingBox(), EntitySelector.pushableBy(this)).forEach(this::push);
-        } else {
+        } else if (this.level() instanceof ServerLevel serverLevel) {
             List<Entity> list = this.level().getEntities(this, this.getBoundingBox(), EntitySelector.pushableBy(this));
             if (!list.isEmpty()) {
-                int i = this.level().getGameRules().getIntOr(GameRules.RULE_MAX_ENTITY_CRAMMING, 0);
+                int i = serverLevel.getGameRules().get(GameRules.MAX_ENTITY_CRAMMING);
                 if (i > 0 && list.size() > i - 1 && this.random.nextInt(4) == 0) {
                     int j = 0;
 

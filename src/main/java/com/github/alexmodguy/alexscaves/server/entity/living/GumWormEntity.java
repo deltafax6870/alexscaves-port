@@ -44,6 +44,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.*;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -596,7 +597,7 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
         this.captureDrops(new java.util.ArrayList<>());
 
         boolean flag = this.lastHurtByPlayerTime > 0;
-        if (this.shouldDropLoot() && serverLevel.getGameRules().getBooleanOr(GameRules.RULE_DOMOBLOOT, false)) {
+        if (this.shouldDropLoot(serverLevel) && serverLevel.getGameRules().get(GameRules.MOB_DROPS)) {
             this.dropFromLootTable(damageSource, flag);
             this.dropCustomDeathLoot(serverLevel, damageSource, flag);
         }

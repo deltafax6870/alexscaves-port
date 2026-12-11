@@ -278,7 +278,7 @@ public class MagnetronEntity extends Monster {
         if (!this.isAlive() && shouldDropBlocks()) {
             if (this.isFormed()) {
                 for (MagnetronPartEntity part : allParts) {
-                    if (part.getBlockState() != null && level().getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false)) {
+                    if (part.getBlockState() != null && this.level() instanceof ServerLevel serverLevel && serverLevel.getGameRules().get(GameRules.MOB_GRIEFING)) {
                         BlockPos placeAt = part.blockPosition();
                         while (!level().getBlockState(placeAt).isAir() && placeAt.getY() < (level().getMaxY() + 1)) {
                             placeAt = placeAt.above();
@@ -560,7 +560,7 @@ public class MagnetronEntity extends Monster {
                 if (entity.getBlockState() == null && entity.getStartPosition() != null) {
                     BlockState state = level().getBlockState(entity.getStartPosition());
                     saved.add(state);
-                    if (level().getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false) && !level().isClientSide()) {
+                    if (this.level() instanceof ServerLevel serverLevel && serverLevel.getGameRules().get(GameRules.MOB_GRIEFING)) {
                         level().destroyBlock(entity.getStartPosition(), false);
                     }
                 }

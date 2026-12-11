@@ -11,6 +11,7 @@ import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.util.FrostmintExplosion;
 import com.github.alexmodguy.alexscaves.server.misc.ACAdvancementTriggerRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -89,7 +90,7 @@ public class FallingFrostmintEntity extends FallingBlockEntity {
             if (!this.level().isClientSide()) {
                 if (!this.onGround()) {
                     if (!this.level().isClientSide() && (this.time > 100 && (blockpos.getY() <= this.level().getMinY() || blockpos.getY() > (this.level().getMaxY() + 1)) || this.time > 600)) {
-                        if (this.dropItem && this.level().getGameRules().getBooleanOr(GameRules.RULE_DOENTITYDROPS, false)) {
+                        if (this.dropItem && this.level() instanceof ServerLevel serverLevel && serverLevel.getGameRules().get(GameRules.ENTITY_DROPS)) {
                             ACEntitySpawnUtils.spawnAtLocation(this, block);
                         }
 
@@ -141,14 +142,14 @@ public class FallingFrostmintEntity extends FallingBlockEntity {
                                 this.discard();
                                 flag5 = true;
                             }
-                            if (!flag5 && this.dropItem && this.level().getGameRules().getBooleanOr(GameRules.RULE_DOENTITYDROPS, false)) {
+                            if (!flag5 && this.dropItem && this.level() instanceof ServerLevel serverLevel && serverLevel.getGameRules().get(GameRules.ENTITY_DROPS)) {
                                 this.discard();
                                 this.callOnBrokenAfterFall(block, blockpos);
                                 ACEntitySpawnUtils.spawnAtLocation(this, block);
                             }
                         } else {
                             this.discard();
-                            if (this.dropItem && this.level().getGameRules().getBooleanOr(GameRules.RULE_DOENTITYDROPS, false)) {
+                            if (this.dropItem && this.level() instanceof ServerLevel serverLevel && serverLevel.getGameRules().get(GameRules.ENTITY_DROPS)) {
                                 this.callOnBrokenAfterFall(block, blockpos);
                                 ACEntitySpawnUtils.spawnAtLocation(this, block);
                             }

@@ -218,8 +218,8 @@ public class NucleeperEntity extends Monster implements ActivatesSirens, Powerab
         }
         if (this.isExploding() && explodeProgress >= 5F) {
             this.discard();
-            if (!this.level().isClientSide() && !spawnedExplosion) {
-                this.explode();
+            if (this.level() instanceof ServerLevel serverLevel && !spawnedExplosion) {
+                this.explode(serverLevel);
                 spawnedExplosion = true;
             }
         }
@@ -244,14 +244,14 @@ public class NucleeperEntity extends Monster implements ActivatesSirens, Powerab
         }
     }
 
-    private void explode() {
-        NuclearExplosionEntity explosion = ACEntityRegistry.NUCLEAR_EXPLOSION.get().create(level(), EntitySpawnReason.TRIGGERED);
+    private void explode(ServerLevel serverLevel) {
+        NuclearExplosionEntity explosion = ACEntityRegistry.NUCLEAR_EXPLOSION.get().create(serverLevel, EntitySpawnReason.TRIGGERED);
         explosion.copyPosition(this);
         explosion.setSize(isCharged() ? 1.75F : 1F);
-        if(!level().getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false)){
+        if (!serverLevel.getGameRules().get(GameRules.MOB_GRIEFING)) {
             explosion.setNoGriefing(true);
         }
-        level().addFreshEntity(explosion);
+        serverLevel.addFreshEntity(explosion);
     }
 
     public float getCloseProgress(float partialTick) {
