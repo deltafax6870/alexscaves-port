@@ -107,7 +107,6 @@ public class WatcherEntity extends Monster implements IAnimatedEntity, Possesses
         };
         flyingpathnavigation.setCanOpenDoors(false);
         flyingpathnavigation.setCanFloat(false);
-        flyingpathnavigation.setCanPassDoors(true);
         return flyingpathnavigation;
     }
 

@@ -112,7 +112,6 @@ public class GingerbreadManEntity extends Monster implements IAnimatedEntity, ID
         this.setGuaranteedDrop(EquipmentSlot.OFFHAND);
         if(this.getNavigation() instanceof GroundPathNavigation groundPathNavigation){
             groundPathNavigation.setCanOpenDoors(true);
-            groundPathNavigation.setCanPassDoors(true);
         }
     }
 
