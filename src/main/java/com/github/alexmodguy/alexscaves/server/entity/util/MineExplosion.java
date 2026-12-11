@@ -243,7 +243,9 @@ public class MineExplosion {
                     if (dummyExplosion == null) {
                         dummyExplosion = new Explosion(level, null, this.x, this.y, this.z, this.radius, false, Explosion.BlockInteraction.KEEP);
                     }
-                    blockstate.onBlockExploded(level, blockpos, dummyExplosion);
+                    if (level instanceof ServerLevel explosionLevel) {
+                        blockstate.onBlockExploded(explosionLevel, blockpos, dummyExplosion);
+                    }
                     Profiler.get().pop();
                 }
             }

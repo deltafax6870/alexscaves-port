@@ -197,7 +197,9 @@ public class NuclearExplosionEntity extends ACBaseEntity {
                             }else if (AlexsCaves.COMMON_CONFIG.nukesSpawnItemDrops.get() && random.nextFloat() < itemDropModifier && state.getFluidState().isEmpty()) {
                                 level().destroyBlock(carve, true);
                             } else {
-                                state.onBlockExploded(level(), carve, dummyExplosion);
+                                if (this.level() instanceof ServerLevel serverLevel) {
+                                    state.onBlockExploded(serverLevel, carve, dummyExplosion);
+                                }
                             }
                         }
                     }

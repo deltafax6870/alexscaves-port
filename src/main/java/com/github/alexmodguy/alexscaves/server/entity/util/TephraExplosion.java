@@ -253,7 +253,9 @@ public class TephraExplosion {
                     }
                     if (blockstate.getFluidState().isEmpty() && !blockstate.is(ACBlockRegistry.FISSURE_PRIMAL_MAGMA.get())) {
                         if (setToAir) {
-                            blockstate.onBlockExploded(level, blockpos, dummyExplosion);
+                        if (level instanceof ServerLevel explosionLevel) {
+                            blockstate.onBlockExploded(explosionLevel, blockpos, dummyExplosion);
+                        }
                         } else {
                             level.setBlock(blockpos, ACBlockRegistry.FISSURE_PRIMAL_MAGMA.get().defaultBlockState().setValue(FissurePrimalMagmaBlock.REGEN_HEIGHT, 0), 3);
                         }
