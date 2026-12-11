@@ -5,23 +5,19 @@ import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.living.SauropodBaseEntity;
 import com.github.alexmodguy.alexscaves.server.potion.ACEffectRegistry;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix3f;
-import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -36,6 +32,8 @@ public class StunStarParticle extends AbstractTrailParticle {
 
     private final float offset;
     private boolean reverseOrbit;
+    private float roll;
+    private float oldRoll;
 
     protected StunStarParticle(ClientLevel world, double x, double y, double z, int entityId, float offset) {
         super(world, x, y, z, 0.0D, 0.0D, 0.0D);
@@ -43,7 +41,6 @@ public class StunStarParticle extends AbstractTrailParticle {
         this.yd = 0;
         this.offset = offset;
         this.zd = 0;
-        this.alpha = 1;
         this.entityId = entityId;
         this.hasPhysics = false;
         this.reverseOrbit = random.nextBoolean();
@@ -59,7 +56,7 @@ public class StunStarParticle extends AbstractTrailParticle {
         return 240;
     }
 
-    public void render(VertexConsumer vertexConsumer, Camera camera, float partialTick) {
+    public void submitCustomGeometry(SubmitNodeCollector collector, Camera camera, float partialTick) {
         if (age < 2) {
             return;
         }
@@ -72,12 +69,9 @@ public class StunStarParticle extends AbstractTrailParticle {
             quaternion = camera.rotation();
         } else {
             quaternion = new Quaternionf(camera.rotation());
-            float f3 = Mth.lerp(partialTick, this.oRoll, this.roll);
+            float f3 = Mth.lerp(partialTick, this.oldRoll, this.roll);
             quaternion.mul(Axis.ZP.rotation(f3));
         }
-
-        MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
-        VertexConsumer vertexconsumer = multibuffersource$buffersource.getBuffer(RenderType.entityTranslucent(CENTER_TEXTURE));
 
         Vector3f vector3f1 = new Vector3f(-1.0F, -1.0F, 0.0F);
         vector3f1.rotate(quaternion);
@@ -94,25 +88,21 @@ public class StunStarParticle extends AbstractTrailParticle {
         float f8 = 1;
         float f5 = 0;
         float f6 = 1;
-        float alpha = 1;
         int j = 240;
-        PoseStack posestack = new PoseStack();
-        PoseStack.Pose posestack$pose = posestack.last();
-        Matrix4f matrix4f = posestack$pose.pose();
-        Matrix3f matrix3f = posestack$pose.normal();
-        vertexconsumer.addVertex(avector3f[0].x(), avector3f[0].y(), avector3f[0].z()).setColor(this.rCol, this.gCol, this.bCol, alpha).setUv(f8, f6).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
-        vertexconsumer.addVertex(avector3f[1].x(), avector3f[1].y(), avector3f[1].z()).setColor(this.rCol, this.gCol, this.bCol, alpha).setUv(f8, f5).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
-        vertexconsumer.addVertex(avector3f[2].x(), avector3f[2].y(), avector3f[2].z()).setColor(this.rCol, this.gCol, this.bCol, alpha).setUv(f7, f5).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
-        vertexconsumer.addVertex(avector3f[3].x(), avector3f[3].y(), avector3f[3].z()).setColor(this.rCol, this.gCol, this.bCol, alpha).setUv(f7, f6).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
-        multibuffersource$buffersource.endBatch();
-        super.render(vertexConsumer, camera, partialTick);
+        collector.submitCustomGeometry(new PoseStack(), RenderTypes.entityTranslucent(CENTER_TEXTURE), (pose, vertexconsumer) -> {
+            vertexconsumer.addVertex(pose.pose(), avector3f[0].x(), avector3f[0].y(), avector3f[0].z()).setColor(-1).setUv(f8, f6).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
+            vertexconsumer.addVertex(pose.pose(), avector3f[1].x(), avector3f[1].y(), avector3f[1].z()).setColor(-1).setUv(f8, f5).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
+            vertexconsumer.addVertex(pose.pose(), avector3f[2].x(), avector3f[2].y(), avector3f[2].z()).setColor(-1).setUv(f7, f5).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
+            vertexconsumer.addVertex(pose.pose(), avector3f[3].x(), avector3f[3].y(), avector3f[3].z()).setColor(-1).setUv(f7, f6).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
+        });
+        super.submitCustomGeometry(collector, camera, partialTick);
     }
 
     public void tick() {
         this.xd *= 0.9;
         this.yd *= 0.9;
         this.zd *= 0.9;
-        this.oRoll = this.roll;
+        this.oldRoll = this.roll;
         this.roll = (float) ((float) Math.PI * Math.sin(age * 0.6F) * 0.3F);
         super.tick();
         this.trailA = 0.2F * Mth.clamp(age / (float) this.lifetime * 32.0F, 0.0F, 1.0F);

@@ -101,7 +101,7 @@ public abstract class AbstractTrailParticle extends Particle implements ACCustom
     }
 
     public float getTrailRot(Camera camera) {
-        return -0.017453292F * camera.getXRot();
+        return -0.017453292F * camera.xRot();
     }
 
     public abstract float getTrailHeight();
