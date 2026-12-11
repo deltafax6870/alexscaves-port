@@ -163,7 +163,7 @@ public class GumWormSegmentEntity extends Entity implements ICustomCollisions, K
         if (compound.hasUUID("BackUUID")) {
             this.setBackEntityUUID(compound.getUUID("BackUUID"));
         }
-        this.setIndex(compound.getInt("Index").orElse(0));
+        this.setIndex(compound.getIntOr("Index", 0));
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {
@@ -356,7 +356,7 @@ public class GumWormSegmentEntity extends Entity implements ICustomCollisions, K
         } else {
             List<Entity> list = this.level().getEntities(this, this.getBoundingBox(), EntitySelector.pushableBy(this));
             if (!list.isEmpty()) {
-                int i = this.level().getGameRules().getInt(GameRules.RULE_MAX_ENTITY_CRAMMING).orElse(0);
+                int i = this.level().getGameRules().getIntOr(GameRules.RULE_MAX_ENTITY_CRAMMING, 0);
                 if (i > 0 && list.size() > i - 1 && this.random.nextInt(4) == 0) {
                     int j = 0;
 

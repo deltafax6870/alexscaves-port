@@ -94,7 +94,7 @@ public class GobthumperBlockEntity extends BlockEntity {
 
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.summonedWormId = tag.getInt("SummonedWormID").orElse(0);
+        this.summonedWormId = tag.getIntOr("SummonedWormID", 0);
     }
 
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {

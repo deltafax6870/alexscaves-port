@@ -165,7 +165,7 @@ public abstract class AbstractMovingBlockEntity extends Entity {
     @Override
     protected void readAdditionalSaveData(CompoundTag compound) {
         if (compound.contains("BlockDataContainer", 10)) {
-            this.setAllBlockData(compound.getCompound("BlockDataContainer").orElseGet(CompoundTag::new));
+            this.setAllBlockData(compound.getCompoundOrEmpty("BlockDataContainer"));
         }
     }
 
@@ -182,7 +182,7 @@ public abstract class AbstractMovingBlockEntity extends Entity {
         if (data.contains("BlockData")) {
             ListTag listTag = data.getList("BlockData", 10);
             for (int i = 0; i < listTag.size(); ++i) {
-                CompoundTag innerTag = listTag.getCompound(i).orElseGet(CompoundTag::new);
+                CompoundTag innerTag = listTag.getCompoundOrEmpty(i);
                 list.add(new MovingBlockData(level(), innerTag));
             }
         }

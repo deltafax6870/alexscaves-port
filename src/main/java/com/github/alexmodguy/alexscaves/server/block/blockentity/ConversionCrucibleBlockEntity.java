@@ -426,19 +426,19 @@ public class ConversionCrucibleBlockEntity extends BlockEntity {
     public void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
         super.loadAdditional(compound, registries);
         if (compound.contains("WantStack")) {
-            this.wantStack = ItemStack.parseOptional(registries, compound.getCompound("WantStack").orElseGet(CompoundTag::new));
+            this.wantStack = ItemStack.parseOptional(registries, compound.getCompoundOrEmpty("WantStack"));
         }
         if (compound.contains("DisplayStack")) {
-            this.displayStack = ItemStack.parseOptional(registries, compound.getCompound("DisplayStack").orElseGet(CompoundTag::new));
+            this.displayStack = ItemStack.parseOptional(registries, compound.getCompoundOrEmpty("DisplayStack"));
         }
         if (compound.contains("ConvertingToBiome")) {
-            convertingToBiome = ResourceKey.create(Registries.BIOME, Identifier.parse(compound.getString("ConvertingToBiome").orElse("")));
+            convertingToBiome = ResourceKey.create(Registries.BIOME, Identifier.parse(compound.getStringOr("ConvertingToBiome", "")));
         }
-        filledLevel = compound.getInt("FilledLevel").orElse(0);
-        biomeColor = compound.getInt("BiomeColor").orElse(0);
-        splashTimer = compound.getInt("SplashTimer").orElse(0);
-        conversionTime = compound.getInt("ConversionTime").orElse(0);
-        witchModeDuration = compound.getInt("WitchModeDuration").orElse(0);
+        filledLevel = compound.getIntOr("FilledLevel", 0);
+        biomeColor = compound.getIntOr("BiomeColor", 0);
+        splashTimer = compound.getIntOr("SplashTimer", 0);
+        conversionTime = compound.getIntOr("ConversionTime", 0);
+        witchModeDuration = compound.getIntOr("WitchModeDuration", 0);
     }
 
     @Override

@@ -237,8 +237,8 @@ public class RaycatEntity extends TamableAnimal implements IComandableMob {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setCommand(compound.getInt("Command").orElse(0));
-        this.setLayTime(compound.getInt("LayTime").orElse(0));
+        this.setCommand(compound.getIntOr("Command", 0));
+        this.setLayTime(compound.getIntOr("LayTime", 0));
     }
 
     public InteractionResult mobInteract(Player player, InteractionHand hand) {

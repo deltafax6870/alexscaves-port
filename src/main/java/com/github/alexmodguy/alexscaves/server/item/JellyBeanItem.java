@@ -35,7 +35,7 @@ public class JellyBeanItem extends PotionItem {
 
     public static int getBeanColor(ItemStack stack) {
         CustomData customData = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
-        if (customData.copyTag().getBoolean("Rainbow").orElse(false)) {
+        if (customData.copyTag().getBooleanOr("Rainbow", false)) {
             float hue = (System.currentTimeMillis() % 4000) / 4000f;
             int rainbow = Color.HSBtoRGB(hue, 1f, 0.8f);
             return rainbow;

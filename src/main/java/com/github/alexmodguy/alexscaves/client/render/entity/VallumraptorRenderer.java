@@ -43,7 +43,7 @@ public class VallumraptorRenderer extends MobRenderer<VallumraptorEntity, Vallum
     }
 
     public Identifier getTextureLocation(VallumraptorEntity entity) {
-        if(entity.hasCustomName() && "alan".equalsIgnoreCase(entity.getName().getString().orElse(""))){
+        if(entity.hasCustomName() && "alan".equalsIgnoreCase(entity.getName().getString())){
             return entity.isElder() ? TEXTURE_ALAN_ELDER : TEXTURE_ALAN;
         }else if(entity.getAltSkin() == 1){
             return entity.isElder() ? TEXTURE_RETRO_ELDER : TEXTURE_RETRO;

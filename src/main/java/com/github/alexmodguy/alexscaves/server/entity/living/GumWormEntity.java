@@ -592,7 +592,7 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
         this.captureDrops(new java.util.ArrayList<>());
 
         boolean flag = this.lastHurtByPlayerTime > 0;
-        if (this.shouldDropLoot() && serverLevel.getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT).orElse(false)) {
+        if (this.shouldDropLoot() && serverLevel.getGameRules().getBooleanOr(GameRules.RULE_DOMOBLOOT, false)) {
             this.dropFromLootTable(damageSource, flag);
             this.dropCustomDeathLoot(serverLevel, damageSource, flag);
         }
@@ -872,12 +872,12 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
     public void readAdditionalSaveData(CompoundTag compoundTag) {
         super.readAdditionalSaveData(compoundTag);
         if (compoundTag.contains("GobthumperX") && compoundTag.contains("GobthumperY") && compoundTag.contains("GobthumperZ")) {
-            this.setGobthumperPos(new BlockPos(compoundTag.getInt("GobthumperX").orElse(0), compoundTag.getInt("GobthumperY").orElse(0), compoundTag.getInt("GobthumperZ").orElse(0)));
+            this.setGobthumperPos(new BlockPos(compoundTag.getIntOr("GobthumperX", 0), compoundTag.getIntOr("GobthumperY", 0), compoundTag.getIntOr("GobthumperZ", 0)));
         }
         if (compoundTag.hasUUID("RidingSegmentUUID")) {
             this.setRidingSegmentUUID(compoundTag.getUUID("RidingSegmentUUID"));
         }
-        this.setTempSummon(compoundTag.getBoolean("TempSummon").orElse(false));
+        this.setTempSummon(compoundTag.getBooleanOr("TempSummon", false));
     }
 
     @Override

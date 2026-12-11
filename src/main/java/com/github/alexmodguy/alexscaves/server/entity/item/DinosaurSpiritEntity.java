@@ -197,7 +197,7 @@ public class DinosaurSpiritEntity extends Entity {
         if (tag.contains("UsingPlayerUUID")) {
             this.setPlayerUUID(tag.getUUID("UsingPlayerUUID"));
         }
-        this.setDinosaurTypeInt(tag.getInt("DinosaurType").orElse(0));
+        this.setDinosaurTypeInt(tag.getIntOr("DinosaurType", 0));
     }
 
     @Override

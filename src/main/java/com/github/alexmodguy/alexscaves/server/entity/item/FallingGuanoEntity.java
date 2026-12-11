@@ -66,7 +66,7 @@ public class FallingGuanoEntity extends FallingBlockEntity {
                 BlockPos blockpos = this.blockPosition();
                 if (!this.onGround()) {
                     if (!this.level().isClientSide() && (this.time > 100 && (blockpos.getY() <= this.level().getMinBuildHeight() || blockpos.getY() > this.level().getMaxBuildHeight()) || this.time > 600)) {
-                        if (this.dropItem && this.level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS).orElse(false)) {
+                        if (this.dropItem && this.level().getGameRules().getBooleanOr(GameRules.RULE_DOENTITYDROPS, false)) {
                             this.spawnAtLocation(block);
                         }
 
@@ -116,14 +116,14 @@ public class FallingGuanoEntity extends FallingBlockEntity {
                                 this.discard();
                                 flag5 = true;
                             }
-                            if (!flag5 && this.dropItem && this.level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS).orElse(false)) {
+                            if (!flag5 && this.dropItem && this.level().getGameRules().getBooleanOr(GameRules.RULE_DOENTITYDROPS, false)) {
                                 this.discard();
                                 this.callOnBrokenAfterFall(block, blockpos);
                                 this.spawnAtLocation(block);
                             }
                         } else {
                             this.discard();
-                            if (this.dropItem && this.level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS).orElse(false)) {
+                            if (this.dropItem && this.level().getGameRules().getBooleanOr(GameRules.RULE_DOENTITYDROPS, false)) {
                                 this.callOnBrokenAfterFall(block, blockpos);
                                 this.spawnAtLocation(block);
                             }
@@ -151,7 +151,7 @@ public class FallingGuanoEntity extends FallingBlockEntity {
 
     protected void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        this.guanoState = NbtUtils.readBlockState(this.level().holderLookup(Registries.BLOCK), tag.getCompound("BlockState").orElseGet(CompoundTag::new));
+        this.guanoState = NbtUtils.readBlockState(this.level().holderLookup(Registries.BLOCK), tag.getCompoundOrEmpty("BlockState"));
     }
 
     public BlockState getBlockState() {

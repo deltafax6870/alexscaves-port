@@ -339,9 +339,9 @@ public class LicowitchEntity extends Monster implements IAnimatedEntity {
             this.addPossessedUUID(NbtUtils.loadUUID(listtag.get(i)));
         }
         if (compoundTag.contains("CrucibleX") && compoundTag.contains("CrucibleY") && compoundTag.contains("CrucibleZ")) {
-            this.setLastCruciblePos(new BlockPos(compoundTag.getInt("CrucibleX").orElse(0), compoundTag.getInt("CrucibleY").orElse(0), compoundTag.getInt("CrucibleZ").orElse(0)));
+            this.setLastCruciblePos(new BlockPos(compoundTag.getIntOr("CrucibleX", 0), compoundTag.getIntOr("CrucibleY", 0), compoundTag.getIntOr("CrucibleZ", 0)));
         }
-        teleportCooldown = compoundTag.getInt("TeleportCooldown").orElse(0);
+        teleportCooldown = compoundTag.getIntOr("TeleportCooldown", 0);
     }
 
     @Override

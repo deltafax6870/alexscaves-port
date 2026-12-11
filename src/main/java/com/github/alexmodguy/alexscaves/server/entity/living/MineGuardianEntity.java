@@ -196,7 +196,7 @@ public class MineGuardianEntity extends Monster {
         if (this.isExploding()) {
             if (explodeProgress >= 10.0F) {
                 this.remove(RemovalReason.KILLED);
-                Explosion.BlockInteraction blockinteraction = net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this) ? level().getGameRules().getBoolean(GameRules.RULE_MOB_EXPLOSION_DROP_DECAY).orElse(false) ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.DESTROY : Explosion.BlockInteraction.KEEP;
+                Explosion.BlockInteraction blockinteraction = net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this) ? level().getGameRules().getBooleanOr(GameRules.RULE_MOB_EXPLOSION_DROP_DECAY, false) ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.DESTROY : Explosion.BlockInteraction.KEEP;
                 MineExplosion explosion = new MineExplosion(level(), this, this.getX(), this.getY(0.5), this.getZ(), 5.0F, this.isInWaterOrBubble(), blockinteraction);
                 explosion.explode();
                 explosion.finalizeExplosion(true);
@@ -335,9 +335,9 @@ public class MineGuardianEntity extends Monster {
         if (compound.hasUUID("AnchorUUID")) {
             this.setAnchorUUID(compound.getUUID("AnchorUUID"));
         }
-        this.setMaxChainLength(compound.getInt("MaxChainLength").orElse(0));
-        this.scanTime = compound.getInt("ScanTime").orElse(0);
-        this.setEyeClosed(compound.getBoolean("EyeClosed").orElse(false));
+        this.setMaxChainLength(compound.getIntOr("MaxChainLength", 0));
+        this.scanTime = compound.getIntOr("ScanTime", 0);
+        this.setEyeClosed(compound.getBooleanOr("EyeClosed", false));
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {

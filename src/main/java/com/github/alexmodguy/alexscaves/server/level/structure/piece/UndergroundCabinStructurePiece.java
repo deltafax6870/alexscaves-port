@@ -42,7 +42,7 @@ public class UndergroundCabinStructurePiece extends UndergroundTemplateStructure
 
     public UndergroundCabinStructurePiece(StructureTemplateManager manager, CompoundTag tag) {
         super(ACStructurePieceRegistry.UNDERGROUND_CABIN.get(), tag, manager, (x) -> {
-            return makeSettings(Rotation.valueOf(tag.getString("Rotation").orElse("")));
+            return makeSettings(Rotation.valueOf(tag.getStringOr("Rotation", "")));
         });
     }
 

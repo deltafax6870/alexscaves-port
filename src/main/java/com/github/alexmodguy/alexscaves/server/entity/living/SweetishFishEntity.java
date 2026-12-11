@@ -137,8 +137,8 @@ public class SweetishFishEntity extends WaterAnimal implements Bucketable, HasGu
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setFromBucket(compound.getBoolean("FromBucket").orElse(false));
-        this.setGummyColor(GummyColors.fromOrdinal(compound.getInt("GummyColor").orElse(0)));
+        this.setFromBucket(compound.getBooleanOr("FromBucket", false));
+        this.setGummyColor(GummyColors.fromOrdinal(compound.getIntOr("GummyColor", 0)));
     }
 
     private boolean isInLiquidInternal() {
@@ -176,7 +176,7 @@ public class SweetishFishEntity extends WaterAnimal implements Bucketable, HasGu
     @Override
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         if (compound.contains("FishBucketTag")) {
-            this.readAdditionalSaveData(compound.getCompound("FishBucketTag").orElseGet(CompoundTag::new));
+            this.readAdditionalSaveData(compound.getCompoundOrEmpty("FishBucketTag"));
         }
         this.setAirSupply(400);
     }

@@ -246,7 +246,7 @@ public class TotemOfPossessionItem extends Item implements UpdatesStackTags {
     private static void updateEntityIdFromServer(ServerLevel level, Player player, ItemStack itemStack) {
         UUID uuid = getBoundEntityUUID(itemStack);
         CompoundTag tag = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        int prev = !tag.contains("ControllingEntityID") ? -1 : tag.getInt("ControllingEntityID").orElse(0);
+        int prev = !tag.contains("ControllingEntityID") ? -1 : tag.getIntOr("ControllingEntityID", 0);
         int set = -1;
         if (uuid != null) {
             Entity entity = level.getEntity(uuid);
@@ -262,7 +262,7 @@ public class TotemOfPossessionItem extends Item implements UpdatesStackTags {
     private Entity getControlledEntity(Level level, ItemStack itemStack) {
         if (level.isClientSide()) {
             CompoundTag tag = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-            int id = tag.contains("ControllingEntityID") ? tag.getInt("ControllingEntityID").orElse(0) : -1;
+            int id = tag.contains("ControllingEntityID") ? tag.getIntOr("ControllingEntityID", 0) : -1;
             return id == -1 ? null : level.getEntity(id);
         } else if (level instanceof ServerLevel serverLevel) {
             UUID uuid = getBoundEntityUUID(itemStack);

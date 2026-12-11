@@ -443,9 +443,9 @@ public class VallumraptorEntity extends DinosaurEntity implements IAnimatedEntit
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setElder(compound.getBoolean("Elder").orElse(false));
-        this.setRelaxedForTime(compound.getInt("RelaxedTime").orElse(0));
-        this.justLootedChest = compound.getBoolean("JustLootedChest").orElse(false);
+        this.setElder(compound.getBooleanOr("Elder", false));
+        this.setRelaxedForTime(compound.getIntOr("RelaxedTime", 0));
+        this.justLootedChest = compound.getBooleanOr("JustLootedChest", false);
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {

@@ -42,10 +42,10 @@ public class ForlornBridgeStructurePiece extends StructurePiece {
 
     public ForlornBridgeStructurePiece(CompoundTag tag) {
         super(ACStructurePieceRegistry.FORLORN_BRIDGE.get(), tag);
-        this.bridgePos = new BlockPos(tag.getInt("TPX").orElse(0), tag.getInt("TPY").orElse(0), tag.getInt("TPZ").orElse(0));
-        this.sectionId = tag.getInt("Section").orElse(0);
-        this.maxSections = tag.getInt("MaxSections").orElse(0);
-        this.direction = Direction.from2DDataValue(tag.getInt("Direction").orElse(0));
+        this.bridgePos = new BlockPos(tag.getIntOr("TPX", 0), tag.getIntOr("TPY", 0), tag.getIntOr("TPZ", 0));
+        this.sectionId = tag.getIntOr("Section", 0);
+        this.maxSections = tag.getIntOr("MaxSections", 0);
+        this.direction = Direction.from2DDataValue(tag.getIntOr("Direction", 0));
     }
 
     public ForlornBridgeStructurePiece(StructurePieceSerializationContext structurePieceSerializationContext, CompoundTag tag) {

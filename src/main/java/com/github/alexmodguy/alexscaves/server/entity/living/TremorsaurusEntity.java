@@ -467,7 +467,7 @@ public class TremorsaurusEntity extends DinosaurEntity implements KeybindUsingMo
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setTameAttempts(compound.getInt("TameAttempts").orElse(0));
+        this.setTameAttempts(compound.getIntOr("TameAttempts", 0));
     }
 
     @Override

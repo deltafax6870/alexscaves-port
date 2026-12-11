@@ -31,7 +31,7 @@ public class BlockColorFinder {
         }
         if (TEXTURES_TO_COLOR.containsKey(blockName)) {
             if(colorizer == -1){
-                return TEXTURES_TO_COLOR.getInt(blockName).orElse(0);
+                return TEXTURES_TO_COLOR.getIntOr(blockName, 0);
             }else{
                 return colorizer;
             }

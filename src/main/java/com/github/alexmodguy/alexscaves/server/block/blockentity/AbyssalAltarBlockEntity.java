@@ -231,15 +231,15 @@ public class AbyssalAltarBlockEntity extends BaseContainerBlockEntity implements
         this.stacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
         ContainerHelper.loadAllItems(compound, this.stacks, registries);
         if (compound.contains("PopStack")) {
-            this.popStack = ItemStack.parseOptional(registries, compound.getCompound("PopStack").orElseGet(CompoundTag::new));
+            this.popStack = ItemStack.parseOptional(registries, compound.getCompoundOrEmpty("PopStack"));
         }
         if (compound.hasUUID("PlayerUUID")) {
             placingPlayer = compound.getUUID("PlayerUUID");
         }
-        slideProgress = compound.getFloat("SlideAmount").orElse(0.0F);
-        prevSlideProgress = compound.getFloat("PrevSlideAmount").orElse(0.0F);
+        slideProgress = compound.getFloatOr("SlideAmount", 0.0F);
+        prevSlideProgress = compound.getFloatOr("PrevSlideAmount", 0.0F);
 
-        itemAngle = compound.getFloat("Angle").orElse(0.0F);
+        itemAngle = compound.getFloatOr("Angle", 0.0F);
     }
 
     @Override
@@ -315,7 +315,7 @@ public class AbyssalAltarBlockEntity extends BaseContainerBlockEntity implements
         if (packet != null && packet.getTag() != null) {
             this.stacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
             ContainerHelper.loadAllItems(packet.getTag(), this.stacks, registries);
-            this.itemAngle = packet.getTag().getFloat("Angle").orElse(0.0F);
+            this.itemAngle = packet.getTag().getFloatOr("Angle", 0.0F);
         }
     }
 

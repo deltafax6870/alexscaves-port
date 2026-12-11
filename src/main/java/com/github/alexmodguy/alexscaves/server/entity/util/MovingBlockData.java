@@ -30,7 +30,7 @@ public class MovingBlockData {
     }
 
     public MovingBlockData(Level level, CompoundTag tag) {
-        this(NbtUtils.readBlockState(level.holderLookup(Registries.BLOCK), tag.getCompound("BlockState").orElseGet(CompoundTag::new)), getShapeFromTag(tag.getCompound("VoxelShape").orElseGet(CompoundTag::new)), new BlockPos(tag.getInt("OffsetX").orElse(0), tag.getInt("OffsetY").orElse(0), tag.getInt("OffsetZ").orElse(0)), tag.contains("BlockData") ? tag.getCompound("BlockData").orElseGet(CompoundTag::new) : null);
+        this(NbtUtils.readBlockState(level.holderLookup(Registries.BLOCK), tag.getCompoundOrEmpty("BlockState")), getShapeFromTag(tag.getCompoundOrEmpty("VoxelShape")), new BlockPos(tag.getIntOr("OffsetX", 0), tag.getIntOr("OffsetY", 0), tag.getIntOr("OffsetZ", 0)), tag.contains("BlockData") ? tag.getCompoundOrEmpty("BlockData") : null);
     }
 
     public BlockState getState() {
@@ -101,8 +101,8 @@ public class MovingBlockData {
         if (data.contains("AABBs")) {
             ListTag listtag = data.getList("AABBs", 10);
             for (int i = 0; i < listtag.size(); ++i) {
-                CompoundTag innerTag = listtag.getCompound(i).orElseGet(CompoundTag::new);
-                AABB aabb = new AABB(innerTag.getDouble("BoxMinX").orElse(0.0D), innerTag.getDouble("BoxMinY").orElse(0.0D), innerTag.getDouble("BoxMinZ").orElse(0.0D), innerTag.getDouble("BoxMaxX").orElse(0.0D), innerTag.getDouble("BoxMaxY").orElse(0.0D), innerTag.getDouble("BoxMaxZ").orElse(0.0D));
+                CompoundTag innerTag = listtag.getCompoundOrEmpty(i);
+                AABB aabb = new AABB(innerTag.getDoubleOr("BoxMinX", 0.0D), innerTag.getDoubleOr("BoxMinY", 0.0D), innerTag.getDoubleOr("BoxMinZ", 0.0D), innerTag.getDoubleOr("BoxMaxX", 0.0D), innerTag.getDoubleOr("BoxMaxY", 0.0D), innerTag.getDoubleOr("BoxMaxZ", 0.0D));
                 shape = Shapes.join(shape, Shapes.create(aabb), BooleanOp.OR);
             }
         }

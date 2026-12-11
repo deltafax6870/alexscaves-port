@@ -108,7 +108,7 @@ public class OccultGemItem extends Item {
         if (!level.isClientSide()) {
             if (isActive(itemStack)) {
                 CompoundTag compoundtag = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-                if (compoundtag.contains("BeholderTracked") && !compoundtag.getBoolean("BeholderTracked").orElse(false)) {
+                if (compoundtag.contains("BeholderTracked") && !compoundtag.getBooleanOr("BeholderTracked", false)) {
                     return;
                 }
                 Optional<ResourceKey<Level>> optional = getBeholderDimension(compoundtag);

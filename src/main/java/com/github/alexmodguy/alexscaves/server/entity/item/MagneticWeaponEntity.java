@@ -390,7 +390,7 @@ public class MagneticWeaponEntity extends Entity {
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
         if (tag.contains("WeaponStack")) {
-            this.setItemStack(ItemStack.parseOptional(this.registryAccess(), tag.getCompound("WeaponStack").orElseGet(CompoundTag::new)));
+            this.setItemStack(ItemStack.parseOptional(this.registryAccess(), tag.getCompoundOrEmpty("WeaponStack")));
         }
         if (tag.hasUUID("ControllerUUID")) {
             this.setControllerUUID(tag.getUUID("ControllerUUID"));

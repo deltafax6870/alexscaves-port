@@ -38,7 +38,7 @@ public class DarknessArmorItem extends Item implements CustomArmorPostRender, Ke
         if (customData == null) {
             return true;
         }
-        return customData.copyTag().getBoolean("CanCharge").orElse(false);
+        return customData.copyTag().getBooleanOr("CanCharge", false);
     }
 
     public static boolean hasMeter(Player player) {
@@ -52,7 +52,7 @@ public class DarknessArmorItem extends Item implements CustomArmorPostRender, Ke
         if (customData == null) {
             return 0.0F;
         }
-        return customData.copyTag().getInt("CloakCharge").orElse(0) / (float) AlexsCaves.COMMON_CONFIG.darknessCloakChargeTime.get();
+        return customData.copyTag().getIntOr("CloakCharge", 0) / (float) AlexsCaves.COMMON_CONFIG.darknessCloakChargeTime.get();
     }
 
     @SuppressWarnings("removal")
@@ -71,18 +71,18 @@ public class DarknessArmorItem extends Item implements CustomArmorPostRender, Ke
 
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         boolean modified = false;
-        int charge = tag.getInt("CloakCharge").orElse(0);
+        int charge = tag.getIntOr("CloakCharge", 0);
         if (charge < AlexsCaves.COMMON_CONFIG.darknessCloakChargeTime.get() && canChargeUp(stack)) {
             tag.putInt("CloakCharge", charge + 1);
             modified = true;
         }
-        long lastLightTimestamp = tag.getLong("LastLightTimestamp").orElse(0L);
+        long lastLightTimestamp = tag.getLongOr("LastLightTimestamp", 0L);
         if (lastLightTimestamp <= 0 || level.getGameTime() - lastLightTimestamp > 10) {
             tag.putLong("LastLightTimestamp", level.getGameTime());
             tag.putBoolean("CanCharge", canChargeUp(living, true));
             modified = true;
         }
-        if (entity instanceof Player player && tag.getLong("LastEquipMessageTime").orElse(0L) <= 0) {
+        if (entity instanceof Player player && tag.getLongOr("LastEquipMessageTime", 0L) <= 0) {
             tag.putLong("LastEquipMessageTime", level.getGameTime());
             player.displayClientMessage(Component.translatable("item.alexscaves.cloak_of_darkness.equip"), true);
             modified = true;

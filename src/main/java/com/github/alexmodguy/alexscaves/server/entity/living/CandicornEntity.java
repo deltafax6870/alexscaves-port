@@ -287,9 +287,9 @@ public class CandicornEntity extends TamableAnimal implements KeybindUsingMount,
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setCommand(compound.getInt("Command").orElse(0));
-        this.setSaddled(compound.getBoolean("Saddled").orElse(false));
-        this.setVariant(compound.getInt("Variant").orElse(0));
+        this.setCommand(compound.getIntOr("Command", 0));
+        this.setSaddled(compound.getBooleanOr("Saddled", false));
+        this.setVariant(compound.getIntOr("Variant", 0));
     }
 
     @Override

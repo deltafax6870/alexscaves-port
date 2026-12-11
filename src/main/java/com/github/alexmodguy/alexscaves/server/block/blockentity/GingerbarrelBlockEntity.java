@@ -68,7 +68,7 @@ public class GingerbarrelBlockEntity extends RandomizableContainerBlockEntity {
     protected void loadAdditional(CompoundTag p_155055_, HolderLookup.Provider registries) {
         super.loadAdditional(p_155055_, registries);
         if (p_155055_.contains("CustomName", 8)) {
-            this.customName = Component.Serializer.fromJson(p_155055_.getString("CustomName").orElse(""), registries);
+            this.customName = Component.Serializer.fromJson(p_155055_.getStringOr("CustomName", ""), registries);
         }
         this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
         if (!this.tryLoadLootTable(p_155055_)) {

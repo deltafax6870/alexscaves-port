@@ -91,15 +91,15 @@ public class SubmarineEntity extends Entity implements KeybindUsingMount {
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
-        this.setOxidizationLevel(tag.getInt("Oxidization").orElse(0));
-        this.setDamageLevel(tag.getInt("DamageLevel").orElse(0));
-        this.setWaxed(tag.getBoolean("Waxed").orElse(false));
-        this.setLightsOn(tag.getBoolean("LightsOn").orElse(false));
+        this.setOxidizationLevel(tag.getIntOr("Oxidization", 0));
+        this.setDamageLevel(tag.getIntOr("DamageLevel", 0));
+        this.setWaxed(tag.getBooleanOr("Waxed", false));
+        this.setLightsOn(tag.getBooleanOr("LightsOn", false));
         if (tag.contains("OxidizeTime")) {
-            this.oxidizeTime = tag.getInt("OxidizeTime").orElse(0);
+            this.oxidizeTime = tag.getIntOr("OxidizeTime", 0);
         }
         if (tag.contains("DamageSustained")) {
-            this.damageSustained = tag.getInt("DamageSustained").orElse(0);
+            this.damageSustained = tag.getIntOr("DamageSustained", 0);
         }
     }
 

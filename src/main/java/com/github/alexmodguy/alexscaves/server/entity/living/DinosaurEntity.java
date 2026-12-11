@@ -187,11 +187,11 @@ public abstract class DinosaurEntity extends TamableAnimal implements IDancesToJ
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setCommand(compound.getInt("Command").orElse(0));
-        this.setHasEgg(compound.getBoolean("Egg").orElse(false));
-        int altSkin = compound.getInt("AltSkin").orElse(0);
+        this.setCommand(compound.getIntOr("Command", 0));
+        this.setHasEgg(compound.getBooleanOr("Egg", false));
+        int altSkin = compound.getIntOr("AltSkin", 0);
         //compatibility with pre 1.1.0 saves
-        if (compound.contains("Retro") && compound.getBoolean("Retro").orElse(false)) {
+        if (compound.contains("Retro") && compound.getBooleanOr("Retro", false)) {
             altSkin = 1;
         }
         this.setAltSkin(altSkin);

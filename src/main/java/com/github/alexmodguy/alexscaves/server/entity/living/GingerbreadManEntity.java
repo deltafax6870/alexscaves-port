@@ -447,15 +447,15 @@ public class GingerbreadManEntity extends Monster implements IAnimatedEntity, ID
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setVariant(compound.getInt("Variant").orElse(0));
-        this.setCarryingItem(compound.getBoolean("CarryingItem").orElse(false));
-        this.setOvenSpawned(compound.getBoolean("OvenSpawned").orElse(false));
-        this.setGingerbreadTeamColor(compound.getInt("GingerbreadTeamColor").orElse(0));
-        this.despawnFromOvenCooldown = compound.getInt("OvenDespawnCooldown").orElse(0);
-        this.setLostLimb(true, false, compound.getBoolean("LostLeftLeg").orElse(false));
-        this.setLostLimb(false, false, compound.getBoolean("LostRightLeg").orElse(false));
-        this.setLostLimb(true, true, compound.getBoolean("LostLeftArm").orElse(false));
-        this.setLostLimb(false, true, compound.getBoolean("LostRightArm").orElse(false));
+        this.setVariant(compound.getIntOr("Variant", 0));
+        this.setCarryingItem(compound.getBooleanOr("CarryingItem", false));
+        this.setOvenSpawned(compound.getBooleanOr("OvenSpawned", false));
+        this.setGingerbreadTeamColor(compound.getIntOr("GingerbreadTeamColor", 0));
+        this.despawnFromOvenCooldown = compound.getIntOr("OvenDespawnCooldown", 0);
+        this.setLostLimb(true, false, compound.getBooleanOr("LostLeftLeg", false));
+        this.setLostLimb(false, false, compound.getBooleanOr("LostRightLeg", false));
+        this.setLostLimb(true, true, compound.getBooleanOr("LostLeftArm", false));
+        this.setLostLimb(false, true, compound.getBooleanOr("LostRightArm", false));
     }
 
     @Override

@@ -216,7 +216,7 @@ public class BrainiacEntity extends Monster implements IAnimatedEntity {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setHasBarrel(compound.getBoolean("HasBarrel").orElse(false));
+        this.setHasBarrel(compound.getBooleanOr("HasBarrel", false));
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {

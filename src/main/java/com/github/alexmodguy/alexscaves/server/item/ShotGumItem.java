@@ -55,21 +55,21 @@ public class ShotGumItem extends Item implements UpdatesStackTags, AlwaysCombina
 
     public static float getLerpedShootTime(ItemStack stack, float f) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        float prev = (float) compoundtag.getInt("PrevShootTime").orElse(0);
-        float current = (float) compoundtag.getInt("ShootTime").orElse(0);
+        float prev = (float) compoundtag.getIntOr("PrevShootTime", 0);
+        float current = (float) compoundtag.getIntOr("ShootTime", 0);
         return prev + f * (current - prev);
     }
 
     public static float getLerpedCrankAngle(ItemStack stack, float f) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        float prev = compoundtag.getFloat("PrevCrankAngle").orElse(0.0F);
-        float current = compoundtag.getFloat("CrankAngle").orElse(0.0F);
+        float prev = compoundtag.getFloatOr("PrevCrankAngle", 0.0F);
+        float current = compoundtag.getFloatOr("CrankAngle", 0.0F);
         return prev + f * (current - prev);
     }
 
     public static int getShootTime(ItemStack stack) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        return compoundtag.getInt("ShootTime").orElse(0);
+        return compoundtag.getIntOr("ShootTime", 0);
     }
 
     public static void setShootTime(ItemStack stack, int i) {
@@ -80,7 +80,7 @@ public class ShotGumItem extends Item implements UpdatesStackTags, AlwaysCombina
 
     public static float getCrankAngle(ItemStack stack) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        return compoundtag.getFloat("CrankAngle").orElse(0.0F);
+        return compoundtag.getFloatOr("CrankAngle", 0.0F);
     }
 
     public static void setCrankAngle(ItemStack stack, float angle) {
@@ -91,7 +91,7 @@ public class ShotGumItem extends Item implements UpdatesStackTags, AlwaysCombina
 
     public static int getGumballsLeft(ItemStack stack) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        return compoundtag.contains("Gumballs") ? compoundtag.getInt("Gumballs").orElse(0) : MAX_AMMO;
+        return compoundtag.contains("Gumballs") ? compoundtag.getIntOr("Gumballs", 0) : MAX_AMMO;
     }
 
     public static void setGumballsLeft(ItemStack stack, int i) {
@@ -102,7 +102,7 @@ public class ShotGumItem extends Item implements UpdatesStackTags, AlwaysCombina
 
     public static boolean isShooting(ItemStack stack) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        return compoundtag.getBoolean("Shooting").orElse(false);
+        return compoundtag.getBooleanOr("Shooting", false);
     }
 
     public static void setShooting(ItemStack stack, boolean shooting) {
@@ -150,11 +150,11 @@ public class ShotGumItem extends Item implements UpdatesStackTags, AlwaysCombina
         int shootTime = getShootTime(stack);
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         boolean tagModified = false;
-        if (tag.getInt("PrevShootTime").orElse(0) != tag.getInt("ShootTime").orElse(0)) {
+        if (tag.getIntOr("PrevShootTime", 0) != tag.getIntOr("ShootTime", 0)) {
             tag.putInt("PrevShootTime", getShootTime(stack));
             tagModified = true;
         }
-        if (tag.getFloat("PrevCrankAngle").orElse(0.0F) != tag.getFloat("CrankAngle").orElse(0.0F)) {
+        if (tag.getFloatOr("PrevCrankAngle", 0.0F) != tag.getFloatOr("CrankAngle", 0.0F)) {
             tag.putFloat("PrevCrankAngle", getCrankAngle(stack));
             tagModified = true;
         }

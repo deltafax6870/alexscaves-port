@@ -132,7 +132,7 @@ public class CandyCaneHookItem extends Item {
     public static boolean isReelingIn(ItemStack itemStack) {
         CustomData customData = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
         CompoundTag compoundtag = customData.copyTag();
-        return isActive(itemStack) && compoundtag.getBoolean("Reeling").orElse(false);
+        return isActive(itemStack) && compoundtag.getBooleanOr("Reeling", false);
     }
 
     public static void setReelingIn(ItemStack itemStack, boolean reeling) {

@@ -114,7 +114,7 @@ public class CaramelCubeEntity extends Monster implements PossessedByLicowitch {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setSlimeSize(compound.getInt("SlimeSize").orElse(0), false);
+        this.setSlimeSize(compound.getIntOr("SlimeSize", 0), false);
 
     }
 

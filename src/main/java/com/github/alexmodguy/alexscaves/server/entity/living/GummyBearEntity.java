@@ -196,16 +196,16 @@ public class GummyBearEntity extends Animal implements IDancesToJukebox, IAnimat
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setGummyColor(GummyColors.fromOrdinal(compound.getInt("GummyColor").orElse(0)));
+        this.setGummyColor(GummyColors.fromOrdinal(compound.getIntOr("GummyColor", 0)));
         if (compound.contains("DigestingEffect")) {
-            this.digestEffect(BuiltInRegistries.POTION.get(Identifier.parse(compound.getString("DigestingEffect").orElse(""))));
+            this.digestEffect(BuiltInRegistries.POTION.get(Identifier.parse(compound.getStringOr("DigestingEffect", ""))));
             this.setDigesting(digestingEffect != null);
-            this.jellybeansToMake = compound.getInt("JellyBeansToMake").orElse(0);
+            this.jellybeansToMake = compound.getIntOr("JellyBeansToMake", 0);
         }
-        this.setBearSleeping(compound.getBoolean("BearSleeping").orElse(false));
-        this.setStanding(compound.getBoolean("BearSitting").orElse(false));
-        this.sleepFor = compound.getInt("SleepTime").orElse(0);
-        this.sitFor = compound.getInt("SitTime").orElse(0);
+        this.setBearSleeping(compound.getBooleanOr("BearSleeping", false));
+        this.setStanding(compound.getBooleanOr("BearSitting", false));
+        this.sleepFor = compound.getIntOr("SleepTime", 0);
+        this.sitFor = compound.getIntOr("SitTime", 0);
     }
 
     @Override

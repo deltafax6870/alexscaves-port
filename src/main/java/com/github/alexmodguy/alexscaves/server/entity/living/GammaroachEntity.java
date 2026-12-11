@@ -206,7 +206,7 @@ public class GammaroachEntity extends PathfinderMob implements IAnimatedEntity {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setSprayCooldown(compound.getInt("SprayCooldown").orElse(0));
+        this.setSprayCooldown(compound.getIntOr("SprayCooldown", 0));
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {

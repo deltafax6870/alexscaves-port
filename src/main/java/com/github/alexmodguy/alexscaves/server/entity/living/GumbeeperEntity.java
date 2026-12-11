@@ -341,8 +341,8 @@ public class GumbeeperEntity extends Monster implements PowerableMob, PossessedB
 
     public void readAdditionalSaveData(CompoundTag compoundTag) {
         super.readAdditionalSaveData(compoundTag);
-        this.setCharged(compoundTag.getBoolean("Charged").orElse(false));
-        this.setGumballsLeft(compoundTag.getInt("Gumballs").orElse(0));
+        this.setCharged(compoundTag.getBooleanOr("Charged", false));
+        this.setGumballsLeft(compoundTag.getIntOr("Gumballs", 0));
     }
 
     @Override

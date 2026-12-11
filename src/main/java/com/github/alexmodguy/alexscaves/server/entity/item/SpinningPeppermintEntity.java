@@ -234,21 +234,21 @@ public class SpinningPeppermintEntity extends Entity {
 
     @Override
     protected void readAdditionalSaveData(CompoundTag compoundTag) {
-        this.setStraight(compoundTag.getBoolean("Straight").orElse(false));
+        this.setStraight(compoundTag.getBooleanOr("Straight", false));
         if (compoundTag.contains("DespawnsIn")) {
-            this.despawnsIn = compoundTag.getInt("DespawnsIn").orElse(0);
+            this.despawnsIn = compoundTag.getIntOr("DespawnsIn", 0);
         }
-        this.setLifespan(compoundTag.getInt("Lifespan").orElse(0));
+        this.setLifespan(compoundTag.getIntOr("Lifespan", 0));
         if (compoundTag.hasUUID("Owner")) {
             this.ownerUUID = compoundTag.getUUID("Owner");
         }
         if (compoundTag.contains("AroundX") && compoundTag.contains("AroundY") && compoundTag.contains("AroundZ")) {
-            this.setSpinAroundPosition(new Vec3(compoundTag.getDouble("AroundX").orElse(0.0D), compoundTag.getDouble("AroundZ").orElse(0.0D), compoundTag.getDouble("AroundZ").orElse(0.0D)));
+            this.setSpinAroundPosition(new Vec3(compoundTag.getDoubleOr("AroundX", 0.0D), compoundTag.getDoubleOr("AroundZ", 0.0D), compoundTag.getDoubleOr("AroundZ", 0.0D)));
         }
-        this.setSpinSpeed(compoundTag.getFloat("SpinSpeed").orElse(0.0F));
-        this.setSpinRadius(compoundTag.getFloat("SpinRadius").orElse(0.0F));
-        this.setStartAngle(compoundTag.getFloat("StartAngle").orElse(0.0F));
-        this.spinAngle = compoundTag.getFloat("SpinAngle").orElse(0.0F);
+        this.setSpinSpeed(compoundTag.getFloatOr("SpinSpeed", 0.0F));
+        this.setSpinRadius(compoundTag.getFloatOr("SpinRadius", 0.0F));
+        this.setStartAngle(compoundTag.getFloatOr("StartAngle", 0.0F));
+        this.spinAngle = compoundTag.getFloatOr("SpinAngle", 0.0F);
     }
 
     @Override

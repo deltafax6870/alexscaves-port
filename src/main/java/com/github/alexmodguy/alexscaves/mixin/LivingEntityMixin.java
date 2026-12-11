@@ -175,6 +175,6 @@ public abstract class LivingEntityMixin extends Entity implements HeadRotationEn
 
     @Unique
     private static boolean isPossessed(Entity e) {
-        return e.getPersistentData().getBoolean("TotemPossessed").orElse(false);
+        return e.getPersistentData().getBooleanOr("TotemPossessed", false);
     }
 }

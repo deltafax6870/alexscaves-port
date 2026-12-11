@@ -55,12 +55,12 @@ public class ACWorldData extends SavedData {
         if (nbt.contains("DeepOneReputations")) {
             ListTag listtag = nbt.getList("DeepOneReputations", 10);
             for (int i = 0; i < listtag.size(); ++i) {
-                CompoundTag innerTag = listtag.getCompound(i).orElseGet(CompoundTag::new);
-                data.deepOneReputations.put(innerTag.getUUID("UUID"), innerTag.getInt("Reputation").orElse(0));
+                CompoundTag innerTag = listtag.getCompoundOrEmpty(i);
+                data.deepOneReputations.put(innerTag.getUUID("UUID"), innerTag.getIntOr("Reputation", 0));
             }
         }
-        data.primordialBossDefeatedOnce = nbt.getBoolean("PrimordialBossDefeatedOnce").orElse(false);
-        data.firstPrimordialBossDefeatTimestamp = nbt.getLong("FirstPrimordialBossDefeatTimestamp").orElse(0L);
+        data.primordialBossDefeatedOnce = nbt.getBooleanOr("PrimordialBossDefeatedOnce", false);
+        data.firstPrimordialBossDefeatTimestamp = nbt.getLongOr("FirstPrimordialBossDefeatTimestamp", 0L);
         // Note: trackedLuxtructosaurusIds is not persisted since entity IDs are runtime values
         return data;
     }

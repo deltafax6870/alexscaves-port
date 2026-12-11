@@ -278,8 +278,8 @@ public class MagnetBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.extenderIngots = tag.getInt("ExtenderIngots").orElse(0);
-        this.retracterIngots = tag.getInt("RetractorIngots").orElse(0);
+        this.extenderIngots = tag.getIntOr("ExtenderIngots", 0);
+        this.retracterIngots = tag.getIntOr("RetractorIngots", 0);
     }
 
     @Override

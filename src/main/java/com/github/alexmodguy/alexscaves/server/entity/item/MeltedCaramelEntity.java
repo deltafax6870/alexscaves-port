@@ -61,7 +61,7 @@ public class MeltedCaramelEntity extends Entity {
     @Override
     protected void readAdditionalSaveData(CompoundTag compoundTag) {
         if(compoundTag.contains("DespawnsIn")){
-            this.despawnsIn = compoundTag.getInt("DespawnsIn").orElse(0);
+            this.despawnsIn = compoundTag.getIntOr("DespawnsIn", 0);
         }
     }
 

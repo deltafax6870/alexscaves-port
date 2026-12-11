@@ -360,14 +360,14 @@ public class NuclearFurnaceBlockEntity extends BaseContainerBlockEntity implemen
         super.loadAdditional(compoundTag, registries);
         this.items.clear();
         ContainerHelper.loadAllItems(compoundTag, this.items, registries);
-        currentWaste = compoundTag.getInt("Waste").orElse(0);
-        cookTime = compoundTag.getInt("CookTime").orElse(0);
-        maxCookTime = compoundTag.getInt("MaxCookTime").orElse(0);
-        fissionTime = compoundTag.getInt("FissionTime").orElse(0);
-        barrelTime = compoundTag.getInt("BarrelTime").orElse(0);
-        CompoundTag compoundtag = compoundTag.getCompound("RecipesUsed").orElseGet(CompoundTag::new);
+        currentWaste = compoundTag.getIntOr("Waste", 0);
+        cookTime = compoundTag.getIntOr("CookTime", 0);
+        maxCookTime = compoundTag.getIntOr("MaxCookTime", 0);
+        fissionTime = compoundTag.getIntOr("FissionTime", 0);
+        barrelTime = compoundTag.getIntOr("BarrelTime", 0);
+        CompoundTag compoundtag = compoundTag.getCompoundOrEmpty("RecipesUsed");
         for(String s : compoundtag.getAllKeys()) {
-            this.recipesUsed.put(Identifier.parse(s), compoundtag.getInt(s).orElse(0));
+            this.recipesUsed.put(Identifier.parse(s), compoundtag.getIntOr(s, 0));
         }
     }
 

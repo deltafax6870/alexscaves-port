@@ -216,9 +216,9 @@ public class ConfectionOvenBlockEntity extends BlockEntity {
     @Override
     public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.cooldown = tag.getInt("Cooldown").orElse(0);
-        this.gingerbreadTeamColor = tag.getInt("TeamColor").orElse(0);
-        this.gingerbreadSpawns = tag.getInt("GingerbreadSpawns").orElse(0);
+        this.cooldown = tag.getIntOr("Cooldown", 0);
+        this.gingerbreadTeamColor = tag.getIntOr("TeamColor", 0);
+        this.gingerbreadSpawns = tag.getIntOr("GingerbreadSpawns", 0);
     }
 
     @Override
@@ -236,8 +236,8 @@ public class ConfectionOvenBlockEntity extends BlockEntity {
 
     @Override
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
-        this.cooldown = tag.getInt("Cooldown").orElse(0);
-        this.gingerbreadTeamColor = tag.getInt("TeamColor").orElse(0);
-        this.gingerbreadSpawns = tag.getInt("GingerbreadSpawns").orElse(0);
+        this.cooldown = tag.getIntOr("Cooldown", 0);
+        this.gingerbreadTeamColor = tag.getIntOr("TeamColor", 0);
+        this.gingerbreadSpawns = tag.getIntOr("GingerbreadSpawns", 0);
     }
 }

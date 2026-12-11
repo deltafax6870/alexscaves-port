@@ -51,7 +51,7 @@ public class GingerbreadHousePiece extends UndergroundTemplateStructurePiece {
 
     public GingerbreadHousePiece(StructureTemplateManager manager, CompoundTag tag) {
         super(ACStructurePieceRegistry.GINGERBREAD_HOUSE.get(), tag, manager, (x) -> {
-            return makeSettings(Rotation.valueOf(tag.getString("Rotation").orElse("")));
+            return makeSettings(Rotation.valueOf(tag.getStringOr("Rotation", "")));
         });
     }
 

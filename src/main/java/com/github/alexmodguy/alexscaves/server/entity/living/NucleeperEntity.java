@@ -136,8 +136,8 @@ public class NucleeperEntity extends Monster implements ActivatesSirens, Powerab
 
     public void readAdditionalSaveData(CompoundTag compoundTag) {
         super.readAdditionalSaveData(compoundTag);
-        this.setCharged(compoundTag.getBoolean("Charged").orElse(false));
-        this.setCloseTime(compoundTag.getInt("CloseTime").orElse(0));
+        this.setCharged(compoundTag.getBooleanOr("Charged", false));
+        this.setCloseTime(compoundTag.getIntOr("CloseTime", 0));
     }
 
     public void thunderHit(ServerLevel serverLevel, LightningBolt lightningBolt) {
@@ -230,7 +230,7 @@ public class NucleeperEntity extends Monster implements ActivatesSirens, Powerab
         NuclearExplosionEntity explosion = ACEntityRegistry.NUCLEAR_EXPLOSION.get().create(level());
         explosion.copyPosition(this);
         explosion.setSize(isCharged() ? 1.75F : 1F);
-        if(!level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING).orElse(false)){
+        if(!level().getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false)){
             explosion.setNoGriefing(true);
         }
         level().addFreshEntity(explosion);

@@ -92,7 +92,7 @@ public class BeholderBlockEntity extends BlockEntity  {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.currentlyUsingEntityId = tag.getInt("UsingEntityID").orElse(0);
+        this.currentlyUsingEntityId = tag.getIntOr("UsingEntityID", 0);
     }
 
     @Override
@@ -113,7 +113,7 @@ public class BeholderBlockEntity extends BlockEntity  {
 
     @Override
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
-        this.currentlyUsingEntityId = tag.getInt("UsingEntityID").orElse(0);
+        this.currentlyUsingEntityId = tag.getIntOr("UsingEntityID", 0);
     }
 
     public boolean isFirstPersonView(Entity cameraEntity) {

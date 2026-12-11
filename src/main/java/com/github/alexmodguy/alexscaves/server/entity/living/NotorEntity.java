@@ -283,11 +283,11 @@ public class NotorEntity extends PathfinderMob {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setShowingHologram(compound.getBoolean("ShowingHologram").orElse(false));
+        this.setShowingHologram(compound.getBooleanOr("ShowingHologram", false));
         if (compound.hasUUID("HologramUUID")) {
             this.setHologramUUID(compound.getUUID("HologramUUID"));
         }
-        stopScanningFor = compound.getInt("StopScanningTime").orElse(0);
+        stopScanningFor = compound.getIntOr("StopScanningTime", 0);
     }
 
     public boolean removeWhenFarAway(double dist) {

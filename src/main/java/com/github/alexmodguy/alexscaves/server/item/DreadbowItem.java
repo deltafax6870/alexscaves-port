@@ -58,7 +58,7 @@ public class DreadbowItem extends ProjectileWeaponItem implements UpdatesStackTa
     public static EntityType getTypeOfArrow(ItemStack itemStackIn) {
         CompoundTag tag = getCustomData(itemStackIn);
         if(tag.contains("LastUsedArrowType")) {
-            String str = tag.getString("LastUsedArrowType").orElse("");
+            String str = tag.getStringOr("LastUsedArrowType", "");
             return BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str));
         }
         return null;
@@ -102,7 +102,7 @@ public class DreadbowItem extends ProjectileWeaponItem implements UpdatesStackTa
         int useTime = getUseTime(stack);
         if (level.isClientSide()) {
             CompoundTag tag = getCustomData(stack);
-            if (tag.getInt("PrevUseTime").orElse(0) != tag.getInt("UseTime").orElse(0)) {
+            if (tag.getIntOr("PrevUseTime", 0) != tag.getIntOr("UseTime", 0)) {
                 tag.putInt("PrevUseTime", getUseTime(stack));
                 setCustomData(stack, tag);
             }
@@ -153,7 +153,7 @@ public class DreadbowItem extends ProjectileWeaponItem implements UpdatesStackTa
 
     public static int getUseTime(ItemStack stack) {
         CompoundTag compoundtag = getCustomData(stack);
-        return compoundtag.getInt("UseTime").orElse(0);
+        return compoundtag.getIntOr("UseTime", 0);
     }
 
     public static void setUseTime(ItemStack stack, int useTime) {
@@ -164,7 +164,7 @@ public class DreadbowItem extends ProjectileWeaponItem implements UpdatesStackTa
     }
     public static int getPerfectShotTicks(ItemStack stack) {
         CompoundTag compoundtag = getCustomData(stack);
-        return compoundtag.getInt("PerfectShotTicks").orElse(0);
+        return compoundtag.getIntOr("PerfectShotTicks", 0);
     }
 
     public static void setPerfectShotTicks(ItemStack stack, int ticks) {
@@ -175,8 +175,8 @@ public class DreadbowItem extends ProjectileWeaponItem implements UpdatesStackTa
 
     public static float getLerpedUseTime(ItemStack stack, float f) {
         CompoundTag compoundtag = getCustomData(stack);
-        float prev = (float) compoundtag.getInt("PrevUseTime").orElse(0);
-        float current = (float) compoundtag.getInt("UseTime").orElse(0);
+        float prev = (float) compoundtag.getIntOr("PrevUseTime", 0);
+        float current = (float) compoundtag.getIntOr("UseTime", 0);
         return prev + f * (current - prev);
     }
 

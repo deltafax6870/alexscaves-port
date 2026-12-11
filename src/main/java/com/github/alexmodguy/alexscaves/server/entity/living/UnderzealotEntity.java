@@ -468,13 +468,13 @@ public class UnderzealotEntity extends Monster implements PackAnimal, IAnimatedE
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.sacrificeCooldown = compound.getInt("SacrificeCooldown").orElse(0);
-        this.setBuried(compound.getBoolean("Buried").orElse(false));
+        this.sacrificeCooldown = compound.getIntOr("SacrificeCooldown", 0);
+        this.setBuried(compound.getBooleanOr("Buried", false));
         if (compound.contains("RX") && compound.contains("RY") && compound.contains("RZ")) {
-            this.remergePos = new BlockPos(compound.getInt("RX").orElse(0), compound.getInt("RY").orElse(0), compound.getInt("RZ").orElse(0));
+            this.remergePos = new BlockPos(compound.getIntOr("RX", 0), compound.getIntOr("RY", 0), compound.getIntOr("RZ", 0));
         }
         if (compound.contains("SX") && compound.contains("SY") && compound.contains("SZ")) {
-            this.setLastSacrificePos(new BlockPos(compound.getInt("SX").orElse(0), compound.getInt("SY").orElse(0), compound.getInt("SZ").orElse(0)));
+            this.setLastSacrificePos(new BlockPos(compound.getIntOr("SX", 0), compound.getIntOr("SY", 0), compound.getIntOr("SZ", 0)));
         }
     }
 

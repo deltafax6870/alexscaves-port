@@ -235,7 +235,7 @@ public class SeaPigEntity extends WaterAnimal implements Bucketable {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setFromBucket(compound.getBoolean("FromBucket").orElse(false));
+        this.setFromBucket(compound.getBooleanOr("FromBucket", false));
     }
 
     @Override
@@ -273,7 +273,7 @@ public class SeaPigEntity extends WaterAnimal implements Bucketable {
     @Override
     public void loadFromBucketTag(@Nonnull CompoundTag compound) {
         if (compound.contains("FishBucketTag")) {
-            this.readAdditionalSaveData(compound.getCompound("FishBucketTag").orElseGet(CompoundTag::new));
+            this.readAdditionalSaveData(compound.getCompoundOrEmpty("FishBucketTag"));
         }
         this.setAirSupply(2000);
     }

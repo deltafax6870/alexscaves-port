@@ -33,8 +33,8 @@ public class FallingTreeBlockEntity extends AbstractMovingBlockEntity {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setFallDirection(Direction.from3DDataValue(compound.getByte("FallDirection").orElse((byte) 0)));
-        this.setFallProgress(compound.getFloat("FallProgress").orElse(0.0F));
+        this.setFallDirection(Direction.from3DDataValue(compound.getByteOr("FallDirection", (byte) 0)));
+        this.setFallProgress(compound.getFloatOr("FallProgress", 0.0F));
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {

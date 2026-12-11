@@ -267,7 +267,7 @@ public class WaterBoltEntity extends Projectile {
     }
 
     protected void readAdditionalSaveData(CompoundTag tag) {
-        this.setBubbling(tag.getBoolean("Bubbling").orElse(false));
+        this.setBubbling(tag.getBooleanOr("Bubbling", false));
 
     }
 

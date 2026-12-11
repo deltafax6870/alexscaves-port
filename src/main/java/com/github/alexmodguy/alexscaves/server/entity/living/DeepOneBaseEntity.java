@@ -373,15 +373,15 @@ public abstract class DeepOneBaseEntity extends PathfinderMob implements IAnimat
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         if (compound.contains("AltarX") && compound.contains("AltarY") && compound.contains("AltarZ")) {
-            this.setLastAltarPos(new BlockPos(compound.getInt("AltarX").orElse(0), compound.getInt("AltarY").orElse(0), compound.getInt("AltarZ").orElse(0)));
+            this.setLastAltarPos(new BlockPos(compound.getIntOr("AltarX", 0), compound.getIntOr("AltarY", 0), compound.getIntOr("AltarZ", 0)));
         }
         if (compound.contains("SwappedWeapon")) {
-            swappedItem = ItemStack.parseOptional(this.registryAccess(), compound.getCompound("SwappedWeapon").orElseGet(CompoundTag::new));
+            swappedItem = ItemStack.parseOptional(this.registryAccess(), compound.getCompoundOrEmpty("SwappedWeapon"));
         }
-        this.setSummoned(compound.getBoolean("ConchSummoned").orElse(false));
+        this.setSummoned(compound.getBooleanOr("ConchSummoned", false));
         if (compound.contains("ConchUUID")) {
             this.summonerUUID = compound.getUUID("ConchUUID");
-            this.setSummonTime(compound.getInt("ConchTime").orElse(0));
+            this.setSummonTime(compound.getIntOr("ConchTime", 0));
         }
     }
 

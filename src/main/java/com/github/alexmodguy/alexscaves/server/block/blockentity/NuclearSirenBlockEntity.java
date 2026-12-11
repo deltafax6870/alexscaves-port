@@ -142,9 +142,9 @@ public class NuclearSirenBlockEntity extends BlockEntity {
     @Override
     public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.bombId = tag.getInt("BombID").orElse(0);
+        this.bombId = tag.getIntOr("BombID", 0);
         if (tag.contains("NearestFurnaceX")) {
-            this.nearestMeltdownFurnace = new BlockPos(tag.getInt("NearestFurnaceX").orElse(0), tag.getInt("NearestFurnaceY").orElse(0), tag.getInt("NearestFurnaceZ").orElse(0));
+            this.nearestMeltdownFurnace = new BlockPos(tag.getIntOr("NearestFurnaceX", 0), tag.getIntOr("NearestFurnaceY", 0), tag.getIntOr("NearestFurnaceZ", 0));
 
         }
     }

@@ -115,7 +115,7 @@ public class RemoteDetonatorItem extends Item {
         if (!level.isClientSide()) {
             if (isActive(itemStack)) {
                 CompoundTag compoundtag = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-                if (compoundtag.contains("BombTracked") && !compoundtag.getBoolean("BombTracked").orElse(false)) {
+                if (compoundtag.contains("BombTracked") && !compoundtag.getBooleanOr("BombTracked", false)) {
                     return;
                 }
                 Optional<ResourceKey<Level>> optional = getBombDimension(compoundtag);

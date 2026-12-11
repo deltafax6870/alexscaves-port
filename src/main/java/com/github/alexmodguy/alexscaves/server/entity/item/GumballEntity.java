@@ -302,7 +302,7 @@ public class GumballEntity extends ThrowableProjectile {
 
     protected void readAdditionalSaveData(CompoundTag compoundTag) {
         super.readAdditionalSaveData(compoundTag);
-        this.setColor(compoundTag.getInt("Color").orElse(0));
+        this.setColor(compoundTag.getIntOr("Color", 0));
     }
 
     public float getExplodeProgress(float partialTicks) {

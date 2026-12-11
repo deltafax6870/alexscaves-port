@@ -74,8 +74,8 @@ public class VolcanicCoreBlockEntity extends BlockEntity {
     @Override
     public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.tephraSpawnCooldown = tag.getInt("TephraSpawnCooldown").orElse(0);
-        this.bossSpawnCooldown = tag.getInt("BossSpawnCooldown").orElse(0);
+        this.tephraSpawnCooldown = tag.getIntOr("TephraSpawnCooldown", 0);
+        this.bossSpawnCooldown = tag.getIntOr("BossSpawnCooldown", 0);
     }
 
     @Override

@@ -55,7 +55,7 @@ public class SirenLightBlockEntity extends BlockEntity {
     @Override
     public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.color = tag.getInt("Color").orElse(0);
+        this.color = tag.getIntOr("Color", 0);
     }
 
     @Override

@@ -82,7 +82,7 @@ public class DeepOneKnightEntity extends DeepOneBaseEntity {
     }
 
     public boolean isNoon() {
-        String s = ChatFormatting.stripFormatting(this.getName().getString().orElse(""));
+        String s = ChatFormatting.stripFormatting(this.getName().getString());
         return s != null && (s.toLowerCase().contains("noon") || s.toLowerCase().contains("stinkyfish"));
     }
 

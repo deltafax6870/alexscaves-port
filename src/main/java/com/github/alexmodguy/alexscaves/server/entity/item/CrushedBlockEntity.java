@@ -31,7 +31,7 @@ public class CrushedBlockEntity  extends AbstractMovingBlockEntity {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.crushProgress = compound.getFloat("CrushProgress").orElse(0.0F);
+        this.crushProgress = compound.getFloatOr("CrushProgress", 0.0F);
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {

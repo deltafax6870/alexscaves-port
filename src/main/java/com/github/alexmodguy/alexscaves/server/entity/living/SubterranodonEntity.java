@@ -127,8 +127,8 @@ public class SubterranodonEntity extends DinosaurEntity implements PackAnimal, F
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setFlying(compound.getBoolean("Flying").orElse(false));
-        this.timeFlying = compound.getInt("TimeFlying").orElse(0);
+        this.setFlying(compound.getBooleanOr("Flying", false));
+        this.timeFlying = compound.getIntOr("TimeFlying", 0);
     }
 
 

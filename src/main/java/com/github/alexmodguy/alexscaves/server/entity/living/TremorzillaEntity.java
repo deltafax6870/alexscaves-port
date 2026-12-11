@@ -739,10 +739,10 @@ public class TremorzillaEntity extends DinosaurEntity implements KeybindUsingMou
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setCharge(compound.getInt("Charge").orElse(0));
-        this.setSpikesDownAmount(compound.getFloat("SpikesDownAmount").orElse(0.0F));
-        this.wantsToUseBeamFromServer = compound.getBoolean("ServerBeamTrigger").orElse(false);
-        this.setTameAttempts(compound.getInt("TameAttempts").orElse(0));
+        this.setCharge(compound.getIntOr("Charge", 0));
+        this.setSpikesDownAmount(compound.getFloatOr("SpikesDownAmount", 0.0F));
+        this.wantsToUseBeamFromServer = compound.getBooleanOr("ServerBeamTrigger", false);
+        this.setTameAttempts(compound.getIntOr("TameAttempts", 0));
     }
 
 

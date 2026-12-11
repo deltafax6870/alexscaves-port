@@ -198,7 +198,7 @@ public class AtlatitanEntity extends SauropodBaseEntity implements KeybindUsingM
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setRideableFor(compound.getInt("RideableTime").orElse(0));
+        this.setRideableFor(compound.getIntOr("RideableTime", 0));
     }
 
 

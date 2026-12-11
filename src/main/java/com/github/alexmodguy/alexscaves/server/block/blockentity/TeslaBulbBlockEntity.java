@@ -118,7 +118,7 @@ public class TeslaBulbBlockEntity extends BlockEntity {
     @Override
     public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.exploding = tag.getBoolean("Exploding").orElse(false);
+        this.exploding = tag.getBooleanOr("Exploding", false);
     }
 
     @Override

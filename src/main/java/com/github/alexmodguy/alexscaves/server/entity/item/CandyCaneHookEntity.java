@@ -384,11 +384,11 @@ public class CandyCaneHookEntity extends ThrowableProjectile {
 
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        this.setReeling(tag.getBoolean("Reeling").orElse(false));
+        this.setReeling(tag.getBooleanOr("Reeling", false));
         if(tag.contains("HookedEntityUUID")){
             this.setHookedEntityUUID(tag.getUUID("HookedEntityUUID"));
         }
-        this.setOffhand(tag.getBoolean("Offhand").orElse(false));
+        this.setOffhand(tag.getBooleanOr("Offhand", false));
     }
 
     public void addAdditionalSaveData(CompoundTag tag) {

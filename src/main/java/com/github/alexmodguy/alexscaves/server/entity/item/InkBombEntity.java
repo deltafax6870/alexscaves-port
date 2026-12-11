@@ -45,7 +45,7 @@ public class InkBombEntity extends ThrowableItemProjectile {
 
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        this.setGlowingBomb(tag.getBoolean("GlowingBomb").orElse(false));
+        this.setGlowingBomb(tag.getBooleanOr("GlowingBomb", false));
 
     }
 

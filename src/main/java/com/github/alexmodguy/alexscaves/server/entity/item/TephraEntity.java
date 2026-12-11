@@ -161,7 +161,7 @@ public class TephraEntity extends Projectile {
     }
 
     private void explode() {
-        Explosion.BlockInteraction blockinteraction = net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this) ? level().getGameRules().getBoolean(GameRules.RULE_MOB_EXPLOSION_DROP_DECAY).orElse(false) ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.DESTROY : Explosion.BlockInteraction.KEEP;
+        Explosion.BlockInteraction blockinteraction = net.neoforged.neoforge.event.EventHooks.canEntityGrief(level(), this) ? level().getGameRules().getBooleanOr(GameRules.RULE_MOB_EXPLOSION_DROP_DECAY, false) ? Explosion.BlockInteraction.DESTROY_WITH_DECAY : Explosion.BlockInteraction.DESTROY : Explosion.BlockInteraction.KEEP;
         TephraExplosion explosion = new TephraExplosion(level(), this, this.getX(), this.getY(0.5), this.getZ(), 1.0F + getMaxScale(), blockinteraction);
         explosion.explode();
         explosion.finalizeExplosion(true);
@@ -201,8 +201,8 @@ public class TephraEntity extends Projectile {
     }
 
     protected void readAdditionalSaveData(CompoundTag tag) {
-        this.setScale(tag.getFloat("Scale").orElse(0.0F));
-        this.setMaxScale(tag.getFloat("MaxScale").orElse(0.0F));
+        this.setScale(tag.getFloatOr("Scale", 0.0F));
+        this.setMaxScale(tag.getFloatOr("MaxScale", 0.0F));
 
     }
 

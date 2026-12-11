@@ -136,7 +136,7 @@ public class RaygunItem extends Item implements UpdatesStackTags, AlwaysCombinab
             }
         }else{
             CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-            if (tag.getInt("PrevUseTime").orElse(0) != tag.getInt("UseTime").orElse(0)) {
+            if (tag.getIntOr("PrevUseTime", 0) != tag.getIntOr("UseTime", 0)) {
                 tag.putInt("PrevUseTime", getUseTime(stack));
                 stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
             }
@@ -266,12 +266,12 @@ public class RaygunItem extends Item implements UpdatesStackTags, AlwaysCombinab
 
     public static int getUseTime(ItemStack stack) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        return compoundtag.getInt("UseTime").orElse(0);
+        return compoundtag.getIntOr("UseTime", 0);
     }
 
     public static int getCharge(ItemStack stack) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        return compoundtag.getInt("ChargeUsed").orElse(0);
+        return compoundtag.getIntOr("ChargeUsed", 0);
     }
 
     public static void setCharge(ItemStack stack, int charge) {
@@ -283,7 +283,7 @@ public class RaygunItem extends Item implements UpdatesStackTags, AlwaysCombinab
     public static Vec3 getRayPosition(ItemStack stack) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (compoundtag.contains("RayX")) {
-            return new Vec3(compoundtag.getDouble("RayX").orElse(0.0D), compoundtag.getDouble("RayY").orElse(0.0D), compoundtag.getDouble("RayZ").orElse(0.0D));
+            return new Vec3(compoundtag.getDoubleOr("RayX", 0.0D), compoundtag.getDoubleOr("RayY", 0.0D), compoundtag.getDoubleOr("RayZ", 0.0D));
         } else {
             return Vec3.ZERO;
         }
@@ -291,8 +291,8 @@ public class RaygunItem extends Item implements UpdatesStackTags, AlwaysCombinab
 
     public static float getLerpedUseTime(ItemStack stack, float f) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        float prev = (float) compoundtag.getInt("PrevUseTime").orElse(0);
-        float current = (float) compoundtag.getInt("UseTime").orElse(0);
+        float prev = (float) compoundtag.getIntOr("PrevUseTime", 0);
+        float current = (float) compoundtag.getIntOr("UseTime", 0);
         return prev + f * (current - prev);
     }
 
@@ -300,12 +300,12 @@ public class RaygunItem extends Item implements UpdatesStackTags, AlwaysCombinab
     public static Vec3 getLerpedRayPosition(ItemStack stack, float f) {
         CompoundTag compoundtag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (!compoundtag.isEmpty()) {
-            double prevX = (float) compoundtag.getDouble("PrevRayX").orElse(0.0D);
-            double x = (float) compoundtag.getDouble("RayX").orElse(0.0D);
-            double prevY = (float) compoundtag.getDouble("PrevRayY").orElse(0.0D);
-            double y = (float) compoundtag.getDouble("RayY").orElse(0.0D);
-            double prevZ = (float) compoundtag.getDouble("PrevRayZ").orElse(0.0D);
-            double z = (float) compoundtag.getDouble("RayZ").orElse(0.0D);
+            double prevX = (float) compoundtag.getDoubleOr("PrevRayX", 0.0D);
+            double x = (float) compoundtag.getDoubleOr("RayX", 0.0D);
+            double prevY = (float) compoundtag.getDoubleOr("PrevRayY", 0.0D);
+            double y = (float) compoundtag.getDoubleOr("RayY", 0.0D);
+            double prevZ = (float) compoundtag.getDoubleOr("PrevRayZ", 0.0D);
+            double z = (float) compoundtag.getDoubleOr("RayZ", 0.0D);
             return new Vec3(prevX + f * (x - prevX), prevY + f * (y - prevY), prevZ + f * (z - prevZ));
         } else {
             return null;

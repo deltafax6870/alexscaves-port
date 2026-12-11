@@ -122,7 +122,7 @@ public class TrilocarisEntity extends WaterAnimal implements Bucketable {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        this.setFromBucket(compound.getBoolean("FromBucket").orElse(false));
+        this.setFromBucket(compound.getBooleanOr("FromBucket", false));
     }
 
     public void tick() {

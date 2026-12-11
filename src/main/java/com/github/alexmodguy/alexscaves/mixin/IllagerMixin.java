@@ -27,6 +27,6 @@ public abstract class IllagerMixin {
 
     @Unique
     private static boolean isPossessed(Entity e) {
-        return e.getPersistentData().getBoolean("TotemPossessed").orElse(false);
+        return e.getPersistentData().getBooleanOr("TotemPossessed", false);
     }
 }

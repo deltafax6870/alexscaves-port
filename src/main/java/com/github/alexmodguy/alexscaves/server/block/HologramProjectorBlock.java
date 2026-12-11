@@ -75,7 +75,7 @@ public class HologramProjectorBlock extends BaseEntityBlock implements SimpleWat
             if (customData != null && !customData.isEmpty()) {
                 CompoundTag tag = customData.copyTag();
                 if (tag.contains("BoundEntityTag")) {
-                    CompoundTag entity = tag.getCompound("BoundEntityTag").orElseGet(CompoundTag::new);
+                    CompoundTag entity = tag.getCompoundOrEmpty("BoundEntityTag");
                     Optional<EntityType<?>> optional = EntityType.by(entity);
                     if (optional.isPresent()) {
                         entityType = optional.get();

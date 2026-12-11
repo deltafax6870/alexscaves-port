@@ -31,7 +31,7 @@ public class CaveTabletSubtypeInterpreter implements IIngredientSubtypeInterpret
         if (customData != null) {
             CompoundTag tag = customData.copyTag();
             if (tag.contains("CaveBiome")) {
-                return tag.getString("CaveBiome").orElse("");
+                return tag.getStringOr("CaveBiome", "");
             }
         }
         return "";

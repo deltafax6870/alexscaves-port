@@ -97,7 +97,7 @@ public class WaveEntity extends Entity {
             this.ownerUUID = tag.getUUID("Owner");
         }
         if (tag.contains("Lifespan")) {
-            this.setLifespan(tag.getInt("Lifespan").orElse(0));
+            this.setLifespan(tag.getIntOr("Lifespan", 0));
         }
     }
 

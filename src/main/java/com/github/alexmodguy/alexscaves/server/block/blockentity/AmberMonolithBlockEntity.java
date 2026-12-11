@@ -253,12 +253,12 @@ public class AmberMonolithBlockEntity extends BlockEntity {
     public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
         if (packet != null && packet.getTag() != null) {
             if (packet.getTag().contains("EntityType")) {
-                String str = packet.getTag().getString("EntityType").orElse("");
+                String str = packet.getTag().getStringOr("EntityType", "");
                 this.spawnType = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str));
             }
-            this.spawnCount = packet.getTag().getInt("SpawnCount").orElse(0);
-            this.spawnsMobIn = packet.getTag().getInt("SpawnMobsIn").orElse(0);
-            this.hasDonePostBossSpawn = packet.getTag().getBoolean("PostBossSpawn").orElse(false);
+            this.spawnCount = packet.getTag().getIntOr("SpawnCount", 0);
+            this.spawnsMobIn = packet.getTag().getIntOr("SpawnMobsIn", 0);
+            this.hasDonePostBossSpawn = packet.getTag().getBooleanOr("PostBossSpawn", false);
         }
     }
 
@@ -266,12 +266,12 @@ public class AmberMonolithBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         if (tag.contains("EntityType")) {
-            String str = tag.getString("EntityType").orElse("");
+            String str = tag.getStringOr("EntityType", "");
             this.spawnType = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str));
         }
-        this.spawnCount = tag.getInt("SpawnCount").orElse(0);
-        this.spawnsMobIn = tag.getInt("SpawnMobsIn").orElse(0);
-        this.hasDonePostBossSpawn = tag.getBoolean("PostBossSpawn").orElse(false);
+        this.spawnCount = tag.getIntOr("SpawnCount", 0);
+        this.spawnsMobIn = tag.getIntOr("SpawnMobsIn", 0);
+        this.hasDonePostBossSpawn = tag.getBooleanOr("PostBossSpawn", false);
     }
 
     @Override

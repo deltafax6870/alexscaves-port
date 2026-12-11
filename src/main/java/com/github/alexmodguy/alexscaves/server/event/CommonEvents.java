@@ -549,7 +549,7 @@ public class CommonEvents {
 
     private static boolean itemTagContainsAC(CompoundTag tag, String tagID, boolean allowUndergroundCabin) {
         if (tag.contains(tagID)) {
-            String resourceLocation = tag.getString(tagID).orElse("");
+            String resourceLocation = tag.getStringOr(tagID, "");
             return resourceLocation.contains("alexscaves:") && (!allowUndergroundCabin || !resourceLocation.contains("underground_cabin"));
         }
         return false;
