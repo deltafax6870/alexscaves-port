@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import net.minecraft.server.level.ServerLevel;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -270,8 +271,8 @@ public class CaramelCubeEntity extends Monster implements PossessedByLicowitch {
     }
 
     @Override
-    public boolean hurt(DamageSource damageSource, float damageValue) {
-        boolean sup = super.hurt(damageSource, damageValue);
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float damageValue) {
+        boolean sup = super.hurtServer(serverLevel, damageSource, damageValue);
         if (sup) {
             spawnMeltedCaramel();
         }

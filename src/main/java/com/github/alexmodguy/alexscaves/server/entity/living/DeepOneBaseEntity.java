@@ -545,13 +545,13 @@ public abstract class DeepOneBaseEntity extends PathfinderMob implements IAnimat
     }
 
     @Override
-    public boolean isInvulnerableTo(DamageSource damageSource) {
-        return super.isInvulnerableTo(damageSource) || damageSource.is(DamageTypes.IN_WALL);
+    public boolean isInvulnerableTo(ServerLevel serverLevel, DamageSource damageSource) {
+        return super.isInvulnerableTo(serverLevel, damageSource) || damageSource.is(DamageTypes.IN_WALL);
     }
 
     @Override
-    public boolean hurt(DamageSource damageSource, float damageValue) {
-        boolean sup = super.hurt(damageSource, damageValue);
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float damageValue) {
+        boolean sup = super.hurtServer(serverLevel, damageSource, damageValue);
         if (sup && damageSource.getEntity() instanceof Player player && !level().isClientSide() && !damageSource.is(ACTagRegistry.DEEP_ONE_IGNORES)) {
             int decrease = -5;
             if (!this.isAlive()) {

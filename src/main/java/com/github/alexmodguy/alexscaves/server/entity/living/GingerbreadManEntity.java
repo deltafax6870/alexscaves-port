@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import net.minecraft.server.level.ServerLevel;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityDataRegistry;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -529,8 +530,8 @@ public class GingerbreadManEntity extends Monster implements IAnimatedEntity, ID
         return ACSoundRegistry.GINGERBREAD_MAN_DEATH.get();
     }
 
-    public boolean hurt(DamageSource damageSource, float damageAmount) {
-        boolean prev = super.hurt(damageSource, damageAmount);
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float damageAmount) {
+        boolean prev = super.hurtServer(serverLevel, damageSource, damageAmount);
         if (prev && damageAmount >= 1.0) {
             if((hasBothLegs() || this.getHealth() <= 0.0) && random.nextBoolean()){
                 this.setLostLimb(random.nextBoolean(), false, true);

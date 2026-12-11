@@ -1372,11 +1372,11 @@ public class TremorzillaEntity extends DinosaurEntity implements KeybindUsingMou
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource source, float amount) {
         if (source.is(DamageTypeTags.IS_PROJECTILE)) {
             amount *= 0.35F;
         }
-        return super.hurt(source, amount);
+        return super.hurtServer(serverLevel, source, amount);
     }
 
     public boolean hasRidingMeter() {

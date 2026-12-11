@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import net.minecraft.server.level.ServerLevel;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -191,8 +192,8 @@ public class GammaroachEntity extends PathfinderMob implements IAnimatedEntity {
         }
     }
 
-    public boolean hurt(DamageSource damageSource, float damageAmount) {
-        boolean prev = super.hurt(damageSource, damageAmount);
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float damageAmount) {
+        boolean prev = super.hurtServer(serverLevel, damageSource, damageAmount);
         Entity hurter = damageSource.getEntity();
         if (prev && hurter instanceof LivingEntity living && !living.hasEffect(ACEffectRegistry.IRRADIATED)) {
             triggerSpraying();

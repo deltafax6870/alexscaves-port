@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import net.minecraft.server.level.ServerLevel;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -392,8 +393,8 @@ public class UnderzealotEntity extends Monster implements PackAnimal, IAnimatedE
         return !isBuried();
     }
 
-    public boolean isInvulnerableTo(DamageSource damageSource) {
-        return damageSource.is(DamageTypes.IN_WALL) || super.isInvulnerableTo(damageSource);
+    public boolean isInvulnerableTo(ServerLevel serverLevel, DamageSource damageSource) {
+        return damageSource.is(DamageTypes.IN_WALL) || super.isInvulnerableTo(serverLevel, damageSource);
     }
 
     @Override
@@ -495,8 +496,8 @@ public class UnderzealotEntity extends Monster implements PackAnimal, IAnimatedE
         }
     }
 
-    public boolean hurt(DamageSource damageSource, float f) {
-        boolean prev = super.hurt(damageSource, f);
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float f) {
+        boolean prev = super.hurtServer(serverLevel, damageSource, f);
         if (prev && this.isVehicle() && this.getRandom().nextFloat() < 0.65F) {
             this.ejectPassengers();
             return true;

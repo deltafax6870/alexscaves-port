@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import net.minecraft.server.level.ServerLevel;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -362,8 +363,8 @@ public class MagnetronEntity extends Monster {
 
     }
 
-    public boolean hurt(DamageSource damageSource, float f) {
-        boolean prev = super.hurt(damageSource, f);
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float f) {
+        boolean prev = super.hurtServer(serverLevel, damageSource, f);
         if (prev && damageSource.getEntity() instanceof Player player && !player.isCreative() && !isFormed() && !this.isNoAi()) {
             this.startForming();
         }

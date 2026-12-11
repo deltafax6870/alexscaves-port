@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import net.minecraft.server.level.ServerLevel;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ai.ForsakenAttackGoal;
 import com.github.alexmodguy.alexscaves.server.entity.ai.ForsakenRandomlyJumpGoal;
@@ -487,7 +488,7 @@ public class ForsakenEntity extends Monster implements IAnimatedEntity, ShakesSc
         return true;
     }
 
-    public boolean hurt(DamageSource damageSource, float f) {
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float f) {
         if (damageSource.is(DamageTypes.SONIC_BOOM)) {
             this.setSonicCharge(true);
             return false;
@@ -495,7 +496,7 @@ public class ForsakenEntity extends Monster implements IAnimatedEntity, ShakesSc
             if(damageSource.getEntity() instanceof AbstractGolem) {
                 f *= 0.5F;
             }
-            return super.hurt(damageSource, f);
+            return super.hurtServer(serverLevel, damageSource, f);
         }
     }
 
