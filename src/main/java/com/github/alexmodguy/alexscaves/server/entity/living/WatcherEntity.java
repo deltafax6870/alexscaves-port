@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import com.github.alexmodguy.alexscaves.server.entity.ACEntityDataRegistry;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ai.GroundPathNavigatorNoSpin;
@@ -50,7 +51,7 @@ public class WatcherEntity extends Monster implements IAnimatedEntity, Possesses
 
     private static final EntityDataAccessor<Boolean> RUNNING = SynchedEntityData.defineId(WatcherEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> SHADE_MODE = SynchedEntityData.defineId(WatcherEntity.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Optional<UUID>> POSSESSED_ENTITY_UUID = SynchedEntityData.defineId(WatcherEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Optional<UUID>> POSSESSED_ENTITY_UUID = SynchedEntityData.defineId(WatcherEntity.class, ACEntityDataRegistry.OPTIONAL_UUID.get());
     private static final EntityDataAccessor<Integer> POSSESSED_ENTITY_ID = SynchedEntityData.defineId(WatcherEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> POSSESSION_STRENGTH = SynchedEntityData.defineId(WatcherEntity.class, EntityDataSerializers.FLOAT);
     public static final Animation ANIMATION_ATTACK_0 = Animation.create(15);

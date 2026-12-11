@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import com.github.alexmodguy.alexscaves.server.entity.ACEntityDataRegistry;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
@@ -52,7 +53,7 @@ public class NotorEntity extends PathfinderMob {
     private static final EntityDataAccessor<Boolean> SHOWING_HOLOGRAM = SynchedEntityData.defineId(NotorEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Optional<BlockPos>> HOLOGRAM_POS = SynchedEntityData.defineId(NotorEntity.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
     private static final EntityDataAccessor<Integer> SCANNING_ID = SynchedEntityData.defineId(NotorEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Optional<UUID>> HOLOGRAM_ENTITY_UUID = SynchedEntityData.defineId(NotorEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Optional<UUID>> HOLOGRAM_ENTITY_UUID = SynchedEntityData.defineId(NotorEntity.class, ACEntityDataRegistry.OPTIONAL_UUID.get());
     private static final EntityDataAccessor<Integer> HOLOGRAM_ENTITY_ID = SynchedEntityData.defineId(NotorEntity.class, EntityDataSerializers.INT);
 
     public static final Predicate<LivingEntity> SCAN_TARGET = (mob) -> {

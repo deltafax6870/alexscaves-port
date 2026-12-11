@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import com.github.alexmodguy.alexscaves.server.entity.ACEntityDataRegistry;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
@@ -59,7 +60,7 @@ public class MineGuardianEntity extends Monster {
     private int maxSleepTime = 200 + random.nextInt(100);
     private int lastScanTime = 0;
     private int timeSinceHadTarget = 0;
-    private static final EntityDataAccessor<Optional<UUID>> ANCHOR_UUID = SynchedEntityData.defineId(MineGuardianEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Optional<UUID>> ANCHOR_UUID = SynchedEntityData.defineId(MineGuardianEntity.class, ACEntityDataRegistry.OPTIONAL_UUID.get());
     private static final EntityDataAccessor<Integer> ANCHOR_ID = SynchedEntityData.defineId(MineGuardianEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> MAX_CHAIN_LENGTH = SynchedEntityData.defineId(MineGuardianEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> EXPLODING = SynchedEntityData.defineId(MineGuardianEntity.class, EntityDataSerializers.BOOLEAN);

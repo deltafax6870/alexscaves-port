@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import com.github.alexmodguy.alexscaves.server.entity.ACEntityDataRegistry;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
@@ -48,7 +49,7 @@ import java.util.UUID;
 
 public class BoundroidEntity extends Monster {
 
-    private static final EntityDataAccessor<Optional<UUID>> WINCH_UUID = SynchedEntityData.defineId(BoundroidEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Optional<UUID>> WINCH_UUID = SynchedEntityData.defineId(BoundroidEntity.class, ACEntityDataRegistry.OPTIONAL_UUID.get());
     private static final EntityDataAccessor<Integer> WINCH_ID = SynchedEntityData.defineId(BoundroidEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> SLAMMING = SynchedEntityData.defineId(BoundroidEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> SCARED = SynchedEntityData.defineId(BoundroidEntity.class, EntityDataSerializers.BOOLEAN);

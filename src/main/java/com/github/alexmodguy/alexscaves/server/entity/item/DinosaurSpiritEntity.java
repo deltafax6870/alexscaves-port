@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.entity.ACEntityDataRegistry;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
@@ -26,7 +27,7 @@ import java.util.UUID;
 
 public class DinosaurSpiritEntity extends Entity {
 
-    private static final EntityDataAccessor<Optional<UUID>> PLAYER_ID = SynchedEntityData.defineId(DinosaurSpiritEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Optional<UUID>> PLAYER_ID = SynchedEntityData.defineId(DinosaurSpiritEntity.class, ACEntityDataRegistry.OPTIONAL_UUID.get());
     private static final EntityDataAccessor<Integer> DINOSAUR_TYPE = SynchedEntityData.defineId(DinosaurSpiritEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ATTACKING_ENTITY_ID = SynchedEntityData.defineId(DinosaurSpiritEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DELAY_SPAWN = SynchedEntityData.defineId(DinosaurSpiritEntity.class, EntityDataSerializers.INT);
