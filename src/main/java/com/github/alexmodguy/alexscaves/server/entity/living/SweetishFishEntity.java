@@ -115,8 +115,8 @@ public class SweetishFishEntity extends WaterAnimal implements Bucketable, HasGu
         return !this.fromBucket() && !this.hasCustomName();
     }
 
-    public static boolean checkSweetishFishSpawnRules(EntityType<? extends LivingEntity> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource randomSource) {
-        return spawnType == MobSpawnType.SPAWNER || !level.getFluidState(pos).isEmpty() && level.getFluidState(pos).getFluidType() == ACFluidRegistry.PURPLE_SODA_FLUID_TYPE.get();
+    public static boolean checkSweetishFishSpawnRules(EntityType<? extends LivingEntity> type, ServerLevelAccessor level, EntitySpawnReason spawnType, BlockPos pos, RandomSource randomSource) {
+        return spawnType == EntitySpawnReason.SPAWNER || !level.getFluidState(pos).isEmpty() && level.getFluidState(pos).getFluidType() == ACFluidRegistry.PURPLE_SODA_FLUID_TYPE.get();
     }
 
     @Override
@@ -301,7 +301,7 @@ public class SweetishFishEntity extends WaterAnimal implements Bucketable, HasGu
     }
 
     @javax.annotation.Nullable
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficultyIn, MobSpawnType reason, @javax.annotation.Nullable SpawnGroupData spawnDataIn) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficultyIn, EntitySpawnReason reason, @javax.annotation.Nullable SpawnGroupData spawnDataIn) {
         this.setGummyColor(GummyColors.getRandom(random, true));
         return super.finalizeSpawn(level, difficultyIn, reason, spawnDataIn);
     }

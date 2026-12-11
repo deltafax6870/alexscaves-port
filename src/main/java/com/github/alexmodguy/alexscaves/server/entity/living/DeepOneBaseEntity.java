@@ -120,11 +120,11 @@ public abstract class DeepOneBaseEntity extends PathfinderMob implements IAnimat
         }
     }
 
-    public static boolean checkDeepOneSpawnRules(EntityType entityType, ServerLevelAccessor level, MobSpawnType mobSpawnType, BlockPos blockPos, RandomSource randomSource) {
+    public static boolean checkDeepOneSpawnRules(EntityType entityType, ServerLevelAccessor level, EntitySpawnReason mobSpawnType, BlockPos blockPos, RandomSource randomSource) {
         if (!level.getFluidState(blockPos.below()).is(FluidTags.WATER)) {
             return false;
         } else {
-            boolean flag = level.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(level, blockPos, randomSource) && (mobSpawnType == MobSpawnType.SPAWNER || level.getFluidState(blockPos).is(FluidTags.WATER));
+            boolean flag = level.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(level, blockPos, randomSource) && (mobSpawnType == EntitySpawnReason.SPAWNER || level.getFluidState(blockPos).is(FluidTags.WATER));
             return randomSource.nextInt(110) == 0 && blockPos.getY() < level.getSeaLevel() - 80 && flag;
         }
     }

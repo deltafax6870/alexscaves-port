@@ -97,7 +97,7 @@ public class NotorEntity extends PathfinderMob {
         builder.define(HOLOGRAM_ENTITY_ID, -1);
     }
 
-    public static boolean checkNotorSpawnRules(EntityType<NotorEntity> notor, LevelAccessor level, MobSpawnType spawnType, BlockPos blockPos, RandomSource randomSource) {
+    public static boolean checkNotorSpawnRules(EntityType<NotorEntity> notor, LevelAccessor level, EntitySpawnReason spawnType, BlockPos blockPos, RandomSource randomSource) {
         if (blockPos.getY() >= level.getSeaLevel()) {
             return false;
         } else {
