@@ -120,8 +120,12 @@ public class RelicheirusEntity extends DinosaurEntity implements IAnimatedEntity
         InteractionResult prev = super.mobInteract(player, hand);
         ItemStack itemstack = player.getItemInHand(hand);
         if (!prev.consumesAction() && itemstack.is(ACItemRegistry.PRIMORDIAL_SOUP.get())) {
-            if (!itemstack.getCraftingRemainingItem().isEmpty()) {
-                ACEntitySpawnUtils.spawnAtLocation(this, itemstack.getCraftingRemainingItem().copy());
+            var craftingRemainder = itemstack.getCraftingRemainder();
+            if (craftingRemainder != null) {
+                ItemStack remainder = craftingRemainder.create();
+                if (!remainder.isEmpty()) {
+                    ACEntitySpawnUtils.spawnAtLocation(this, remainder);
+                }
             }
             this.usePlayerItem(player, hand, itemstack);
             return InteractionResult.SUCCESS;
