@@ -5,7 +5,7 @@ import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.ClientProxy;
 import com.github.alexmodguy.alexscaves.client.render.ColorUtil;
 import com.github.alexmodguy.alexscaves.client.model.MushroomCloudModel;
-import com.github.alexmodguy.alexscaves.client.render.ACRenderTypes;
+
 import com.github.alexmodguy.alexscaves.client.sound.NuclearExplosionSound;
 import com.github.alexmodguy.alexscaves.server.misc.ACMath;
 import com.github.alexmodguy.alexscaves.server.misc.ACSoundRegistry;
@@ -17,8 +17,10 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.Identifier;
@@ -26,13 +28,13 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
-public class MushroomCloudParticle extends Particle {
+public class MushroomCloudParticle extends Particle implements ACCustomParticleRenderer {
 
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/particle/mushroom_cloud.png");
     private static final Identifier TEXTURE_GLOW = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/particle/mushroom_cloud_glow.png");
     private static final Identifier TEXTURE_PINK = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/particle/mushroom_cloud_pink.png");
     private static final Identifier TEXTURE_PINK_GLOW = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/particle/mushroom_cloud_pink_glow.png");
-    private static final MushroomCloudModel MODEL = new MushroomCloudModel();
+    private final MushroomCloudModel model = new MushroomCloudModel();
     private static final int BALL_FOR = 10;
     private static final int GLOW_FOR = 20;
     private static final int FADE_SPEED = 10;
@@ -99,35 +101,37 @@ public class MushroomCloudParticle extends Particle {
         Minecraft.getInstance().getSoundManager().queueTickingSound(new NuclearExplosionSound(soundEvent, this.x, this.y, this.z, duration, fadesAt, fadeInBy, looping));
     }
 
-    public void render(VertexConsumer vertexConsumer, Camera camera, float partialTick) {
-        Vec3 vec3 = camera.position();
-        float f = (float) (Mth.lerp((double) partialTick, this.xo, this.x) - vec3.x());
-        float f1 = (float) (Mth.lerp((double) partialTick, this.yo, this.y) - vec3.y());
-        float f2 = (float) (Mth.lerp((double) partialTick, this.zo, this.z) - vec3.z());
-        PoseStack posestack = new PoseStack();
-        posestack.pushPose();
-        posestack.translate(f, f1 - 0.5F, f2);
-        posestack.scale(-scale, -scale, scale);
-        MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
-        MODEL.hideFireball(age >= BALL_FOR);
-        float life = (float) (Math.log(1 + (age - BALL_FOR + partialTick) / (lifetime - BALL_FOR))) * 2F;
-        float glowLife = life < 1F ? 1F - life : 0;
-        int left = lifetime - age;
-        float alpha = left <= FADE_SPEED ? left / (float) FADE_SPEED : 1.0F;
-        MODEL.animateParticle(age, ACMath.smin(life, 1.0F, 0.5F), partialTick);
-        VertexConsumer baseConsumer = multibuffersource$buffersource.getBuffer(RenderType.entityTranslucent(pink ? TEXTURE_PINK : TEXTURE));
-        MODEL.renderToBuffer(posestack, baseConsumer, getLightCoords(partialTick), OverlayTexture.NO_OVERLAY, ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
-        VertexConsumer glowConsumer1 = multibuffersource$buffersource.getBuffer(ACRenderTypes.getEyesAlphaEnabled(pink ? TEXTURE_PINK : TEXTURE));
-        MODEL.renderToBuffer(posestack, glowConsumer1, 240, OverlayTexture.NO_OVERLAY, ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha));
-        VertexConsumer glowConsumer2 = multibuffersource$buffersource.getBuffer(ACRenderTypes.getEyesAlphaEnabled(pink ? TEXTURE_PINK_GLOW : TEXTURE_GLOW));
-        MODEL.renderToBuffer(posestack, glowConsumer2, 240, OverlayTexture.NO_OVERLAY, ColorUtil.packColor(1.0F, 1.0F, 1.0F, glowLife * alpha));
-        multibuffersource$buffersource.endBatch();
-        posestack.popPose();
+    @Override
+    public ParticleRenderType getGroup() {
+        return ACCustomParticleGroup.TYPE;
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.CUSTOM;
+    public void submitCustomGeometry(SubmitNodeCollector collector, Camera camera, float partialTick) {
+        Vec3 cameraPosition = camera.position();
+        float x = (float) (Mth.lerp((double) partialTick, this.xo, this.x) - cameraPosition.x());
+        float y = (float) (Mth.lerp((double) partialTick, this.yo, this.y) - cameraPosition.y());
+        float z = (float) (Mth.lerp((double) partialTick, this.zo, this.z) - cameraPosition.z());
+        PoseStack poseStack = new PoseStack();
+        poseStack.translate(x, y - 0.5F, z);
+        poseStack.scale(-scale, -scale, scale);
+        this.model.hideFireball(age >= BALL_FOR);
+        float life = (float) Math.log(1 + (age - BALL_FOR + partialTick) / (lifetime - BALL_FOR)) * 2F;
+        float glowLife = life < 1F ? 1F - life : 0;
+        int left = lifetime - age;
+        float alpha = left <= FADE_SPEED ? left / (float) FADE_SPEED : 1.0F;
+        this.model.animateParticle(age, ACMath.smin(life, 1.0F, 0.5F), partialTick);
+        int lightCoords = this.getLightCoords(partialTick);
+        int baseColor = ColorUtil.packColor(1.0F, 1.0F, 1.0F, alpha);
+        int glowColor = ColorUtil.packColor(1.0F, 1.0F, 1.0F, glowLife * alpha);
+        Identifier baseTexture = pink ? TEXTURE_PINK : TEXTURE;
+        Identifier glowTexture = pink ? TEXTURE_PINK_GLOW : TEXTURE_GLOW;
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(baseTexture),
+                (pose, vertices) -> this.model.renderToBuffer(ACCustomParticleRenderer.copyPose(pose), vertices, lightCoords, OverlayTexture.NO_OVERLAY, baseColor));
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(baseTexture),
+                (pose, vertices) -> this.model.renderToBuffer(ACCustomParticleRenderer.copyPose(pose), vertices, 240, OverlayTexture.NO_OVERLAY, baseColor));
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(glowTexture),
+                (pose, vertices) -> this.model.renderToBuffer(ACCustomParticleRenderer.copyPose(pose), vertices, 240, OverlayTexture.NO_OVERLAY, glowColor));
     }
 
     public static class Factory implements ParticleProvider<SimpleParticleType> {
