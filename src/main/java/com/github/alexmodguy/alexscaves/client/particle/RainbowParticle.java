@@ -2,35 +2,31 @@ package com.github.alexmodguy.alexscaves.client.particle;
 
 import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
-import com.github.alexmodguy.alexscaves.client.render.ACRenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.particle.ParticleGroup;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-import java.util.Optional;
+import java.util.ArrayDeque;
 
 import static net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY;
 
-public class RainbowParticle extends Particle {
-    public static final ParticleGroup PARTICLE_GROUP = new ParticleGroup(100);
-    private static final RenderType RAINBOW_RENDER_TYPE = ACRenderTypes.getRainbow(Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/particle/rainbow.png"));
+public class RainbowParticle extends Particle implements ACCustomParticleRenderer {
+    private static final int MAX_RAINBOW_PARTICLES = 100;
+    private static final ArrayDeque<RainbowParticle> ACTIVE_RAINBOWS = new ArrayDeque<>();
+    private static final Identifier RAINBOW_TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/particle/rainbow.png");
     public int rainbowVecCount = 64;
     public int fadeSpeed = 15;
     public int fillSpeed = 40;
@@ -47,6 +43,7 @@ public class RainbowParticle extends Particle {
     private float prevAlphaProgression;
 
     private float prevAlpha;
+    protected float alpha = 1.0F;
 
     public RainbowParticle(ClientLevel world, double x, double y, double z, double xd, double yd, double zd) {
         super(world, x, y, z, 0, 0, 0);
@@ -59,6 +56,11 @@ public class RainbowParticle extends Particle {
         this.lifetime = (int) (fillSpeed + this.totalDistance * 4);
         this.gravity = 0;
         this.setSize(3.0F, 3.0F);
+        ACTIVE_RAINBOWS.removeIf(particle -> !particle.isAlive());
+        while (ACTIVE_RAINBOWS.size() >= MAX_RAINBOW_PARTICLES) {
+            ACTIVE_RAINBOWS.removeFirst().remove();
+        }
+        ACTIVE_RAINBOWS.addLast(this);
     }
 
     protected void rebakeRainbowVecs(double totalDistance) {
@@ -76,42 +78,34 @@ public class RainbowParticle extends Particle {
         return false;
     }
 
-    public void render(VertexConsumer consumer, Camera camera, float partialTick) {
-        MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
-        VertexConsumer vertexconsumer = multibuffersource$buffersource.getBuffer(RAINBOW_RENDER_TYPE);
+    public void submitCustomGeometry(SubmitNodeCollector collector, Camera camera, float partialTick) {
         Vec3 cameraPos = camera.position();
         PoseStack posestack = new PoseStack();
-        posestack.pushPose();
         posestack.translate(origin.x - cameraPos.x, origin.y - cameraPos.y, origin.z - cameraPos.z);
         float f = processAngle((float) angle, partialTick, posestack);
         posestack.mulPose(Axis.YP.rotation(f  - Mth.HALF_PI));
         scaleRainbow(partialTick, posestack);
         int j = getLightCoords(partialTick);
-        int vertIndex = 0;
         float width = getRainbowWidth();
         float alphaLerped = prevAlpha + (alpha - prevAlpha) * partialTick;
         float alphaProgressionLerped = prevAlphaProgression + (alphaProgression - prevAlphaProgression) * partialTick;
-        while (vertIndex < bakedRainbowVecs.length - 1) {
-            posestack.pushPose();
-            float u1 = vertIndex / (float) bakedRainbowVecs.length;
-            float u2 = u1 + 1 / (float) bakedRainbowVecs.length;
-
-            Vec3 draw1 = bakedRainbowVecs[vertIndex];
-            Vec3 draw2 = bakedRainbowVecs[vertIndex + 1];
-            PoseStack.Pose posestack$pose = posestack.last();
-            Matrix4f matrix4f = posestack$pose.pose();
-            Matrix3f matrix3f = posestack$pose.normal();
-            float alpha0 = calcAlphaForVertex(vertIndex, alphaProgressionLerped) * alphaLerped;
-            float alpha1 = calcAlphaForVertex(vertIndex + 1, alphaProgressionLerped) * alphaLerped;
-            vertexconsumer.addVertex(matrix4f, (float) draw1.x, (float) draw1.y, (float) draw1.z + width).setColor(1F, 1F, 1F, alpha0).setUv(u1, 1F).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
-            vertexconsumer.addVertex(matrix4f, (float) draw2.x, (float) draw2.y, (float) draw1.z + width).setColor(1F, 1F, 1F, alpha1).setUv(u2, 1F).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
-            vertexconsumer.addVertex(matrix4f, (float) draw2.x, (float) draw2.y, (float) draw2.z - width).setColor(1F, 1F, 1F, alpha1).setUv(u2, 0).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
-            vertexconsumer.addVertex(matrix4f, (float) draw1.x, (float) draw1.y, (float) draw2.z - width).setColor(1F, 1F, 1F, alpha0).setUv(u1, 0).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
-            vertIndex++;
-            posestack.popPose();
-        }
-        multibuffersource$buffersource.endBatch();
-        posestack.popPose();
+        collector.submitCustomGeometry(posestack, RenderTypes.energySwirl(RAINBOW_TEXTURE, 0.0F, 0.0F), (pose, vertexconsumer) -> {
+            int vertIndex = 0;
+            while (vertIndex < bakedRainbowVecs.length - 1) {
+                float u1 = vertIndex / (float) bakedRainbowVecs.length;
+                float u2 = u1 + 1 / (float) bakedRainbowVecs.length;
+                Vec3 draw1 = bakedRainbowVecs[vertIndex];
+                Vec3 draw2 = bakedRainbowVecs[vertIndex + 1];
+                Matrix4f matrix4f = pose.pose();
+                float alpha0 = calcAlphaForVertex(vertIndex, alphaProgressionLerped) * alphaLerped;
+                float alpha1 = calcAlphaForVertex(vertIndex + 1, alphaProgressionLerped) * alphaLerped;
+                vertexconsumer.addVertex(matrix4f, (float) draw1.x, (float) draw1.y, (float) draw1.z + width).setColor(1F, 1F, 1F, alpha0).setUv(u1, 1F).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
+                vertexconsumer.addVertex(matrix4f, (float) draw2.x, (float) draw2.y, (float) draw1.z + width).setColor(1F, 1F, 1F, alpha1).setUv(u2, 1F).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
+                vertexconsumer.addVertex(matrix4f, (float) draw2.x, (float) draw2.y, (float) draw2.z - width).setColor(1F, 1F, 1F, alpha1).setUv(u2, 0).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
+                vertexconsumer.addVertex(matrix4f, (float) draw1.x, (float) draw1.y, (float) draw2.z - width).setColor(1F, 1F, 1F, alpha0).setUv(u1, 0).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
+                vertIndex++;
+            }
+        });
 
     }
 
@@ -131,12 +125,15 @@ public class RainbowParticle extends Particle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.CUSTOM;
+    public ParticleRenderType getGroup() {
+        return ACCustomParticleGroup.TYPE;
     }
 
     public void tick() {
         super.tick();
+        if (!this.isAlive()) {
+            ACTIVE_RAINBOWS.remove(this);
+        }
         this.prevAlpha = alpha;
         this.prevAlphaProgression = alphaProgression;
         int left = lifetime - age;
@@ -150,8 +147,9 @@ public class RainbowParticle extends Particle {
     }
 
     @Override
-    public Optional<ParticleGroup> getParticleGroup() {
-        return Optional.of(PARTICLE_GROUP);
+    public void remove() {
+        ACTIVE_RAINBOWS.remove(this);
+        super.remove();
     }
 
     @OnlyIn(Dist.CLIENT)
