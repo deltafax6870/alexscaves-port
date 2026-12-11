@@ -39,7 +39,7 @@ class FlytrapBlock extends BushBlock implements BonemealableBlock {
     }
 
     public VoxelShape getShape(BlockState state, BlockGetter getter, BlockPos pos, CollisionContext context) {
-        Vec3 vec3 = state.getOffset(getter, pos);
+        Vec3 vec3 = state.getOffset(pos);
         return SHAPE.move(vec3.x, vec3.y, vec3.z);
     }
 
@@ -63,7 +63,7 @@ class FlytrapBlock extends BushBlock implements BonemealableBlock {
 
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource randomSource) {
         if (state.getValue(OPEN) && randomSource.nextInt(3) == 0) {
-            Vec3 center = Vec3.upFromBottomCenterOf(pos, 1).add(state.getOffset(level, pos));
+            Vec3 center = Vec3.upFromBottomCenterOf(pos, 1).add(state.getOffset(pos));
             level.addParticle(ACParticleRegistry.FLY.get(), center.x, center.y, center.z, center.x, center.y, center.z);
         }
     }
