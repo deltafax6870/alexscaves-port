@@ -1,120 +1,85 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
 import com.github.alexmodguy.alexscaves.AlexsCaves;
-import net.minecraft.util.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.ArmorMaterial;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 
 import java.util.EnumMap;
-import java.util.List;
-import java.util.function.Supplier;
+import java.util.Map;
 
-/**
- * Armor material helper class for NeoForge 1.21.
- * In 1.21, ArmorMaterial is a record and must be registered.
- */
-public class ACArmorMaterial {
-
-    public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, AlexsCaves.MODID);
-
-    protected static final int[] MAX_DAMAGE_ARRAY = new int[]{13, 15, 16, 11};
-
-    private final String name;
+/** Native material data for Alex's Caves equipment on Minecraft 26.1.2. */
+public final class ACArmorMaterial {
+    private final ArmorMaterial material;
+    private final Map<ArmorType, Integer> defense;
     private final int durability;
-    private final int[] damageReduction;
-    private final int enchantability;
-    private final Holder<SoundEvent> sound;
     private final float toughness;
-    private Supplier<Ingredient> ingredient = () -> Ingredient.EMPTY;
-    public float knockbackResistance = 0.0F;
-    private Holder<ArmorMaterial> holder;
+    private final float knockbackResistance;
 
     public ACArmorMaterial(String name, int durability, int[] damageReduction, int enchantability, Holder<SoundEvent> sound, float toughness) {
-        this.name = name;
+        this(name, durability, damageReduction, enchantability, sound, toughness, 0.0F);
+    }
+
+    public ACArmorMaterial(String name, int durability, int[] damageReduction, int enchantability, Holder<SoundEvent> sound, float toughness, float knockbackResistance) {
         this.durability = durability;
-        this.damageReduction = damageReduction;
-        this.enchantability = enchantability;
-        this.sound = sound;
         this.toughness = toughness;
-        this.knockbackResistance = 0;
-        registerMaterial();
+        this.knockbackResistance = knockbackResistance;
+        this.defense = new EnumMap<>(ArmorType.class);
+        this.defense.put(ArmorType.HELMET, damageReduction[0]);
+        this.defense.put(ArmorType.CHESTPLATE, damageReduction[1]);
+        this.defense.put(ArmorType.LEGGINGS, damageReduction[2]);
+        this.defense.put(ArmorType.BOOTS, damageReduction[3]);
+        this.defense.put(ArmorType.BODY, damageReduction[1]);
+
+        TagKey<Item> repairItems = TagKey.create(
+                Registries.ITEM,
+                Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "repairs/" + name)
+        );
+        ResourceKey<EquipmentAsset> asset = ResourceKey.create(
+                EquipmentAssets.ROOT_ID,
+                Identifier.fromNamespaceAndPath(AlexsCaves.MODID, name)
+        );
+        this.material = new ArmorMaterial(
+                durability,
+                Map.copyOf(this.defense),
+                enchantability,
+                sound,
+                toughness,
+                knockbackResistance,
+                repairItems,
+                asset
+        );
     }
 
-    public ACArmorMaterial(String name, int durability, int[] damageReduction, int enchantability, Holder<SoundEvent> sound, float toughness, float knockbackResist) {
-        this.name = name;
-        this.durability = durability;
-        this.damageReduction = damageReduction;
-        this.enchantability = enchantability;
-        this.sound = sound;
-        this.toughness = toughness;
-        this.knockbackResistance = knockbackResist;
-        registerMaterial();
+    public Item.Properties properties(ArmorType type) {
+        return new Item.Properties().humanoidArmor(this.material, type);
     }
 
-    private void registerMaterial() {
-        this.holder = ARMOR_MATERIALS.register(this.name, () -> {
-            EnumMap<ArmorItem.Type, Integer> defenseMap = Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
-                map.put(ArmorItem.Type.BOOTS, this.damageReduction[3]);
-                map.put(ArmorItem.Type.LEGGINGS, this.damageReduction[2]);
-                map.put(ArmorItem.Type.CHESTPLATE, this.damageReduction[1]);
-                map.put(ArmorItem.Type.HELMET, this.damageReduction[0]);
-                map.put(ArmorItem.Type.BODY, this.damageReduction[1]);
-            });
-            return new ArmorMaterial(
-                    defenseMap,
-                    this.enchantability,
-                    this.sound,
-                    this.ingredient,
-                    List.of(new ArmorMaterial.Layer(Identifier.fromNamespaceAndPath(AlexsCaves.MODID, this.name))),
-                    this.toughness,
-                    this.knockbackResistance
-            );
-        });
+    public ArmorMaterial material() {
+        return this.material;
     }
 
-    public int getDurabilityForType(ArmorItem.Type type) {
-        return MAX_DAMAGE_ARRAY[type.ordinal()] * this.durability;
+    public int getDurabilityForType(ArmorType type) {
+        return type.getDurability(this.durability);
     }
 
-    public int getDefenseForType(ArmorItem.Type type) {
-        return this.damageReduction[type.ordinal()];
-    }
-
-    public int getEnchantmentValue() {
-        return this.enchantability;
-    }
-
-    public Holder<SoundEvent> getEquipSound() {
-        return this.sound;
-    }
-
-    public Ingredient getRepairIngredient() {
-        return this.ingredient.get();
-    }
-
-    public void setRepairMaterial(Ingredient ingredient) {
-        this.ingredient = () -> ingredient;
-    }
-
-    public String getName() {
-        return name;
+    public int getDefenseForType(ArmorType type) {
+        return this.defense.getOrDefault(type, 0);
     }
 
     public float getToughness() {
-        return toughness;
+        return this.toughness;
     }
 
     public float getKnockbackResistance() {
-        return knockbackResistance;
-    }
-
-    public Holder<ArmorMaterial> getHolder() {
-        return holder;
+        return this.knockbackResistance;
     }
 }

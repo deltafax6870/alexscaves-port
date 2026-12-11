@@ -1,13 +1,12 @@
 package com.github.alexmodguy.alexscaves.client.model.layered;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.world.entity.LivingEntity;
 
-public class PrimordialArmorModel extends HumanoidModel {
+public class PrimordialArmorModel extends HumanoidModel<HumanoidRenderState> {
 
     public ModelPart frontFlap;
     public ModelPart backFlap;
@@ -55,16 +54,16 @@ public class PrimordialArmorModel extends HumanoidModel {
         return LayerDefinition.create(meshdefinition, 128, 128);
     }
 
-    public PrimordialArmorModel withAnimations(LivingEntity entity) {
-        float partialTick = Minecraft.getInstance().getTimer().getRealtimeDeltaTicks();
-        float limbSwingAmount = entity.walkAnimation.speed(partialTick);
+    @Override
+    public void setupAnim(HumanoidRenderState state) {
+        super.setupAnim(state);
+        float limbSwingAmount = state.walkAnimationSpeed;
         float minLeg = Math.min(this.rightLeg.xRot, this.leftLeg.xRot);
         float maxLeg = Math.max(this.rightLeg.xRot, this.leftLeg.xRot);
         this.frontFlap.xRot = minLeg - (float) (limbSwingAmount * Math.toRadians(25));
         this.frontFlap.y = 12.0F - limbSwingAmount * 1.2F;
         this.backFlap.xRot = maxLeg + (float) (limbSwingAmount * Math.toRadians(25));
         this.backFlap.y = 12.0F - limbSwingAmount * 1.2F;
-        return this;
     }
 
 }

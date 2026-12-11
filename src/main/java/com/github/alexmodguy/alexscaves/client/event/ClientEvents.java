@@ -1087,6 +1087,9 @@ public class ClientEvents {
 
     @SubscribeEvent
     public void onClientTick(ClientTickEvent.Post event) {
+        if (Minecraft.getInstance().player instanceof Player localPlayer) {
+            DarknessArmorItem.clientTick(localPlayer);
+        }
         Entity cameraEntity = Minecraft.getInstance().cameraEntity;
         float partialTicks = AlexsCaves.PROXY.getPartialTicks();
         // Tick down bubbled effect visual timers

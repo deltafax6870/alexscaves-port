@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "alexscaves:gingerbread_armor_0"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "alexscaves:gingerbread_armor_1"
+      }
+    ]
+  }
+}

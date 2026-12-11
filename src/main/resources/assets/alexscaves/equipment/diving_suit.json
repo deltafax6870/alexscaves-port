@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "alexscaves:diving_suit_0"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "alexscaves:diving_suit_1"
+      }
+    ]
+  }
+}

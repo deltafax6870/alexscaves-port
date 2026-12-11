@@ -1,13 +1,12 @@
 package com.github.alexmodguy.alexscaves.client.model.layered;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.world.entity.LivingEntity;
 
-public class DarknessArmorModel  extends HumanoidModel {
+public class DarknessArmorModel  extends HumanoidModel<HumanoidRenderState> {
 
     public ModelPart rTail1;
     public ModelPart rTail2;
@@ -51,10 +50,11 @@ public class DarknessArmorModel  extends HumanoidModel {
         return LayerDefinition.create(meshdefinition, 128, 128);
     }
 
-    public DarknessArmorModel withAnimations(LivingEntity entity) {
-        float partialTick = Minecraft.getInstance().getTimer().getRealtimeDeltaTicks();
-        float limbSwingAmount = entity.walkAnimation.speed(partialTick);
-        float ageInTicks = entity.tickCount + partialTick;
+    @Override
+    public void setupAnim(HumanoidRenderState state) {
+        super.setupAnim(state);
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
         float stillAmount = 1F - limbSwingAmount;
         float capeWaveIdle = (float) Math.toRadians(Math.sin(ageInTicks * 0.05F) * 10F + 5F) * stillAmount;
         float capeTailWaveIdle = (float) Math.toRadians(Math.sin(ageInTicks * 0.05F - 1F) * 10F) * stillAmount;
@@ -76,6 +76,5 @@ public class DarknessArmorModel  extends HumanoidModel {
         this.lTail2.yRot = horns2Flap;
         this.rTail2.yRot = -horns2Flap;
 
-        return this;
     }
 }

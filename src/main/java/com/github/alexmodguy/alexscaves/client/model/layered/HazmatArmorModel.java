@@ -1,15 +1,13 @@
 package com.github.alexmodguy.alexscaves.client.model.layered;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.decoration.ArmorStand;
 
-public class HazmatArmorModel extends HumanoidModel {
+public class HazmatArmorModel extends HumanoidModel<HumanoidRenderState> {
 
     public ModelPart mask;
     public ModelPart breather1;
@@ -58,15 +56,16 @@ public class HazmatArmorModel extends HumanoidModel {
         return LayerDefinition.create(meshdefinition, 128, 128);
     }
 
-    public HazmatArmorModel withAnimations(LivingEntity entity) {
-        float partialTick = Minecraft.getInstance().getTimer().getRealtimeDeltaTicks();
-        float f = entity.tickCount + partialTick;
+    @Override
+    public void setupAnim(HumanoidRenderState state) {
+        super.setupAnim(state);
+        float f = state.ageInTicks;
         float fromRads = (float) Mth.wrapDegrees(Math.toDegrees(this.head.yRot - this.body.yRot));
 
         this.mask.yRot = (float) (-(Math.toRadians(fromRads)) * 0.3F);
         float breathScale1 = (float) (Math.sin(f * 0.05F) + 1f) * 0.1F + 1F;
         float breathScale2 = (float) (Math.cos(f * 0.05F) + 1f) * 0.25F + 0.75F;
-        if (entity instanceof ArmorStand) {
+        if (state.entityType == net.minecraft.world.entity.EntityType.ARMOR_STAND) {
             breathScale1 = 1.0F;
             breathScale2 = 1.0F;
         }
@@ -76,7 +75,6 @@ public class HazmatArmorModel extends HumanoidModel {
         this.breather2.xScale = breathScale1;
         this.breather2.yScale = breathScale1;
         this.breather2.zScale = breathScale2;
-        return this;
     }
 
 }
