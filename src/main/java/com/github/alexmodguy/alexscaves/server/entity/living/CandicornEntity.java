@@ -248,7 +248,7 @@ public class CandicornEntity extends TamableAnimal implements KeybindUsingMount,
     public void equipSaddle(ItemStack saddle, @Nullable SoundSource soundSource) {
         this.setSaddled(true);
         if (soundSource != null) {
-            this.level().playSound((Player)null, this, SoundEvents.PIG_SADDLE, soundSource, 0.5F, 1.0F);
+            this.level().playSound((Player)null, this, SoundEvents.PIG_SADDLE.value(), soundSource, 0.5F, 1.0F);
         }
     }
 

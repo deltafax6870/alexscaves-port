@@ -229,7 +229,7 @@ public class CommonEvents {
         }
         if (event.getEntity() instanceof Player player && player.getUseItem().is(ACItemRegistry.EXTINCTION_SPEAR.get()) && ExtinctionSpearItem.killGrottoGhostsFor(player, true)) {
             event.setNewDamage(0);
-            player.playSound(SoundEvents.SHIELD_BLOCK);
+            player.playSound(SoundEvents.SHIELD_BLOCK.value());
         }
         if (event.getEntity() instanceof Player player && event.getSource().is(DamageTypes.FALL) && player.getItemBySlot(EquipmentSlot.FEET).is(ACItemRegistry.RAINBOUNCE_BOOTS.get())) {
             player.fallDistance = 0.0F;
