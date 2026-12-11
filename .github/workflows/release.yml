@@ -41,6 +41,14 @@ jobs:
       - name: Build native Citadel dependency
         working-directory: .local/dependencies/Citadel
         run: ./gradlew --no-daemon clean build --console=plain
+      - name: Fetch pinned public JEI API dependency
+        run: |
+          mkdir -p .local/dependencies
+          curl --fail --location --retry 3 \
+            https://www.curseforge.com/api/v1/mods/238222/files/9205181/download \
+            --output .local/dependencies/jei-26.1.2-neoforge-29.47.0.111.jar
+          echo "06365155a29b06199aa2160489349948cb44072d335125e5f0a5003dcb76c386  .local/dependencies/jei-26.1.2-neoforge-29.47.0.111.jar" | sha256sum --check
+          unzip -t .local/dependencies/jei-26.1.2-neoforge-29.47.0.111.jar
       - name: Build native Alex's Caves production project
         run: |
           citadel_jar=$(find .local/dependencies/Citadel/build/libs -maxdepth 1 -name 'citadel-26.1.2-*.jar' ! -name '*-sources.jar' -print -quit)
