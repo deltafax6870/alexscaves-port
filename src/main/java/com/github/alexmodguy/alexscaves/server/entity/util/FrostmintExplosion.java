@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.util.profiling.Profiler;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -240,7 +241,7 @@ public class FrostmintExplosion {
                 BlockState blockstate = this.level.getBlockState(blockpos);
                 if (!blockstate.isAir()) {
                     BlockPos blockpos1 = blockpos.immutable();
-                    this.level.getProfiler().push("explosion_blocks");
+                    Profiler.get().push("explosion_blocks");
                     Level level1 = this.level;
                     if (level1 instanceof ServerLevel) {
                         ServerLevel serverlevel = (ServerLevel) level1;
@@ -259,7 +260,7 @@ public class FrostmintExplosion {
                         dummyExplosion = new Explosion(level, null, this.x, this.y, this.z, this.radius, false, Explosion.BlockInteraction.KEEP);
                     }
                     blockstate.onBlockExploded(level, blockpos, dummyExplosion);
-                    this.level.getProfiler().pop();
+                    Profiler.get().pop();
                 }
             }
 
