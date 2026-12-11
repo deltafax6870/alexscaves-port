@@ -632,7 +632,7 @@ public class TremorzillaEntity extends DinosaurEntity implements KeybindUsingMou
             walkSpeed = 1.5F;
         }
         float f2 = Math.min(f1 * walkSpeed, 1.0F);
-        walkAnimation.update(f2, 0.4F);
+        walkAnimation.update(f2, 0.4F, 1.0F);
     }
 
     @Override

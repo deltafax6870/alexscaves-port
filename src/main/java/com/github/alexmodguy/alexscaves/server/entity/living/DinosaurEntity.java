@@ -236,7 +236,7 @@ public abstract class DinosaurEntity extends TamableAnimal implements IDancesToJ
     }
 
     public void onLayEggTick(BlockPos belowEgg, int time) {
-        this.walkAnimation.update(0.5F, 0.4F);
+        this.walkAnimation.update(0.5F, 0.4F, 1.0F);
         this.level().broadcastEntityEvent(this, (byte) 77);
     }
 
