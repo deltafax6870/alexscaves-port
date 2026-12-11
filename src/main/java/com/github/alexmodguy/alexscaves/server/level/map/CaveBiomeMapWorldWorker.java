@@ -158,7 +158,7 @@ public class CaveBiomeMapWorldWorker {
     }
 
     private static boolean verifyBiomeRespectRegistry(Level level, Biome biome, ResourceKey<Biome> matches) {
-        Optional<Registry<Biome>> biomeRegistry = level.registryAccess().registry(Registries.BIOME);
+        Optional<Registry<Biome>> biomeRegistry = level.registryAccess().lookup(Registries.BIOME);
         if (biomeRegistry.isPresent()) {
             Optional<ResourceKey<Biome>> resourceKey = biomeRegistry.get().getResourceKey(biome);
             return resourceKey.isPresent() && resourceKey.get().equals(matches);
@@ -215,7 +215,7 @@ public class CaveBiomeMapWorldWorker {
     }
 
     private void fillOutMapColors(BlockPos first, CompoundTag tag) {
-        Registry<Biome> registry = serverLevel.registryAccess().registry(Registries.BIOME).orElse(null);
+        Registry<Biome> registry = serverLevel.registryAccess().lookup(Registries.BIOME).orElse(null);
         byte[] arr = new byte[128 * 128];
         Map<Integer, Byte> biomeMap = new HashMap<>();
         ServerChunkCache cache = serverLevel.getChunkSource();
