@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.level.storage;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.living.LuxtructosaurusEntity;
 import com.github.alexmodguy.alexscaves.server.level.map.CaveBiomeMapWorldWorker;
@@ -56,7 +58,7 @@ public class ACWorldData extends SavedData {
             ListTag listtag = nbt.getList("DeepOneReputations", 10);
             for (int i = 0; i < listtag.size(); ++i) {
                 CompoundTag innerTag = listtag.getCompoundOrEmpty(i);
-                data.deepOneReputations.put(innerTag.getUUID("UUID"), innerTag.getIntOr("Reputation", 0));
+                data.deepOneReputations.put(ACNbtUtils.getUUID(innerTag, "UUID"), innerTag.getIntOr("Reputation", 0));
             }
         }
         data.primordialBossDefeatedOnce = nbt.getBooleanOr("PrimordialBossDefeatedOnce", false);
@@ -71,7 +73,7 @@ public class ACWorldData extends SavedData {
             ListTag listTag = new ListTag();
             for (Map.Entry<UUID, Integer> reputations : deepOneReputations.entrySet()) {
                 CompoundTag tag = new CompoundTag();
-                tag.putUUID("UUID", reputations.getKey());
+                ACNbtUtils.putUUID(tag, "UUID", reputations.getKey());
                 tag.putInt("Reputation", reputations.getValue());
                 listTag.add(tag);
             }

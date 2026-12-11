@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.ai.*;
 import com.github.alexmodguy.alexscaves.server.item.ACItemRegistry;
@@ -208,14 +210,14 @@ public class DeepOneKnightEntity extends DeepOneBaseEntity {
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         if (this.lastThrownTrident != null) {
-            compound.putUUID("LastTridentUUID", this.lastThrownTrident);
+            ACNbtUtils.putUUID(compound, "LastTridentUUID", this.lastThrownTrident);
         }
     }
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        if (compound.hasUUID("LastTridentUUID")) {
-            this.lastThrownTrident = compound.getUUID("LastTridentUUID");
+        if (ACNbtUtils.hasUUID(compound, "LastTridentUUID")) {
+            this.lastThrownTrident = ACNbtUtils.getUUID(compound, "LastTridentUUID");
         }
     }
 

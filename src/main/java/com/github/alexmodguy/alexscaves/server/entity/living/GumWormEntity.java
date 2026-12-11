@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ai.*;
@@ -863,7 +865,7 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
             compoundTag.putInt("GobthumperZ", gobthumperPos.getZ());
         }
         if (this.getRidingSegmentUUID() != null) {
-            compoundTag.putUUID("RidingSegmentUUID", this.getRidingSegmentUUID());
+            ACNbtUtils.putUUID(compoundTag, "RidingSegmentUUID", this.getRidingSegmentUUID());
         }
         compoundTag.putBoolean("TempSummon", this.isTempSummon());
     }
@@ -874,8 +876,8 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
         if (compoundTag.contains("GobthumperX") && compoundTag.contains("GobthumperY") && compoundTag.contains("GobthumperZ")) {
             this.setGobthumperPos(new BlockPos(compoundTag.getIntOr("GobthumperX", 0), compoundTag.getIntOr("GobthumperY", 0), compoundTag.getIntOr("GobthumperZ", 0)));
         }
-        if (compoundTag.hasUUID("RidingSegmentUUID")) {
-            this.setRidingSegmentUUID(compoundTag.getUUID("RidingSegmentUUID"));
+        if (ACNbtUtils.hasUUID(compoundTag, "RidingSegmentUUID")) {
+            this.setRidingSegmentUUID(ACNbtUtils.getUUID(compoundTag, "RidingSegmentUUID"));
         }
         this.setTempSummon(compoundTag.getBooleanOr("TempSummon", false));
     }

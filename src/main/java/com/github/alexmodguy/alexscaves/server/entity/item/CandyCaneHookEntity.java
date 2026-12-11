@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.server.enchantment.ACEnchantmentRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityDataRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
@@ -386,7 +388,7 @@ public class CandyCaneHookEntity extends ThrowableProjectile {
         super.readAdditionalSaveData(tag);
         this.setReeling(tag.getBooleanOr("Reeling", false));
         if(tag.contains("HookedEntityUUID")){
-            this.setHookedEntityUUID(tag.getUUID("HookedEntityUUID"));
+            this.setHookedEntityUUID(ACNbtUtils.getUUID(tag, "HookedEntityUUID"));
         }
         this.setOffhand(tag.getBooleanOr("Offhand", false));
     }
@@ -395,7 +397,7 @@ public class CandyCaneHookEntity extends ThrowableProjectile {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Reeling", this.isReeling());
         if(this.getHookedEntityUUID() != null){
-            tag.putUUID("HookedEntityUUID", this.getHookedEntityUUID());
+            ACNbtUtils.putUUID(tag, "HookedEntityUUID", this.getHookedEntityUUID());
         }
         tag.putBoolean("Offhand", this.isOffhand());
     }

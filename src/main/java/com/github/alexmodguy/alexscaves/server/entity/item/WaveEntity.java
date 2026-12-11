@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.living.DeepOneBaseEntity;
@@ -93,8 +95,8 @@ public class WaveEntity extends Entity {
     }
 
     protected void readAdditionalSaveData(CompoundTag tag) {
-        if (tag.hasUUID("Owner")) {
-            this.ownerUUID = tag.getUUID("Owner");
+        if (ACNbtUtils.hasUUID(tag, "Owner")) {
+            this.ownerUUID = ACNbtUtils.getUUID(tag, "Owner");
         }
         if (tag.contains("Lifespan")) {
             this.setLifespan(tag.getIntOr("Lifespan", 0));
@@ -103,7 +105,7 @@ public class WaveEntity extends Entity {
 
     protected void addAdditionalSaveData(CompoundTag compoundTag) {
         if (this.ownerUUID != null) {
-            compoundTag.putUUID("Owner", this.ownerUUID);
+            ACNbtUtils.putUUID(compoundTag, "Owner", this.ownerUUID);
         }
         compoundTag.putInt("Lifespan", this.getLifespan());
     }

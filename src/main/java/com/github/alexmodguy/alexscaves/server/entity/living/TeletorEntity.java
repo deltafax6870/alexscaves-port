@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.item.MagneticWeaponEntity;
 import com.github.alexmodguy.alexscaves.server.misc.ACSoundRegistry;
@@ -125,8 +127,8 @@ public class TeletorEntity extends Monster {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        if (compound.hasUUID("WeaponUUID")) {
-            this.setWeaponUUID(compound.getUUID("WeaponUUID"));
+        if (ACNbtUtils.hasUUID(compound, "WeaponUUID")) {
+            this.setWeaponUUID(ACNbtUtils.getUUID(compound, "WeaponUUID"));
         }
     }
 
@@ -134,7 +136,7 @@ public class TeletorEntity extends Monster {
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         if (this.getWeaponUUID() != null) {
-            compound.putUUID("WeaponUUID", this.getWeaponUUID());
+            ACNbtUtils.putUUID(compound, "WeaponUUID", this.getWeaponUUID());
         }
     }
 

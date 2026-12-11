@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.level.storage.ACWorldData;
 import com.github.alexmodguy.alexscaves.server.message.UpdateItemTagMessage;
@@ -55,10 +57,10 @@ public class CaveMapItem extends Item implements UpdatesStackTags {
                 UUID uuid;
                 if (!tag.contains("MapUUID")) {
                     uuid = UUID.randomUUID();
-                    tag.putUUID("MapUUID", uuid);
+                    ACNbtUtils.putUUID(tag, "MapUUID", uuid);
                     AlexsCaves.sendMSGToAll(new UpdateItemTagMessage(player.getId(), itemstack));
                 } else {
-                    uuid = tag.getUUID("MapUUID");
+                    uuid = ACNbtUtils.getUUID(tag, "MapUUID");
                 }
                 tag.putBoolean("Loading", true);
                 itemstack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
@@ -124,11 +126,11 @@ public class CaveMapItem extends Item implements UpdatesStackTags {
                         CompoundTag tag = getOrCreateCustomTag(stack);
                         if (!tag.contains("MapUUID")) {
                             uuid = UUID.randomUUID();
-                            tag.putUUID("MapUUID", uuid);
+                            ACNbtUtils.putUUID(tag, "MapUUID", uuid);
                             stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
                             AlexsCaves.sendMSGToAll(new UpdateItemTagMessage(entity.getId(), stack));
                         } else {
-                            uuid = tag.getUUID("MapUUID");
+                            uuid = ACNbtUtils.getUUID(tag, "MapUUID");
                         }
                         String currentBiomeName = currentBiome.unwrapKey().isPresent() ? currentBiome.unwrapKey().get().location().toString() : "NULL";
                         String wantedBiomeName = biomeResourceKey == null ? "NULL" : biomeResourceKey.location().toString();

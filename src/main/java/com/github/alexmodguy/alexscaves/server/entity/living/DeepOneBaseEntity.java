@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.block.blockentity.AbyssalAltarBlockEntity;
 import com.github.alexmodguy.alexscaves.server.entity.ai.SemiAquaticPathNavigator;
@@ -365,7 +367,7 @@ public abstract class DeepOneBaseEntity extends PathfinderMob implements IAnimat
         }
         compound.putBoolean("ConchSummoned", this.isSummoned());
         if (summonerUUID != null) {
-            compound.putUUID("ConchUUID", summonerUUID);
+            ACNbtUtils.putUUID(compound, "ConchUUID", summonerUUID);
             compound.putInt("ConchTime", getSummonTime());
         }
     }
@@ -380,7 +382,7 @@ public abstract class DeepOneBaseEntity extends PathfinderMob implements IAnimat
         }
         this.setSummoned(compound.getBooleanOr("ConchSummoned", false));
         if (compound.contains("ConchUUID")) {
-            this.summonerUUID = compound.getUUID("ConchUUID");
+            this.summonerUUID = ACNbtUtils.getUUID(compound, "ConchUUID");
             this.setSummonTime(compound.getIntOr("ConchTime", 0));
         }
     }

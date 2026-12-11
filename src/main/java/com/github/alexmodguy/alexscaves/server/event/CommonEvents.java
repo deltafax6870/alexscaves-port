@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.event;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
 import com.github.alexmodguy.alexscaves.server.block.fluid.ACFluidRegistry;
@@ -178,12 +180,12 @@ public class CommonEvents {
         if (stack.is(ACItemRegistry.HOLOCODER.get()) && event.getTarget() instanceof LivingEntity && !(event.getTarget() instanceof ArmorStand) && event.getTarget().isAlive()) {
             // In 1.21, use DataComponents API instead of NBT tags
             CompoundTag tag = new CompoundTag();
-            tag.putUUID("BoundEntityUUID", event.getTarget().getUUID());
+            ACNbtUtils.putUUID(tag, "BoundEntityUUID", event.getTarget().getUUID());
             // In 1.21, serializeNBT requires RegistryAccess provider
             CompoundTag entityTag = event.getTarget() instanceof Player ? new CompoundTag() : event.getTarget().serializeNBT(event.getLevel().registryAccess());
             entityTag.putString("id", BuiltInRegistries.ENTITY_TYPE.getKey(event.getTarget().getType()).toString());
             if (event.getTarget() instanceof Player) {
-                entityTag.putUUID("UUID", event.getTarget().getUUID());
+                ACNbtUtils.putUUID(entityTag, "UUID", event.getTarget().getUUID());
             }
             tag.put("BoundEntityTag", entityTag);
             ItemStack stackReplacement = new ItemStack(ACItemRegistry.HOLOCODER.get());

@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.block.blockentity;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.misc.ACSoundRegistry;
 import net.minecraft.core.BlockPos;
@@ -64,7 +66,7 @@ public class HologramProjectorBlockEntity extends BlockEntity {
             }
         }
         if (entity.isPlayerRender() && entity.lastPlayerUUID == null) {
-            entity.lastPlayerUUID = entity.entityTag.getUUID("UUID");
+            entity.lastPlayerUUID = ACNbtUtils.getUUID(entity.entityTag, "UUID");
             entity.markUpdated();
         }
         if (entity.isPlayerRender()) {
@@ -95,7 +97,7 @@ public class HologramProjectorBlockEntity extends BlockEntity {
         }
         this.rotation = tag.getFloatOr("Rotation", 0.0F);
         if (tag.contains("LastPlayerUUID")) {
-            this.lastPlayerUUID = tag.getUUID("LastPlayerUUID");
+            this.lastPlayerUUID = ACNbtUtils.getUUID(tag, "LastPlayerUUID");
         }
     }
 
@@ -109,7 +111,7 @@ public class HologramProjectorBlockEntity extends BlockEntity {
         }
         tag.putFloat("Rotation", this.rotation);
         if (lastPlayerUUID != null) {
-            tag.putUUID("LastPlayerUUID", lastPlayerUUID);
+            ACNbtUtils.putUUID(tag, "LastPlayerUUID", lastPlayerUUID);
         }
     }
 
@@ -134,7 +136,7 @@ public class HologramProjectorBlockEntity extends BlockEntity {
         this.entityTag = tag.getCompoundOrEmpty("EntityTag");
         this.rotation = tag.getFloatOr("Rotation", 0.0F);
         if (tag.contains("LastPlayerUUID")) {
-            this.lastPlayerUUID = tag.getUUID("LastPlayerUUID");
+            this.lastPlayerUUID = ACNbtUtils.getUUID(tag, "LastPlayerUUID");
         }
     }
 
@@ -148,7 +150,7 @@ public class HologramProjectorBlockEntity extends BlockEntity {
         }
         compoundtag.putFloat("Rotation", this.rotation);
         if (lastPlayerUUID != null) {
-            compoundtag.putUUID("LastPlayerUUID", lastPlayerUUID);
+            ACNbtUtils.putUUID(compoundtag, "LastPlayerUUID", lastPlayerUUID);
         }
         return compoundtag;
     }

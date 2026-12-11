@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.living.MineGuardianEntity;
 import net.minecraft.nbt.CompoundTag;
@@ -109,15 +111,15 @@ public class MineGuardianAnchorEntity extends Entity {
 
 
     public void readAdditionalSaveData(CompoundTag compound) {
-        if (compound.hasUUID("GuardianUUID")) {
-            this.setGuardianUUID(compound.getUUID("GuardianUUID"));
+        if (ACNbtUtils.hasUUID(compound, "GuardianUUID")) {
+            this.setGuardianUUID(ACNbtUtils.getUUID(compound, "GuardianUUID"));
         }
     }
 
 
     public void addAdditionalSaveData(CompoundTag compound) {
         if (this.getGuardianUUID() != null) {
-            compound.putUUID("GuardianUUID", this.getGuardianUUID());
+            ACNbtUtils.putUUID(compound, "GuardianUUID", this.getGuardianUUID());
         }
     }
 

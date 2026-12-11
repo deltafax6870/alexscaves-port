@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.block.blockentity;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.block.AbyssalAltarBlock;
 import com.github.alexmodguy.alexscaves.server.entity.living.DeepOneBaseEntity;
@@ -233,8 +235,8 @@ public class AbyssalAltarBlockEntity extends BaseContainerBlockEntity implements
         if (compound.contains("PopStack")) {
             this.popStack = ItemStack.parseOptional(registries, compound.getCompoundOrEmpty("PopStack"));
         }
-        if (compound.hasUUID("PlayerUUID")) {
-            placingPlayer = compound.getUUID("PlayerUUID");
+        if (ACNbtUtils.hasUUID(compound, "PlayerUUID")) {
+            placingPlayer = ACNbtUtils.getUUID(compound, "PlayerUUID");
         }
         slideProgress = compound.getFloatOr("SlideAmount", 0.0F);
         prevSlideProgress = compound.getFloatOr("PrevSlideAmount", 0.0F);
@@ -250,7 +252,7 @@ public class AbyssalAltarBlockEntity extends BaseContainerBlockEntity implements
             compound.put("PopStack", this.popStack.saveOptional(registries));
         }
         if (this.placingPlayer != null) {
-            compound.putUUID("PlayerUUID", this.placingPlayer);
+            ACNbtUtils.putUUID(compound, "PlayerUUID", this.placingPlayer);
         }
         compound.putFloat("Angle", itemAngle);
         compound.putFloat("SlideAmount", slideProgress);

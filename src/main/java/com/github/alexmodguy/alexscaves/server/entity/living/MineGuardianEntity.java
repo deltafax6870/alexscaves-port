@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ai.VerticalSwimmingMoveControl;
 import com.github.alexmodguy.alexscaves.server.entity.item.MineGuardianAnchorEntity;
@@ -332,8 +334,8 @@ public class MineGuardianEntity extends Monster {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        if (compound.hasUUID("AnchorUUID")) {
-            this.setAnchorUUID(compound.getUUID("AnchorUUID"));
+        if (ACNbtUtils.hasUUID(compound, "AnchorUUID")) {
+            this.setAnchorUUID(ACNbtUtils.getUUID(compound, "AnchorUUID"));
         }
         this.setMaxChainLength(compound.getIntOr("MaxChainLength", 0));
         this.scanTime = compound.getIntOr("ScanTime", 0);
@@ -343,7 +345,7 @@ public class MineGuardianEntity extends Monster {
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         if (this.getAnchorUUID() != null) {
-            compound.putUUID("AnchorUUID", this.getAnchorUUID());
+            ACNbtUtils.putUUID(compound, "AnchorUUID", this.getAnchorUUID());
         }
         compound.putInt("MaxChainLength", this.getMaxChainLength());
         compound.putBoolean("EyeClosed", this.isEyeClosed());

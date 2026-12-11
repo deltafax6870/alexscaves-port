@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.misc.ACSoundRegistry;
 import com.github.alexmodguy.alexscaves.server.potion.ACEffectRegistry;
@@ -117,8 +119,8 @@ public class BoundroidWinchEntity extends Monster {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        if (compound.hasUUID("HeadUUID")) {
-            this.setHeadUUID(compound.getUUID("HeadUUID"));
+        if (ACNbtUtils.hasUUID(compound, "HeadUUID")) {
+            this.setHeadUUID(ACNbtUtils.getUUID(compound, "HeadUUID"));
         }
     }
 
@@ -126,7 +128,7 @@ public class BoundroidWinchEntity extends Monster {
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         if (this.getHeadUUID() != null) {
-            compound.putUUID("BodyUUID", this.getHeadUUID());
+            ACNbtUtils.putUUID(compound, "BodyUUID", this.getHeadUUID());
         }
     }
 

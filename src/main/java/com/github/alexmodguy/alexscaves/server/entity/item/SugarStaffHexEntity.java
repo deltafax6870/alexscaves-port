@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.living.CaramelCubeEntity;
@@ -110,8 +112,8 @@ public class SugarStaffHexEntity extends Entity {
             this.despawnsIn = compoundTag.getIntOr("DespawnsIn", 0);
         }
         this.setLifespan(compoundTag.getIntOr("Lifespan", 0));
-        if (compoundTag.hasUUID("Owner")) {
-            this.ownerUUID = compoundTag.getUUID("Owner");
+        if (ACNbtUtils.hasUUID(compoundTag, "Owner")) {
+            this.ownerUUID = ACNbtUtils.getUUID(compoundTag, "Owner");
         }
     }
 
@@ -121,7 +123,7 @@ public class SugarStaffHexEntity extends Entity {
         compoundTag.putInt("DespawnsIn", this.despawnsIn);
         compoundTag.putInt("Lifespan", this.getLifespan());
         if (this.ownerUUID != null) {
-            compoundTag.putUUID("Owner", this.ownerUUID);
+            ACNbtUtils.putUUID(compoundTag, "Owner", this.ownerUUID);
         }
     }
 

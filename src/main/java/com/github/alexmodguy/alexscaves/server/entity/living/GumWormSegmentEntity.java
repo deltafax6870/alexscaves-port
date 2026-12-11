@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
@@ -154,27 +156,27 @@ public class GumWormSegmentEntity extends Entity implements ICustomCollisions, K
 
 
     public void readAdditionalSaveData(CompoundTag compound) {
-        if (compound.hasUUID("HeadUUID")) {
-            this.setHeadUUID(compound.getUUID("HeadUUID"));
+        if (ACNbtUtils.hasUUID(compound, "HeadUUID")) {
+            this.setHeadUUID(ACNbtUtils.getUUID(compound, "HeadUUID"));
         }
-        if (compound.hasUUID("FrontUUID")) {
-            this.setFrontEntityUUID(compound.getUUID("FrontUUID"));
+        if (ACNbtUtils.hasUUID(compound, "FrontUUID")) {
+            this.setFrontEntityUUID(ACNbtUtils.getUUID(compound, "FrontUUID"));
         }
-        if (compound.hasUUID("BackUUID")) {
-            this.setBackEntityUUID(compound.getUUID("BackUUID"));
+        if (ACNbtUtils.hasUUID(compound, "BackUUID")) {
+            this.setBackEntityUUID(ACNbtUtils.getUUID(compound, "BackUUID"));
         }
         this.setIndex(compound.getIntOr("Index", 0));
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {
         if (this.getHeadUUID() != null) {
-            compound.putUUID("HeadUUID", this.getHeadUUID());
+            ACNbtUtils.putUUID(compound, "HeadUUID", this.getHeadUUID());
         }
         if (this.getFrontEntityUUID() != null) {
-            compound.putUUID("FrontUUID", this.getFrontEntityUUID());
+            ACNbtUtils.putUUID(compound, "FrontUUID", this.getFrontEntityUUID());
         }
         if (this.getBackEntityUUID() != null) {
-            compound.putUUID("BackUUID", this.getBackEntityUUID());
+            ACNbtUtils.putUUID(compound, "BackUUID", this.getBackEntityUUID());
         }
         compound.putInt("Index", this.getIndex());
     }

@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityDataRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
@@ -239,8 +241,8 @@ public class SpinningPeppermintEntity extends Entity {
             this.despawnsIn = compoundTag.getIntOr("DespawnsIn", 0);
         }
         this.setLifespan(compoundTag.getIntOr("Lifespan", 0));
-        if (compoundTag.hasUUID("Owner")) {
-            this.ownerUUID = compoundTag.getUUID("Owner");
+        if (ACNbtUtils.hasUUID(compoundTag, "Owner")) {
+            this.ownerUUID = ACNbtUtils.getUUID(compoundTag, "Owner");
         }
         if (compoundTag.contains("AroundX") && compoundTag.contains("AroundY") && compoundTag.contains("AroundZ")) {
             this.setSpinAroundPosition(new Vec3(compoundTag.getDoubleOr("AroundX", 0.0D), compoundTag.getDoubleOr("AroundZ", 0.0D), compoundTag.getDoubleOr("AroundZ", 0.0D)));
@@ -256,7 +258,7 @@ public class SpinningPeppermintEntity extends Entity {
         compoundTag.putInt("DespawnsIn", this.despawnsIn);
         compoundTag.putBoolean("Straight", this.isStraight());
         if (this.ownerUUID != null) {
-            compoundTag.putUUID("Owner", this.ownerUUID);
+            ACNbtUtils.putUUID(compoundTag, "Owner", this.ownerUUID);
         }
         Vec3 vec3 = getSpinAroundPosition();
         if (vec3 != null) {

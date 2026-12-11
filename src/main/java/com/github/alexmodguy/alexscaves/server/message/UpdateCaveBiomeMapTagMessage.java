@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.message;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.item.ACItemRegistry;
 import com.github.alexthe666.citadel.server.message.PacketBufferUtils;
@@ -62,7 +64,7 @@ public class UpdateCaveBiomeMapTagMessage implements CustomPacketPayload {
                     ItemStack itemStack = player.getInventory().items.get(i);
                     if(itemStack.is(ACItemRegistry.CAVE_MAP.get()) && itemStack.has(DataComponents.CUSTOM_DATA)){
                         CompoundTag tag = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-                        if(tag.contains("MapUUID") && message.caveBiomeMapUUID.equals(tag.getUUID("MapUUID"))){
+                        if(tag.contains("MapUUID") && message.caveBiomeMapUUID.equals(ACNbtUtils.getUUID(tag, "MapUUID"))){
                             set = itemStack;
                             break;
                         }

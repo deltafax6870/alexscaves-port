@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.util.PossessesCamera;
@@ -160,7 +162,7 @@ public class BeholderEyeEntity extends Entity implements PossessesCamera {
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
         if (tag.contains("UsingPlayerUUID")) {
-            this.setUsingPlayerUUID(tag.getUUID("UsingPlayerUUID"));
+            this.setUsingPlayerUUID(ACNbtUtils.getUUID(tag, "UsingPlayerUUID"));
         }
     }
 
@@ -168,7 +170,7 @@ public class BeholderEyeEntity extends Entity implements PossessesCamera {
     protected void addAdditionalSaveData(CompoundTag tag) {
         UUID uuid1 = getUsingPlayerUUID();
         if (uuid1 != null) {
-            tag.putUUID("UsingPlayerUUID", uuid1);
+            ACNbtUtils.putUUID(tag, "UsingPlayerUUID", uuid1);
         }
     }
 

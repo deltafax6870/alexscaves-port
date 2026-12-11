@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.ai.MobTarget3DGoal;
 import com.github.alexmodguy.alexscaves.server.misc.ACMath;
@@ -243,15 +245,15 @@ public class BoundroidEntity extends Monster {
 
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        if (compound.hasUUID("WinchUUID")) {
-            this.setWinchUUID(compound.getUUID("WinchUUID"));
+        if (ACNbtUtils.hasUUID(compound, "WinchUUID")) {
+            this.setWinchUUID(ACNbtUtils.getUUID(compound, "WinchUUID"));
         }
     }
 
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         if (this.getWinchUUID() != null) {
-            compound.putUUID("WinchUUID", this.getWinchUUID());
+            ACNbtUtils.putUUID(compound, "WinchUUID", this.getWinchUUID());
         }
     }
 

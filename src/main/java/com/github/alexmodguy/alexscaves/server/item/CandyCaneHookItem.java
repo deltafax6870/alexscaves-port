@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.server.entity.item.CandyCaneHookEntity;
 import com.github.alexmodguy.alexscaves.server.entity.living.GumWormSegmentEntity;
 import com.github.alexmodguy.alexscaves.server.misc.ACSoundRegistry;
@@ -78,7 +80,7 @@ public class CandyCaneHookItem extends Item {
             CustomData customData = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
             CompoundTag compoundTag = customData.copyTag();
             if (level instanceof ServerLevel serverLevel && compoundTag.contains("LastLaunchedHookUUID")) {
-                Entity entity = serverLevel.getEntity(compoundTag.getUUID("LastLaunchedHookUUID"));
+                Entity entity = serverLevel.getEntity(ACNbtUtils.getUUID(compoundTag, "LastLaunchedHookUUID"));
                 if (entity instanceof CandyCaneHookEntity candyCaneHook) {
                     return candyCaneHook.isAlive() && candyCaneHook.tickCount > 0;
                 }
@@ -111,7 +113,7 @@ public class CandyCaneHookItem extends Item {
         CustomData customData = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
         CompoundTag compoundtag = customData.copyTag();
         if (compoundtag.contains("LastLaunchedHookUUID")) {
-            return compoundtag.getUUID("LastLaunchedHookUUID");
+            return ACNbtUtils.getUUID(compoundtag, "LastLaunchedHookUUID");
         } else {
             return null;
         }
@@ -123,7 +125,7 @@ public class CandyCaneHookItem extends Item {
         if(uuid == null){
             compoundtag.remove("LastLaunchedHookUUID");
         }else{
-            compoundtag.putUUID("LastLaunchedHookUUID", uuid);
+            ACNbtUtils.putUUID(compoundtag, "LastLaunchedHookUUID", uuid);
         }
         itemStack.set(DataComponents.CUSTOM_DATA, CustomData.of(compoundtag));
     }
@@ -146,7 +148,7 @@ public class CandyCaneHookItem extends Item {
         CustomData customData = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
         CompoundTag compoundtag = customData.copyTag();
         if (level instanceof ServerLevel serverLevel && compoundtag.contains("LastLaunchedHookUUID")) {
-            Entity entity = serverLevel.getEntity(compoundtag.getUUID("LastLaunchedHookUUID"));
+            Entity entity = serverLevel.getEntity(ACNbtUtils.getUUID(compoundtag, "LastLaunchedHookUUID"));
             if (entity instanceof CandyCaneHookEntity candyCaneHook) {
                 return !(candyCaneHook.isAlive() && candyCaneHook.getOwner() != null && candyCaneHook.getOwner().is(player) && (!checkHands || hand == candyCaneHook.getHandLaunchedFrom()));
             }

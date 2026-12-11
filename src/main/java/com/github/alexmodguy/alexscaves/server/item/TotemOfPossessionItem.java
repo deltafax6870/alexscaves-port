@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.enchantment.ACEnchantmentHelper;
 import com.github.alexmodguy.alexscaves.server.enchantment.ACEnchantmentRegistry;
@@ -183,7 +185,7 @@ public class TotemOfPossessionItem extends Item implements UpdatesStackTags {
                                 if (i % 4 == 0 && target.getHealth() > mob.getHealth() && !target.getType().is(ACTagRegistry.RESISTS_TOTEM_OF_POSSESSION) && ACEnchantmentHelper.getEnchantmentLevel(level, ACEnchantmentRegistry.ASTRAL_TRANSFERRING, stack) > 0) {
                                     setPossessed(target, true);
                                     CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-                                    tag.putUUID("BoundEntityUUID", target.getUUID());
+                                    ACNbtUtils.putUUID(tag, "BoundEntityUUID", target.getUUID());
                                     CompoundTag entityTag = target.serializeNBT(level.registryAccess());
                                     entityTag.putString("id", BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString());
                                     tag.put("BoundEntityTag", entityTag);
@@ -240,7 +242,7 @@ public class TotemOfPossessionItem extends Item implements UpdatesStackTags {
 
     public static UUID getBoundEntityUUID(ItemStack stack) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        return tag.contains("BoundEntityUUID") ? tag.getUUID("BoundEntityUUID") : null;
+        return tag.contains("BoundEntityUUID") ? ACNbtUtils.getUUID(tag, "BoundEntityUUID") : null;
     }
 
     private static void updateEntityIdFromServer(ServerLevel level, Player player, ItemStack itemStack) {
@@ -294,7 +296,7 @@ public class TotemOfPossessionItem extends Item implements UpdatesStackTags {
         } else {
             setPossessed(hurtMob, true);
             CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-            tag.putUUID("BoundEntityUUID", hurtMob.getUUID());
+            ACNbtUtils.putUUID(tag, "BoundEntityUUID", hurtMob.getUUID());
             CompoundTag entityTag = hurtMob.serializeNBT(hurtMob.level().registryAccess());
             entityTag.putString("id", BuiltInRegistries.ENTITY_TYPE.getKey(hurtMob.getType()).toString());
             tag.put("BoundEntityTag", entityTag);

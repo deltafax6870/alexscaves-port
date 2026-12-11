@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.ai.NotorFlightGoal;
 import com.github.alexmodguy.alexscaves.server.entity.ai.NotorHologramGoal;
@@ -276,7 +278,7 @@ public class NotorEntity extends PathfinderMob {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("ShowingHologram", this.showingHologram());
         if (this.getHologramUUID() != null) {
-            compound.putUUID("HologramUUID", this.getHologramUUID());
+            ACNbtUtils.putUUID(compound, "HologramUUID", this.getHologramUUID());
         }
         compound.putInt("StopScanningTime", stopScanningFor);
     }
@@ -284,8 +286,8 @@ public class NotorEntity extends PathfinderMob {
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         this.setShowingHologram(compound.getBooleanOr("ShowingHologram", false));
-        if (compound.hasUUID("HologramUUID")) {
-            this.setHologramUUID(compound.getUUID("HologramUUID"));
+        if (ACNbtUtils.hasUUID(compound, "HologramUUID")) {
+            this.setHologramUUID(ACNbtUtils.getUUID(compound, "HologramUUID"));
         }
         stopScanningFor = compound.getIntOr("StopScanningTime", 0);
     }

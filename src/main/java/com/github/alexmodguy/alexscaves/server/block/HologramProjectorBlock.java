@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.mojang.serialization.MapCodec;
 import com.github.alexmodguy.alexscaves.server.block.blockentity.ACBlockEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.block.blockentity.HologramProjectorBlockEntity;
@@ -87,7 +89,7 @@ public class HologramProjectorBlock extends BaseEntityBlock implements SimpleWat
             if (!flag) {
                 entityType = EntityType.PLAYER;
                 CompoundTag playerTag = new CompoundTag();
-                playerTag.putUUID("UUID", player.getUUID());
+                ACNbtUtils.putUUID(playerTag, "UUID", player.getUUID());
                 String s = player.getEncodeId();
                 if (s != null) {
                     playerTag.putString("id", s);

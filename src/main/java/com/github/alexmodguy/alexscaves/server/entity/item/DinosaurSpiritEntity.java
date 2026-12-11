@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.item.ACItemRegistry;
 import com.github.alexmodguy.alexscaves.server.misc.ACDamageTypes;
@@ -195,7 +197,7 @@ public class DinosaurSpiritEntity extends Entity {
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
         if (tag.contains("UsingPlayerUUID")) {
-            this.setPlayerUUID(tag.getUUID("UsingPlayerUUID"));
+            this.setPlayerUUID(ACNbtUtils.getUUID(tag, "UsingPlayerUUID"));
         }
         this.setDinosaurTypeInt(tag.getIntOr("DinosaurType", 0));
     }
@@ -204,7 +206,7 @@ public class DinosaurSpiritEntity extends Entity {
     protected void addAdditionalSaveData(CompoundTag tag) {
         UUID uuid1 = getPlayerUUID();
         if (uuid1 != null) {
-            tag.putUUID("UsingPlayerUUID", uuid1);
+            ACNbtUtils.putUUID(tag, "UsingPlayerUUID", uuid1);
         }
         tag.putInt("DinosaurType", this.getDinosaurTypeInt());
     }

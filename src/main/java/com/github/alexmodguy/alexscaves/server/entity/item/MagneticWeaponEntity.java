@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.server.enchantment.ACEnchantmentRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.entity.living.TeletorEntity;
@@ -392,8 +394,8 @@ public class MagneticWeaponEntity extends Entity {
         if (tag.contains("WeaponStack")) {
             this.setItemStack(ItemStack.parseOptional(this.registryAccess(), tag.getCompoundOrEmpty("WeaponStack")));
         }
-        if (tag.hasUUID("ControllerUUID")) {
-            this.setControllerUUID(tag.getUUID("ControllerUUID"));
+        if (ACNbtUtils.hasUUID(tag, "ControllerUUID")) {
+            this.setControllerUUID(ACNbtUtils.getUUID(tag, "ControllerUUID"));
         }
     }
 
@@ -418,7 +420,7 @@ public class MagneticWeaponEntity extends Entity {
             tag.put("WeaponStack", this.getItemStack().save(this.registryAccess()));
         }
         if (this.getControllerUUID() != null) {
-            tag.putUUID("ControllerUUID", this.getControllerUUID());
+            ACNbtUtils.putUUID(tag, "ControllerUUID", this.getControllerUUID());
         }
     }
 
