@@ -187,8 +187,8 @@ public class DreadbowItem extends ProjectileWeaponItem implements UpdatesStackTa
     }
 
 
-    public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.BOW;
+    public ItemUseAnimation getUseAnimation(ItemStack stack) {
+        return ItemUseAnimation.BOW;
     }
 
     public static float getPowerForTime(Level level, int i, ItemStack itemStack) {

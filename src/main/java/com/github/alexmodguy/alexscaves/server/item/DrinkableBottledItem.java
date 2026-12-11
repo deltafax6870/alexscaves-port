@@ -46,8 +46,8 @@ public class DrinkableBottledItem extends Item {
         return 40;
     }
 
-    public UseAnim getUseAnimation(ItemStack itemStack) {
-        return UseAnim.DRINK;
+    public ItemUseAnimation getUseAnimation(ItemStack itemStack) {
+        return ItemUseAnimation.DRINK;
     }
 
     public SoundEvent getDrinkingSound() {
