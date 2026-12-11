@@ -3,7 +3,7 @@ package com.github.alexmodguy.alexscaves.client.model;
 import com.github.alexthe666.citadel.client.model.AdvancedEntityModel;
 import com.github.alexthe666.citadel.client.model.AdvancedModelBox;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.entity.vehicle.boat.Boat;
 
 public abstract class ACBoatModel extends AdvancedEntityModel<Boat> {
 

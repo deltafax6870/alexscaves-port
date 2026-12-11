@@ -11,7 +11,7 @@ import com.github.alexmodguy.alexscaves.server.potion.DarknessIncarnateEffect;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -20,8 +20,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.*;
@@ -59,7 +59,7 @@ public class DreadbowItem extends ProjectileWeaponItem implements UpdatesStackTa
         CompoundTag tag = getCustomData(itemStackIn);
         if(tag.contains("LastUsedArrowType")) {
             String str = tag.getString("LastUsedArrowType");
-            return BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(str));
+            return BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str));
         }
         return null;
     }

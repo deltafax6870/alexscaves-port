@@ -11,14 +11,14 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
@@ -26,8 +26,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class CorrodentRenderer extends MobRenderer<CorrodentEntity, CorrodentModel> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/corrodent.png");
-    private static final ResourceLocation TEXTURE_EYES = ResourceLocation.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/corrodent_eyes.png");
+    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/corrodent.png");
+    private static final Identifier TEXTURE_EYES = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/corrodent_eyes.png");
     private static final Map<BlockPos, Integer> allDugBlocksOnScreen = new HashMap<>();
 
     public CorrodentRenderer(EntityRendererProvider.Context renderManagerIn) {
@@ -35,7 +35,7 @@ public class CorrodentRenderer extends MobRenderer<CorrodentEntity, CorrodentMod
         this.addLayer(new LayerGlow());
     }
 
-    public ResourceLocation getTextureLocation(CorrodentEntity entity) {
+    public Identifier getTextureLocation(CorrodentEntity entity) {
         return TEXTURE;
     }
 

@@ -6,7 +6,7 @@ package com.github.alexmodguy.alexscaves.client.model;// Made with Blockbench 4.
 import com.github.alexthe666.citadel.client.model.AdvancedModelBox;
 import com.github.alexthe666.citadel.client.model.basic.BasicModelPart;
 import com.google.common.collect.ImmutableList;
-import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.entity.vehicle.boat.Boat;
 
 public class PewenBoatModel extends ACBoatModel {
     private final AdvancedModelBox bottom;

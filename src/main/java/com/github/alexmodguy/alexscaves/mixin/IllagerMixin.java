@@ -1,7 +1,7 @@
 package com.github.alexmodguy.alexscaves.mixin;
 
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.monster.Evoker;
+import net.minecraft.world.entity.monster.illager.Evoker;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;

@@ -3,7 +3,7 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.42-beta'
+    id 'net.neoforged.moddev' version '2.0.140'
 }
 
 version = project.mod_version
@@ -28,15 +28,11 @@ base {
     archivesName = 'alexscaves'
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
     version = project.neo_version
 
-    parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
-    }
 
     runs {
         client {
@@ -66,10 +62,8 @@ neoForge {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
-    // JEI for recipe viewing
-    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
-    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    // Matching JEI runtime supplied locally for offline compile verification.
+    compileOnly fileTree(dir: '.local/dependencies', include: ['jei-26.1.2-*.jar'])
     // Build the upstream Citadel 1.21 branch first; keep its jar local.
     implementation files(providers.gradleProperty('citadelJar').orElse('.local/dependencies/citadel-1.21.1-2.7.1.jar').get())
 }
