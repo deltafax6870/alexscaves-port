@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client;
 
-
 import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.event.ClientEvents;
@@ -169,6 +168,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void commonInit(IEventBus modEventBus) {
         modEventBus.addListener(this::setupParticles);
+        modEventBus.addListener(this::setupParticleGroups);
         modEventBus.addListener(this::registerKeybinds);
         modEventBus.addListener(this::onItemColors);
         modEventBus.addListener(this::onBlockColors);
@@ -364,6 +364,10 @@ public class ClientProxy extends CommonProxy {
         ItemBlockRenderTypes.setRenderLayer(ACFluidRegistry.ACID_FLUID_FLOWING.get(), RenderType.cutoutMipped());
         ItemBlockRenderTypes.setRenderLayer(ACFluidRegistry.PURPLE_SODA_FLUID_SOURCE.get(), RenderType.translucent());
         ItemBlockRenderTypes.setRenderLayer(ACFluidRegistry.PURPLE_SODA_FLUID_FLOWING.get(), RenderType.translucent());
+    }
+
+    public void setupParticleGroups(RegisterParticleGroupsEvent event) {
+        event.register(ACCustomParticleGroup.TYPE, ACCustomParticleGroup::new);
     }
 
     public void setupParticles(RegisterParticleProvidersEvent registry) {

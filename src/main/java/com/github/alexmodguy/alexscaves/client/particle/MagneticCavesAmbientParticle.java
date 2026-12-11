@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
@@ -38,12 +37,7 @@ public class MagneticCavesAmbientParticle extends Particle {
     }
 
     @Override
-    public void render(VertexConsumer p_107261_, Camera p_107262_, float p_107263_) {
-
-    }
-
-    @Override
-    public ParticleRenderType getRenderType() {
+    public ParticleRenderType getGroup() {
         return ParticleRenderType.NO_RENDER;
     }
 

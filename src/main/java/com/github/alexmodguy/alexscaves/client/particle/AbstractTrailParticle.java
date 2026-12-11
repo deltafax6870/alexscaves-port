@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-import com.github.alexmodguy.alexscaves.client.render.ACRenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
@@ -8,7 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -17,7 +16,7 @@ import org.joml.Matrix4f;
 
 import static net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY;
 
-public abstract class AbstractTrailParticle extends Particle {
+public abstract class AbstractTrailParticle extends Particle implements ACCustomParticleRenderer {
 
     protected Vec3[] trailPositions = new Vec3[64];
     private int trailPointer = -1;
@@ -65,50 +64,39 @@ public abstract class AbstractTrailParticle extends Particle {
         this.trailPositions[this.trailPointer] = currentPosition;
     }
 
-    public void render(VertexConsumer consumer, Camera camera, float partialTick) {
-        if (trailPointer > -1) {
-            MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
-            VertexConsumer vertexconsumer = getVetrexConsumer(multibuffersource$buffersource);
+    @Override
+    public void submitCustomGeometry(SubmitNodeCollector collector, Camera camera, float partialTick) {
+        if (trailPointer <= -1) {
+            return;
+        }
 
-            Vec3 cameraPos = camera.position();
-            double x = (float) (Mth.lerp((double) partialTick, this.xo, this.x));
-            double y = (float) (Mth.lerp((double) partialTick, this.yo, this.y));
-            double z = (float) (Mth.lerp((double) partialTick, this.zo, this.z));
-
-            PoseStack posestack = new PoseStack();
-            posestack.pushPose();
-            posestack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
+        Vec3 cameraPos = camera.position();
+        PoseStack poseStack = new PoseStack();
+        poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
+        int lightCoords = getLightCoords(partialTick);
+        float zRot = getTrailRot(camera);
+        Vec3 topAngleVec = new Vec3(0, getTrailHeight() / 2F, 0).zRot(zRot);
+        Vec3 bottomAngleVec = new Vec3(0, getTrailHeight() / -2F, 0).zRot(zRot);
+        double x = Mth.lerp((double) partialTick, this.xo, this.x);
+        double y = Mth.lerp((double) partialTick, this.yo, this.y);
+        double z = Mth.lerp((double) partialTick, this.zo, this.z);
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentCullItemTarget(getTrailTexture()), (pose, vertexConsumer) -> {
             int samples = 0;
             Vec3 drawFrom = new Vec3(x, y, z);
-            float zRot = getTrailRot(camera);
-            Vec3 topAngleVec = new Vec3(0, getTrailHeight() / 2F, 0).zRot(zRot);
-            Vec3 bottomAngleVec = new Vec3(0, getTrailHeight() / -2F, 0).zRot(zRot);
-            int j = getLightCoords(partialTick);
+            Matrix4f matrix = pose.pose();
             while (samples < sampleCount()) {
                 Vec3 sample = getTrailPosition(samples * sampleStep(), partialTick);
                 float u1 = samples / (float) sampleCount();
                 float u2 = u1 + 1 / (float) sampleCount();
-
-                Vec3 draw1 = drawFrom;
-                Vec3 draw2 = sample;
-
-                PoseStack.Pose posestack$pose = posestack.last();
-                Matrix4f matrix4f = posestack$pose.pose();
-                Matrix3f matrix3f = posestack$pose.normal();
-                vertexconsumer.addVertex(matrix4f, (float) draw1.x + (float) bottomAngleVec.x, (float) draw1.y + (float) bottomAngleVec.y, (float) draw1.z + (float) bottomAngleVec.z).setColor(trailR, trailG, trailB, trailA).setUv(u1, 1F).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
-                vertexconsumer.addVertex(matrix4f, (float) draw2.x + (float) bottomAngleVec.x, (float) draw2.y + (float) bottomAngleVec.y, (float) draw2.z + (float) bottomAngleVec.z).setColor(trailR, trailG, trailB, trailA).setUv(u2, 1F).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
-                vertexconsumer.addVertex(matrix4f, (float) draw2.x + (float) topAngleVec.x, (float) draw2.y + (float) topAngleVec.y, (float) draw2.z + (float) topAngleVec.z).setColor(trailR, trailG, trailB, trailA).setUv(u2, 0).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
-                vertexconsumer.addVertex(matrix4f, (float) draw1.x + (float) topAngleVec.x, (float) draw1.y + (float) topAngleVec.y, (float) draw1.z + (float) topAngleVec.z).setColor(trailR, trailG, trailB, trailA).setUv(u1, 0).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
+                Vec3 drawTo = sample;
+                vertexConsumer.addVertex(matrix, (float) drawFrom.x + (float) bottomAngleVec.x, (float) drawFrom.y + (float) bottomAngleVec.y, (float) drawFrom.z + (float) bottomAngleVec.z).setColor(trailR, trailG, trailB, trailA).setUv(u1, 1F).setOverlay(NO_OVERLAY).setLight(lightCoords).setNormal(0.0F, 1.0F, 0.0F);
+                vertexConsumer.addVertex(matrix, (float) drawTo.x + (float) bottomAngleVec.x, (float) drawTo.y + (float) bottomAngleVec.y, (float) drawTo.z + (float) bottomAngleVec.z).setColor(trailR, trailG, trailB, trailA).setUv(u2, 1F).setOverlay(NO_OVERLAY).setLight(lightCoords).setNormal(0.0F, 1.0F, 0.0F);
+                vertexConsumer.addVertex(matrix, (float) drawTo.x + (float) topAngleVec.x, (float) drawTo.y + (float) topAngleVec.y, (float) drawTo.z + (float) topAngleVec.z).setColor(trailR, trailG, trailB, trailA).setUv(u2, 0).setOverlay(NO_OVERLAY).setLight(lightCoords).setNormal(0.0F, 1.0F, 0.0F);
+                vertexConsumer.addVertex(matrix, (float) drawFrom.x + (float) topAngleVec.x, (float) drawFrom.y + (float) topAngleVec.y, (float) drawFrom.z + (float) topAngleVec.z).setColor(trailR, trailG, trailB, trailA).setUv(u1, 0).setOverlay(NO_OVERLAY).setLight(lightCoords).setNormal(0.0F, 1.0F, 0.0F);
                 samples++;
-                drawFrom = sample;
+                drawFrom = drawTo;
             }
-            multibuffersource$buffersource.endBatch();
-            posestack.popPose();
-        }
-    }
-
-    protected VertexConsumer getVetrexConsumer(MultiBufferSource.BufferSource multibuffersource$buffersource) {
-        return multibuffersource$buffersource.getBuffer(ACRenderTypes.itemEntityTranslucentCull(getTrailTexture()));
+        });
     }
 
     public float getTrailRot(Camera camera) {
@@ -140,7 +128,7 @@ public abstract class AbstractTrailParticle extends Particle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.CUSTOM;
+    public ParticleRenderType getGroup() {
+        return ACCustomParticleGroup.TYPE;
     }
 }
