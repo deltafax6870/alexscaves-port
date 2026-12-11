@@ -10,7 +10,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -22,6 +21,7 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.entity.PartEntity;
 
 public class TremorzillaPartEntity extends PartEntity<TremorzillaEntity> {
@@ -62,11 +62,6 @@ public class TremorzillaPartEntity extends PartEntity<TremorzillaEntity> {
         }
     }
 
-    public boolean isInvulnerableTo(DamageSource damageSource) {
-        TremorzillaEntity parent = this.getParent();
-        return super.isInvulnerableTo(damageSource) || damageSource.is(ACDamageTypes.ACID) || (damageSource.getEntity() != null && parent != null && parent.isPassengerOfSameVehicle(damageSource.getEntity()));
-    }
-
     @Override
     public boolean save(CompoundTag tag) {
         return false;
@@ -86,14 +81,16 @@ public class TremorzillaPartEntity extends PartEntity<TremorzillaEntity> {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource source, float amount) {
+        return false;
+    }
+
+    @Override
+    public boolean hurtClient(DamageSource source) {
         TremorzillaEntity parent = this.getParent();
-        if(source.is(DamageTypeTags.IS_PROJECTILE)){
-            amount *= 0.35F;
-        }
-        if (!this.isInvulnerableTo(source) && parent != null) {
+        if (!this.isInvulnerableToBase(source) && !source.is(ACDamageTypes.ACID) && parent != null) {
             Entity player = source.getEntity();
-            if (player != null && !parent.isAlliedTo(player) && player.level().isClientSide()) {
+            if (player != null && !parent.isAlliedTo(player) && !parent.isPassengerOfSameVehicle(player) && player.level().isClientSide()) {
                 AlexsCaves.sendMSGToServer(new MultipartEntityMessage(parent.getId(), player.getId(), 1));
             }
         }

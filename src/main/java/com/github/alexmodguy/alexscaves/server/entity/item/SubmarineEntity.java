@@ -30,6 +30,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.fluids.FluidType;
@@ -627,21 +628,21 @@ public class SubmarineEntity extends Entity implements KeybindUsingMount {
         this.resetFallDistance();
     }
 
-    public boolean isInvulnerableTo(DamageSource damageSource) {
-        return super.isInvulnerableTo(damageSource) || damageSource.is(DamageTypes.DROWN) || damageSource.is(DamageTypes.DRY_OUT) || damageSource.is(DamageTypes.CACTUS) || damageSource.is(DamageTypes.HOT_FLOOR) || damageSource.is(DamageTypes.IN_FIRE) || damageSource.is(DamageTypes.ON_FIRE) || damageSource.is(DamageTypes.FALL);
+    private boolean isSubmarineInvulnerableTo(DamageSource damageSource) {
+        return this.isInvulnerableToBase(damageSource) || damageSource.is(DamageTypes.DROWN) || damageSource.is(DamageTypes.DRY_OUT) || damageSource.is(DamageTypes.CACTUS) || damageSource.is(DamageTypes.HOT_FLOOR) || damageSource.is(DamageTypes.IN_FIRE) || damageSource.is(DamageTypes.ON_FIRE) || damageSource.is(DamageTypes.FALL);
     }
 
     @Override
-    public boolean hurt(DamageSource damageSource, float damageValue) {
-        if (this.isInvulnerableTo(damageSource)) {
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float damageValue) {
+        if (this.isSubmarineInvulnerableTo(damageSource)) {
             return false;
         } else {
             damageSustained += damageValue;
             boolean flag = false;
-            this.level().broadcastEntityEvent(this, (byte) 48);
+            serverLevel.broadcastEntityEvent(this, (byte) 48);
             if (damageSustained >= 10) {
                 damageSustained = 0;
-                this.level().broadcastEntityEvent(this, (byte) 47);
+                serverLevel.broadcastEntityEvent(this, (byte) 47);
                 if (this.getDamageLevel() >= 4) {
                     if (!this.isRemoved()) {
                         for (int i = 0; i < 2 + random.nextInt(3); i++) {

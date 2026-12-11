@@ -12,6 +12,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.entity.PartEntity;
@@ -62,18 +63,21 @@ public abstract class ACMultipartEntity<T extends Entity> extends PartEntity<T> 
 
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource source, float amount) {
         Entity parent = this.getParent();
-        if (!this.isInvulnerableTo(source) && parent != null) {
-            Entity attacker = source.getEntity();
-            if (attacker != null && attacker.level().isClientSide()) {
-                // Client-side: send packet to server to handle the attack
-                AlexsCaves.sendMSGToServer(new MultipartEntityMessage(parent.getId(), attacker.getId(), 1));
-                return true;
-            } else if (attacker == null || !attacker.level().isClientSide()) {
-                // Server-side: directly apply damage to parent
-                return parent.hurt(source, amount);
-            }
+        if (this.isInvulnerableToBase(source) || parent == null) {
+            return false;
+        }
+        return parent.hurtServer(serverLevel, source, amount);
+    }
+
+    @Override
+    public boolean hurtClient(DamageSource source) {
+        Entity parent = this.getParent();
+        Entity attacker = source.getEntity();
+        if (!this.isInvulnerableToBase(source) && parent != null && attacker != null && attacker.level().isClientSide()) {
+            AlexsCaves.sendMSGToServer(new MultipartEntityMessage(parent.getId(), attacker.getId(), 1));
+            return true;
         }
         return false;
     }

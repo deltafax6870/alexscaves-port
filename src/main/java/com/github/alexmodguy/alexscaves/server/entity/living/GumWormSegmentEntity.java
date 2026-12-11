@@ -248,20 +248,19 @@ public class GumWormSegmentEntity extends Entity implements ICustomCollisions, K
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource source, float amount) {
         Entity head = this.getHeadEntity();
         if (!this.isInvulnerableTo(source) && head != null) {
-            head.hurt(source, amount);
+            head.hurtServer(serverLevel, source, amount);
         }
         return false;
     }
 
-    @Override
     public boolean isInvulnerableTo(DamageSource damageSource) {
         if(damageSource.getEntity() != null && this.getHeadEntity() instanceof GumWormEntity gumWorm && gumWorm.isRidingPlayer(damageSource.getEntity())){
             return true;
         }
-        return super.isInvulnerableTo(damageSource) || damageSource.is(DamageTypes.IN_WALL) || damageSource.is(DamageTypes.FALL);
+        return this.isInvulnerableToBase(damageSource) || damageSource.is(DamageTypes.IN_WALL) || damageSource.is(DamageTypes.FALL);
     }
 
     @Override
