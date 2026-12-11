@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import com.github.alexmodguy.alexscaves.server.entity.util.ACEntitySpawnUtils;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -337,7 +338,7 @@ public class LuxtructosaurusEntity extends SauropodBaseEntity implements Enemy {
                             ItemStack one = currentStack.copy();
                             one.setCount(1);
                             currentStack.shrink(1);
-                            spawnAtLocation(one);
+                            ACEntitySpawnUtils.spawnAtLocation(this, one);
                         }
                     }
 
@@ -364,8 +365,8 @@ public class LuxtructosaurusEntity extends SauropodBaseEntity implements Enemy {
     }
 
     @Override
-    public ItemEntity spawnAtLocation(ItemStack stack) {
-        ItemEntity itementity = new ItemEntity(this.level(), this.getX(), this.getY() + (double) 1, this.getZ(), stack);
+    public ItemEntity spawnAtLocation(ServerLevel serverLevel, ItemStack stack, float yOffset) {
+        ItemEntity itementity = new ItemEntity(serverLevel, this.getX(), this.getY() + (double) 1 + yOffset, this.getZ(), stack);
         if (itementity != null) {
             Vec3 centerOfMob = this.position().add(3.0F - 6.0F * random.nextFloat(), 4, 3.0F - 6.0F * random.nextFloat());
             Vec3 randomDelta = new Vec3(1.0F - random.nextFloat(), 0, 1.0F - random.nextFloat()).normalize().scale(random.nextFloat() * 0.4F + 0.4F).add(0, 0.2, 0);
@@ -375,7 +376,7 @@ public class LuxtructosaurusEntity extends SauropodBaseEntity implements Enemy {
             itementity.setDefaultPickUpDelay();
             itementity.setUnlimitedLifetime();
         }
-        level().addFreshEntity(itementity);
+        serverLevel.addFreshEntity(itementity);
         return itementity;
     }
 

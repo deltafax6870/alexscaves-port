@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import com.github.alexmodguy.alexscaves.server.entity.util.ACEntitySpawnUtils;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -570,7 +571,7 @@ public class CandicornEntity extends TamableAnimal implements KeybindUsingMount,
                 itemstack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
                 this.level().playSound((Player) null, this, SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 1.0F, 1.0F);
                 this.setSaddled(false);
-                this.spawnAtLocation(Items.SADDLE);
+                ACEntitySpawnUtils.spawnAtLocation(this, Items.SADDLE);
                 return InteractionResult.SUCCESS;
             } else if (isTame() && isOwnedBy(player) && !isFood(itemstack)) {
                 if (player.isShiftKeyDown()) {
@@ -738,7 +739,7 @@ public class CandicornEntity extends TamableAnimal implements KeybindUsingMount,
     protected void dropEquipment() {
         super.dropEquipment();
         if (this.isSaddled()) {
-            this.spawnAtLocation(Items.SADDLE);
+            ACEntitySpawnUtils.spawnAtLocation(this, Items.SADDLE);
         }
     }
 

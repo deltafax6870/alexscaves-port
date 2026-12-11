@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.entity.util.ACEntitySpawnUtils;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -88,11 +89,11 @@ public class AlexsCavesBoatEntity extends Boat implements AlexsCavesBoat {
                         this.kill();
                         if (this.level().getGameRules().getBooleanOr(GameRules.RULE_DOENTITYDROPS, false)) {
                             for (int i = 0; i < 3; ++i) {
-                                this.spawnAtLocation(this.getACBoatType().getPlankSupplier().get());
+                                ACEntitySpawnUtils.spawnAtLocation(this, this.getACBoatType().getPlankSupplier().get());
                             }
 
                             for (int j = 0; j < 2; ++j) {
-                                this.spawnAtLocation(Items.STICK);
+                                ACEntitySpawnUtils.spawnAtLocation(this, Items.STICK);
                             }
                         }
                     }

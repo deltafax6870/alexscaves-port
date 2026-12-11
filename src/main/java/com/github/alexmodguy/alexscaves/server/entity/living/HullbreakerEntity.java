@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import com.github.alexmodguy.alexscaves.server.entity.util.ACEntitySpawnUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.ai.AnimalRandomlySwimGoal;
 import com.github.alexmodguy.alexscaves.server.entity.ai.HullbreakerInspectMobGoal;
@@ -154,8 +155,8 @@ public class HullbreakerEntity extends WaterAnimal implements IAnimatedEntity, K
 
 
     @Override
-    public ItemEntity spawnAtLocation(ItemStack stack) {
-        ItemEntity itementity = new ItemEntity(this.level(), this.getX(), this.getY() + (double)1, this.getZ(), stack);
+    public ItemEntity spawnAtLocation(ServerLevel serverLevel, ItemStack stack, float yOffset) {
+        ItemEntity itementity = new ItemEntity(serverLevel, this.getX(), this.getY() + (double)1 + yOffset, this.getZ(), stack);
         if (itementity != null) {
             if(this.headPart != null){
                 Vec3 yOnlyViewVector = new Vec3(this.getViewVector(1.0F).x, 0, this.getViewVector(1.0F).z);
@@ -166,7 +167,7 @@ public class HullbreakerEntity extends WaterAnimal implements IAnimatedEntity, K
             itementity.setGlowingTag(true);
             itementity.setDefaultPickUpDelay();
         }
-        level().addFreshEntity(itementity);
+        serverLevel.addFreshEntity(itementity);
         return itementity;
     }
 
@@ -181,7 +182,7 @@ public class HullbreakerEntity extends WaterAnimal implements IAnimatedEntity, K
             }
             if(this.getAnimation() == ANIMATION_DIE && this.getAnimationTick() > 10 && this.getAnimationTick() % 7 == 0 && collectedLoot && !deathItems.isEmpty()){
                 ItemStack randomItem = Util.getRandom(deathItems, getRandom());
-                spawnAtLocation(randomItem.copy());
+                ACEntitySpawnUtils.spawnAtLocation(this, randomItem.copy());
                 deathItems.remove(randomItem);
             }
         }

@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.entity.util.ACEntitySpawnUtils;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -89,7 +90,7 @@ public class FallingFrostmintEntity extends FallingBlockEntity {
                 if (!this.onGround()) {
                     if (!this.level().isClientSide() && (this.time > 100 && (blockpos.getY() <= this.level().getMinY() || blockpos.getY() > (this.level().getMaxY() + 1)) || this.time > 600)) {
                         if (this.dropItem && this.level().getGameRules().getBooleanOr(GameRules.RULE_DOENTITYDROPS, false)) {
-                            this.spawnAtLocation(block);
+                            ACEntitySpawnUtils.spawnAtLocation(this, block);
                         }
 
                         this.discard();
@@ -135,7 +136,7 @@ public class FallingFrostmintEntity extends FallingBlockEntity {
                                 if (aboveState.canBeReplaced(new DirectionalPlaceContext(this.level(), abovePos, Direction.DOWN, ItemStack.EMPTY, Direction.UP))) {
                                     this.level().setBlockAndUpdate(abovePos, setAboveState);
                                 } else {
-                                    this.spawnAtLocation(block);
+                                    ACEntitySpawnUtils.spawnAtLocation(this, block);
                                 }
                                 this.discard();
                                 flag5 = true;
@@ -143,13 +144,13 @@ public class FallingFrostmintEntity extends FallingBlockEntity {
                             if (!flag5 && this.dropItem && this.level().getGameRules().getBooleanOr(GameRules.RULE_DOENTITYDROPS, false)) {
                                 this.discard();
                                 this.callOnBrokenAfterFall(block, blockpos);
-                                this.spawnAtLocation(block);
+                                ACEntitySpawnUtils.spawnAtLocation(this, block);
                             }
                         } else {
                             this.discard();
                             if (this.dropItem && this.level().getGameRules().getBooleanOr(GameRules.RULE_DOENTITYDROPS, false)) {
                                 this.callOnBrokenAfterFall(block, blockpos);
-                                this.spawnAtLocation(block);
+                                ACEntitySpawnUtils.spawnAtLocation(this, block);
                             }
                         }
                     } else {

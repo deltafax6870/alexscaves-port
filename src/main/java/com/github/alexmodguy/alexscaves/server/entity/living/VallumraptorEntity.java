@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import com.github.alexmodguy.alexscaves.server.entity.util.ACEntitySpawnUtils;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -601,7 +602,7 @@ public class VallumraptorEntity extends DinosaurEntity implements IAnimatedEntit
         }
         if (this.getAnimation() == ANIMATION_GRAB && this.getAnimationTick() > 15) {
             if (!this.getItemInHand(InteractionHand.MAIN_HAND).isEmpty() && !this.level().isClientSide()) {
-                this.spawnAtLocation(this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
+                ACEntitySpawnUtils.spawnAtLocation(this, this.getItemInHand(InteractionHand.MAIN_HAND), 0.0F);
             }
             this.take(e, 1);
             ItemStack duplicate = e.getItem().copy();

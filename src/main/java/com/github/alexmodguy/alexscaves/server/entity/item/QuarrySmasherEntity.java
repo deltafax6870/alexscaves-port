@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.entity.util.ACEntitySpawnUtils;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -427,10 +428,10 @@ public class QuarrySmasherEntity extends Entity {
                 this.playSound(SoundEvents.ITEM_BREAK);
                 if (!this.isRemoved()) {
                     for (int i = 0; i < 1 + random.nextInt(1); i++) {
-                        this.spawnAtLocation(ACItemRegistry.AZURE_NEODYMIUM_INGOT.get());
+                        ACEntitySpawnUtils.spawnAtLocation(this, ACItemRegistry.AZURE_NEODYMIUM_INGOT.get());
                     }
                     for (int i = 0; i < 1 + random.nextInt(1); i++) {
-                        this.spawnAtLocation(ACItemRegistry.SCARLET_NEODYMIUM_INGOT.get());
+                        ACEntitySpawnUtils.spawnAtLocation(this, ACItemRegistry.SCARLET_NEODYMIUM_INGOT.get());
                     }
                 }
                 this.remove(RemovalReason.KILLED);

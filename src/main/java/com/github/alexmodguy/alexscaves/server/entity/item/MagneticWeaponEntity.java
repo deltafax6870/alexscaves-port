@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.entity.util.ACEntitySpawnUtils;
 import com.github.alexmodguy.alexscaves.server.entity.ACBaseEntity;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityDataRegistry;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -260,7 +261,7 @@ public class MagneticWeaponEntity extends ACBaseEntity {
     private void plopItem(){
         if(!spawnedItem){
             spawnedItem = true;
-            ItemEntity itementity = this.spawnAtLocation(this.getItemStack());
+            ItemEntity itementity = ACEntitySpawnUtils.spawnAtLocation(this, this.getItemStack());
             if (itementity != null) {
                 itementity.setNoPickUpDelay();
             }

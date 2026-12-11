@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.entity.util.ACEntitySpawnUtils;
 
 import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
@@ -72,7 +73,7 @@ public class ExtinctionSpearEntity extends AbstractArrow {
         if ((this.inGround || this.isNoPhysics()) && entity != null) {
             if (!this.isAcceptibleReturnOwner()) {
                 if (!this.level().isClientSide() && this.pickup == AbstractArrow.Pickup.ALLOWED) {
-                    this.spawnAtLocation(this.getDefaultPickupItem(), 0.1F);
+                    ACEntitySpawnUtils.spawnAtLocation(this, this.getDefaultPickupItem(), 0.1F);
                 }
 
                 this.discard();

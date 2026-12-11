@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import com.github.alexmodguy.alexscaves.server.entity.util.ACEntitySpawnUtils;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -365,7 +366,7 @@ public class GumbeeperEntity extends Monster implements PowerableMob, PossessedB
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, damageSource, recentlyHit);
         if (damageSource.getEntity() instanceof CaniacEntity) {
-            this.spawnAtLocation(ACItemRegistry.MUSIC_DISC_TASTY_FRAGMENT.get());
+            ACEntitySpawnUtils.spawnAtLocation(this, ACItemRegistry.MUSIC_DISC_TASTY_FRAGMENT.get());
         }
     }
 

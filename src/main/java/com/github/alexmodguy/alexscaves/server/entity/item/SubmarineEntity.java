@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
+import com.github.alexmodguy.alexscaves.server.entity.util.ACEntitySpawnUtils;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -646,7 +647,7 @@ public class SubmarineEntity extends Entity implements KeybindUsingMount {
                 if (this.getDamageLevel() >= 4) {
                     if (!this.isRemoved()) {
                         for (int i = 0; i < 2 + random.nextInt(3); i++) {
-                            this.spawnAtLocation(Items.COPPER_INGOT);
+                            ACEntitySpawnUtils.spawnAtLocation(this, Items.COPPER_INGOT);
                         }
                     }
                     this.remove(RemovalReason.KILLED);

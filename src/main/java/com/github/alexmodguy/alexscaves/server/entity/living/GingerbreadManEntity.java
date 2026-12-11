@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import com.github.alexmodguy.alexscaves.server.entity.util.ACEntitySpawnUtils;
 import net.minecraft.server.level.ServerLevel;
 import com.github.alexmodguy.alexscaves.server.entity.ACEntityDataRegistry;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
@@ -249,9 +250,9 @@ public class GingerbreadManEntity extends Monster implements IAnimatedEntity, ID
         if(this.isOvenSpawned()){
             if(despawnFromOvenCooldown-- < 0){
                 this.kill();
-                this.spawnAtLocation(this.getItemInHand(InteractionHand.MAIN_HAND));
+                ACEntitySpawnUtils.spawnAtLocation(this, this.getItemInHand(InteractionHand.MAIN_HAND));
                 this.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-                this.spawnAtLocation(this.getItemInHand(InteractionHand.OFF_HAND));
+                ACEntitySpawnUtils.spawnAtLocation(this, this.getItemInHand(InteractionHand.OFF_HAND));
                 this.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
             }
         }
@@ -592,15 +593,15 @@ public class GingerbreadManEntity extends Monster implements IAnimatedEntity, ID
         }
         if(!level().isClientSide()){
             if(!isOvenSpawned() && shouldDropLoot() && random.nextInt(2) == 0 && this.isAlive()){
-                this.spawnAtLocation(new ItemStack(ACItemRegistry.GINGERBREAD_CRUMBS.get()));
+                ACEntitySpawnUtils.spawnAtLocation(this, new ItemStack(ACItemRegistry.GINGERBREAD_CRUMBS.get()));
             }
             if(arm){
                 if(this.isLeftHanded() == left){
-                    this.spawnAtLocation(this.getItemInHand(InteractionHand.MAIN_HAND));
+                    ACEntitySpawnUtils.spawnAtLocation(this, this.getItemInHand(InteractionHand.MAIN_HAND));
                     this.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
                 }
                 if(this.isLeftHanded() != left){
-                    this.spawnAtLocation(this.getItemInHand(InteractionHand.OFF_HAND));
+                    ACEntitySpawnUtils.spawnAtLocation(this, this.getItemInHand(InteractionHand.OFF_HAND));
                     this.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
                 }
             }

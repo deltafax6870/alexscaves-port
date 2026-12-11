@@ -1,5 +1,6 @@
 package com.github.alexmodguy.alexscaves.server.entity.living;
 
+import com.github.alexmodguy.alexscaves.server.entity.util.ACEntitySpawnUtils;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -249,7 +250,7 @@ public class BrainiacEntity extends Monster implements IAnimatedEntity {
     protected void dropEquipment() {
         super.dropEquipment();
         if (this.hasBarrel() && shouldDropBlocks()) {
-            this.spawnAtLocation(new ItemStack(ACBlockRegistry.WASTE_DRUM.get()));
+            ACEntitySpawnUtils.spawnAtLocation(this, new ItemStack(ACBlockRegistry.WASTE_DRUM.get()));
         }
     }
 
