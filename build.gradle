@@ -64,8 +64,8 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 dependencies {
     // Matching JEI runtime supplied locally for offline compile verification.
     compileOnly fileTree(dir: '.local/dependencies', include: ['jei-26.1.2-*.jar'])
-    // Build the upstream Citadel 1.21 branch first; keep its jar local.
-    implementation files(providers.gradleProperty('citadelJar').orElse('.local/dependencies/citadel-1.21.1-2.7.1.jar').get())
+    // Compile against the source-built native Citadel artifact.
+    implementation files(providers.gradleProperty('citadelJar').orElse('.local/dependencies/citadel-26.1.2-2.7.1-port26.1.2-SNAPSHOT.jar').get())
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -93,6 +93,7 @@ neoForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.compilerArgs.addAll(['-Xmaxerrs', '1000'])
 }
 
 idea {
