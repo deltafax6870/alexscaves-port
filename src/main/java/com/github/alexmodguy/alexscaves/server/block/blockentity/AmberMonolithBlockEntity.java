@@ -198,7 +198,7 @@ public class AmberMonolithBlockEntity extends BlockEntity {
     }
 
     private static boolean isEntitySpawnBlocked(MobSpawnSettings.SpawnerData settings, Level level, BlockPos pos, int range) {
-        if(settings.type.is(ACTagRegistry.AMBER_MONOLITH_SKIPS)){
+        if(settings.type.builtInRegistryHolder().is(ACTagRegistry.AMBER_MONOLITH_SKIPS)){
             return true;
         }
         if(settings.type == ACEntityRegistry.ATLATITAN.get()){
