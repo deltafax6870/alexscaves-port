@@ -1,9 +1,5 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
-
-
-
-
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.LevelReader;
@@ -84,7 +80,7 @@ public class HologramProjectorBlock extends BaseEntityBlock implements SimpleWat
                 CompoundTag tag = customData.copyTag();
                 if (tag.contains("BoundEntityTag")) {
                     CompoundTag entity = tag.getCompoundOrEmpty("BoundEntityTag");
-                    Optional<EntityType<?>> optional = EntityType.by(entity);
+                    Optional<EntityType<?>> optional = EntityType.byString(entity.getStringOr("id", ""));
                     if (optional.isPresent()) {
                         entityType = optional.get();
                         entityTag = entity;

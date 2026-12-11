@@ -397,7 +397,7 @@ public class MagneticWeaponEntity extends Entity {
     }
     private void readLegacyCompoundData(CompoundTag tag) {
         if (tag.contains("WeaponStack")) {
-            this.setItemStack(ItemStack.parseOptional(this.registryAccess(), tag.getCompoundOrEmpty("WeaponStack")));
+            this.setItemStack(ACNbtUtils.readItemStack(tag, "WeaponStack", this.registryAccess()));
         }
         if (ACNbtUtils.hasUUID(tag, "ControllerUUID")) {
             this.setControllerUUID(ACNbtUtils.getUUID(tag, "ControllerUUID"));

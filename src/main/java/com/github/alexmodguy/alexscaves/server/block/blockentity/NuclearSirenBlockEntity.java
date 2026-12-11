@@ -1,5 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.block.blockentity;
 
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
@@ -140,8 +143,14 @@ public class NuclearSirenBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    public void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        HolderLookup.Provider registries = input.lookup();
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag, registries);
+    }
+    private void readLegacyCompoundData(CompoundTag tag, HolderLookup.Provider registries) {
+
         this.bombId = tag.getIntOr("BombID", 0);
         if (tag.contains("NearestFurnaceX")) {
             this.nearestMeltdownFurnace = new BlockPos(tag.getIntOr("NearestFurnaceX", 0), tag.getIntOr("NearestFurnaceY", 0), tag.getIntOr("NearestFurnaceZ", 0));
@@ -150,8 +159,15 @@ public class NuclearSirenBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        HolderLookup.Provider registries = this.level != null ? this.level.registryAccess() : net.minecraft.core.RegistryAccess.EMPTY;
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag, registries);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag tag, HolderLookup.Provider registries) {
+
         tag.putInt("BombID", this.bombId);
         if (nearestMeltdownFurnace != null) {
             tag.putInt("NearestFurnaceX", nearestMeltdownFurnace.getX());

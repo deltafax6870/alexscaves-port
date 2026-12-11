@@ -1,7 +1,5 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
-
-
 import net.minecraft.world.InteractionResult;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
@@ -232,7 +230,7 @@ public class TotemOfPossessionItem extends Item implements UpdatesStackTags {
         if (!tag.isEmpty()) {
             Tag entity = tag.get("BoundEntityTag");
             if (entity instanceof CompoundTag) {
-                Optional<EntityType<?>> optional = EntityType.by((CompoundTag) entity);
+                Optional<EntityType<?>> optional = EntityType.byString(((CompoundTag) entity).getStringOr("id", ""));
                 if (optional.isPresent()) {
                     Component untranslated = optional.get().getDescription().copy().withStyle(ChatFormatting.GRAY);
                     tooltip.add(untranslated);

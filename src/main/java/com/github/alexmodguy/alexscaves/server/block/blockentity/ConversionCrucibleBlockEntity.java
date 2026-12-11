@@ -1,5 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.block.blockentity;
 
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import com.github.alexmodguy.alexscaves.server.block.ACBlockRegistry;
@@ -423,13 +426,19 @@ public class ConversionCrucibleBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.loadAdditional(compound, registries);
+    public void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        HolderLookup.Provider registries = input.lookup();
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag, registries);
+    }
+    private void readLegacyCompoundData(CompoundTag compound, HolderLookup.Provider registries) {
+
         if (compound.contains("WantStack")) {
-            this.wantStack = ItemStack.parseOptional(registries, compound.getCompoundOrEmpty("WantStack"));
+            this.wantStack = ACNbtUtils.readItemStack(compound, "WantStack", registries);
         }
         if (compound.contains("DisplayStack")) {
-            this.displayStack = ItemStack.parseOptional(registries, compound.getCompoundOrEmpty("DisplayStack"));
+            this.displayStack = ACNbtUtils.readItemStack(compound, "DisplayStack", registries);
         }
         if (compound.contains("ConvertingToBiome")) {
             convertingToBiome = ResourceKey.create(Registries.BIOME, Identifier.parse(compound.getStringOr("ConvertingToBiome", "")));
@@ -442,8 +451,15 @@ public class ConversionCrucibleBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.saveAdditional(compound, registries);
+    public void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        HolderLookup.Provider registries = this.level != null ? this.level.registryAccess() : net.minecraft.core.RegistryAccess.EMPTY;
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag, registries);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag compound, HolderLookup.Provider registries) {
+
         if (this.wantStack != null && !this.wantStack.isEmpty()) {
             compound.put("WantStack", this.wantStack.saveOptional(registries));
         }

@@ -1,6 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.block.blockentity;
 
-
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.block.AbyssalAltarBlock;
@@ -228,12 +229,18 @@ public class AbyssalAltarBlockEntity extends BaseContainerBlockEntity implements
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.loadAdditional(compound, registries);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        HolderLookup.Provider registries = input.lookup();
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag, registries);
+    }
+    private void readLegacyCompoundData(CompoundTag compound, HolderLookup.Provider registries) {
+
         this.stacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(compound, this.stacks, registries);
+        ContainerHelper.loadAllItems(ACNbtUtils.createInput(compound, registries), this.stacks);
         if (compound.contains("PopStack")) {
-            this.popStack = ItemStack.parseOptional(registries, compound.getCompoundOrEmpty("PopStack"));
+            this.popStack = ACNbtUtils.readItemStack(compound, "PopStack", registries);
         }
         if (ACNbtUtils.hasUUID(compound, "PlayerUUID")) {
             placingPlayer = ACNbtUtils.getUUID(compound, "PlayerUUID");
@@ -245,9 +252,18 @@ public class AbyssalAltarBlockEntity extends BaseContainerBlockEntity implements
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compound, HolderLookup.Provider registries) {
-        super.saveAdditional(compound, registries);
-        ContainerHelper.saveAllItems(compound, this.stacks, registries);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        HolderLookup.Provider registries = this.level != null ? this.level.registryAccess() : net.minecraft.core.RegistryAccess.EMPTY;
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag, registries);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag compound, HolderLookup.Provider registries) {
+
+        var inventoryOutput = ACNbtUtils.createOutput(registries);
+        ContainerHelper.saveAllItems(inventoryOutput, this.stacks);
+        compound.merge(inventoryOutput.buildResult());
         if (this.popStack != null && !this.popStack.isEmpty()) {
             compound.put("PopStack", this.popStack.saveOptional(registries));
         }
@@ -316,7 +332,7 @@ public class AbyssalAltarBlockEntity extends BaseContainerBlockEntity implements
     public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
         if (packet != null && packet.getTag() != null) {
             this.stacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-            ContainerHelper.loadAllItems(packet.getTag(), this.stacks, registries);
+            ContainerHelper.loadAllItems(ACNbtUtils.createInput(packet.getTag(), registries), this.stacks);
             this.itemAngle = packet.getTag().getFloatOr("Angle", 0.0F);
         }
     }

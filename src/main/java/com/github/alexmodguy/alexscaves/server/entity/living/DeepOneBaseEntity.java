@@ -392,7 +392,7 @@ public abstract class DeepOneBaseEntity extends PathfinderMob implements IAnimat
             this.setLastAltarPos(new BlockPos(compound.getIntOr("AltarX", 0), compound.getIntOr("AltarY", 0), compound.getIntOr("AltarZ", 0)));
         }
         if (compound.contains("SwappedWeapon")) {
-            swappedItem = ItemStack.parseOptional(this.registryAccess(), compound.getCompoundOrEmpty("SwappedWeapon"));
+            swappedItem = ACNbtUtils.readItemStack(compound, "SwappedWeapon", this.registryAccess());
         }
         this.setSummoned(compound.getBooleanOr("ConchSummoned", false));
         if (compound.contains("ConchUUID")) {

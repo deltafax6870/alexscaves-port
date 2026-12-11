@@ -1,6 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.block.blockentity;
 
-
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
@@ -265,8 +267,14 @@ public class AmberMonolithBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        HolderLookup.Provider registries = input.lookup();
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag, registries);
+    }
+    private void readLegacyCompoundData(CompoundTag tag, HolderLookup.Provider registries) {
+
         if (tag.contains("EntityType")) {
             String str = tag.getStringOr("EntityType", "");
             this.spawnType = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str));
@@ -277,8 +285,15 @@ public class AmberMonolithBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        HolderLookup.Provider registries = this.level != null ? this.level.registryAccess() : net.minecraft.core.RegistryAccess.EMPTY;
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag, registries);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag tag, HolderLookup.Provider registries) {
+
         if (this.spawnType != null) {
             tag.putString("EntityType", BuiltInRegistries.ENTITY_TYPE.getKey(this.spawnType).toString());
         }

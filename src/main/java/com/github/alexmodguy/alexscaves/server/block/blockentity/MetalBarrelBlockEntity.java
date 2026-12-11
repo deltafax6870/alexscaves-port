@@ -1,5 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.block.blockentity;
 
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import com.github.alexmodguy.alexscaves.server.misc.ACSoundRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -53,25 +56,43 @@ public class MetalBarrelBlockEntity extends RandomizableContainerBlockEntity {
         super(ACBlockEntityRegistry.METAL_BARREL.get(), p_155052_, p_155053_);
     }
 
-    protected void saveAdditional(CompoundTag p_187459_, HolderLookup.Provider registries) {
-        super.saveAdditional(p_187459_, registries);
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        HolderLookup.Provider registries = this.level != null ? this.level.registryAccess() : net.minecraft.core.RegistryAccess.EMPTY;
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag, registries);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag p_187459_, HolderLookup.Provider registries) {
+
         if (this.customName != null) {
             p_187459_.putString("CustomName", Component.Serializer.toJson(this.customName, registries));
         }
-        if (!this.trySaveLootTable(p_187459_)) {
-            ContainerHelper.saveAllItems(p_187459_, this.items, registries);
+        var inventoryOutput = ACNbtUtils.createOutput(registries);
+        if (!this.trySaveLootTable(inventoryOutput)) {
+            ContainerHelper.saveAllItems(inventoryOutput, this.items);
         }
+        p_187459_.merge(inventoryOutput.buildResult());
 
     }
 
-    protected void loadAdditional(CompoundTag p_155055_, HolderLookup.Provider registries) {
-        super.loadAdditional(p_155055_, registries);
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        HolderLookup.Provider registries = input.lookup();
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag, registries);
+    }
+    private void readLegacyCompoundData(CompoundTag p_155055_, HolderLookup.Provider registries) {
+
         if (p_155055_.contains("CustomName", 8)) {
             this.customName = Component.Serializer.fromJson(p_155055_.getStringOr("CustomName", ""), registries);
         }
         this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-        if (!this.tryLoadLootTable(p_155055_)) {
-            ContainerHelper.loadAllItems(p_155055_, this.items, registries);
+        var inventoryInput = ACNbtUtils.createInput(p_155055_, registries);
+        if (!this.tryLoadLootTable(inventoryInput)) {
+            ContainerHelper.loadAllItems(inventoryInput, this.items);
         }
 
     }

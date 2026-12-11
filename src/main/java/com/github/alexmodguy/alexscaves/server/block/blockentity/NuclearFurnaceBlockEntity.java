@@ -1,6 +1,8 @@
 package com.github.alexmodguy.alexscaves.server.block.blockentity;
 
-
+import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.entity.EntitySpawnReason;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
@@ -358,10 +360,16 @@ public class NuclearFurnaceBlockEntity extends BaseContainerBlockEntity implemen
     }
 
     @Override
-    protected void loadAdditional(CompoundTag compoundTag, HolderLookup.Provider registries) {
-        super.loadAdditional(compoundTag, registries);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        HolderLookup.Provider registries = input.lookup();
+        CompoundTag legacyTag = ACNbtUtils.readTag(input);
+        readLegacyCompoundData(legacyTag, registries);
+    }
+    private void readLegacyCompoundData(CompoundTag compoundTag, HolderLookup.Provider registries) {
+
         this.items.clear();
-        ContainerHelper.loadAllItems(compoundTag, this.items, registries);
+        ContainerHelper.loadAllItems(ACNbtUtils.createInput(compoundTag, registries), this.items);
         currentWaste = compoundTag.getIntOr("Waste", 0);
         cookTime = compoundTag.getIntOr("CookTime", 0);
         maxCookTime = compoundTag.getIntOr("MaxCookTime", 0);
@@ -374,9 +382,18 @@ public class NuclearFurnaceBlockEntity extends BaseContainerBlockEntity implemen
     }
 
     @Override
-    protected void saveAdditional(CompoundTag compoundTag, HolderLookup.Provider registries) {
-        super.saveAdditional(compoundTag, registries);
-        ContainerHelper.saveAllItems(compoundTag, this.items, true, registries);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        HolderLookup.Provider registries = this.level != null ? this.level.registryAccess() : net.minecraft.core.RegistryAccess.EMPTY;
+        CompoundTag legacyTag = new CompoundTag();
+        writeLegacyCompoundData(legacyTag, registries);
+        ACNbtUtils.writeTag(output, legacyTag);
+    }
+    private void writeLegacyCompoundData(CompoundTag compoundTag, HolderLookup.Provider registries) {
+
+        var inventoryOutput = ACNbtUtils.createOutput(registries);
+        ContainerHelper.saveAllItems(inventoryOutput, this.items, true);
+        compoundTag.merge(inventoryOutput.buildResult());
         compoundTag.putInt("Waste", currentWaste);
         compoundTag.putInt("CookTime", cookTime);
         compoundTag.putInt("MaxCookTime", maxCookTime);
@@ -386,7 +403,7 @@ public class NuclearFurnaceBlockEntity extends BaseContainerBlockEntity implemen
         this.recipesUsed.forEach((resLoc, count) -> {
             compoundtag.putInt(resLoc.toString(), count);
         });
-        compoundtag.put("RecipesUsed", compoundtag);
+        compoundTag.put("RecipesUsed", compoundtag);
     }
 
     public ClientboundBlockEntityDataPacket getUpdatePacket() {

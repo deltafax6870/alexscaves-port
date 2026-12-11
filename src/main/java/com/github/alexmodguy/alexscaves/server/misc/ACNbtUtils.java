@@ -4,6 +4,11 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.ItemStack;
 import com.mojang.serialization.MapCodec;
 
 import java.util.UUID;
@@ -13,6 +18,14 @@ public final class ACNbtUtils {
     private ACNbtUtils() {
     }
 
+    public static ValueInput createInput(CompoundTag tag, HolderLookup.Provider registries) {
+        return TagValueInput.create(ProblemReporter.DISCARDING, registries, tag);
+    }
+
+    public static TagValueOutput createOutput(HolderLookup.Provider registries) {
+        return TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
+    }
+
     public static CompoundTag readTag(ValueInput input) {
         return input.read(MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
     }
@@ -20,6 +33,12 @@ public final class ACNbtUtils {
     @SuppressWarnings("deprecation")
     public static void writeTag(ValueOutput output, CompoundTag tag) {
         output.store(MapCodec.assumeMapUnsafe(CompoundTag.CODEC), tag);
+    }
+
+    public static ItemStack readItemStack(CompoundTag tag, String key, HolderLookup.Provider registries) {
+        return createInput(tag, registries)
+                .read(key, ItemStack.CODEC)
+                .orElse(ItemStack.EMPTY);
     }
 
     public static UUID getUUID(CompoundTag tag, String key) {
