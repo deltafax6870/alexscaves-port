@@ -2,16 +2,15 @@ package com.github.alexmodguy.alexscaves.client.particle;
 
 import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
-import com.github.alexmodguy.alexscaves.client.render.ACRenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -19,14 +18,13 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 import static net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY;
 
-public class VoidBeingTendrilParticle extends Particle {
+public class VoidBeingTendrilParticle extends Particle implements ACCustomParticleRenderer {
 
     private static final Identifier TENDRIL_TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/particle/void_being_cloud_tendril.png");
 
@@ -103,7 +101,7 @@ public class VoidBeingTendrilParticle extends Particle {
     }
 
 
-    public void render(VertexConsumer vertexConsumer, Camera camera, float partialTick) {
+    public void submitCustomGeometry(SubmitNodeCollector collector, Camera camera, float partialTick) {
         Vec3 cameraPos = camera.position();
         double x = (float) (Mth.lerp((double) partialTick, this.xo, this.x));
         double y = (float) (Mth.lerp((double) partialTick, this.yo, this.y));
@@ -112,38 +110,33 @@ public class VoidBeingTendrilParticle extends Particle {
         Quaternionf quaternion = new Quaternionf(camera.rotation());
         cameraOffset.rotate(quaternion);
         float width = targetId == -1 ? 1.5F : 1.5F + (age / (float) lifetime);
-        MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
-        VertexConsumer vertexconsumer = multibuffersource$buffersource.getBuffer(ACRenderTypes.itemEntityTranslucentCull(TENDRIL_TEXTURE));
         PoseStack posestack = new PoseStack();
-        posestack.pushPose();
         posestack.translate(-cameraPos.x + x + cameraOffset.x, -cameraPos.y + y + cameraOffset.y + 0.2F * (float) Math.sin((age + partialTick + animationOffset) * 0.1F), -cameraPos.z + z + cameraOffset.z);
-        int samples = 1;
-        Vec3 drawFrom = new Vec3(0, 0, 0);
-        Vec3 topAngleVec = new Vec3(0, width, 0);
-        Vec3 bottomAngleVec = new Vec3(0, -width, 0);
         int j = getLightCoords(partialTick);
-        float sampleCount = 20;
-        while (samples <= sampleCount) {
-            float samplesScale = samples / sampleCount;
-            float wiggleAmount = (float) Math.sin(samplesScale * Math.PI);
-            Vec3 drawTo = getTendrilPosition(samplesScale, wiggleAmount, new Vec3(cameraOffset), partialTick);
-            float u1 = (samples - 1) / sampleCount;
-            float u2 = (samples) / sampleCount;
-            float overallAlpha = VoidBeingCloudParticle.getAlphaFromAge(age, lifetime);
-            float startA = Math.min(1F, samples / (sampleCount - 8)) * overallAlpha;
-            float endA = Math.min(1F, (samples + 1) / (sampleCount - 8)) * overallAlpha;
-            PoseStack.Pose posestack$pose = posestack.last();
-            Matrix4f matrix4f = posestack$pose.pose();
-            Matrix3f matrix3f = posestack$pose.normal();
-            vertexconsumer.addVertex(matrix4f, (float) drawFrom.x + (float) bottomAngleVec.x, (float) drawFrom.y + (float) bottomAngleVec.y, (float) drawFrom.z + (float) bottomAngleVec.z).setColor(1F, 1F, 1F, startA).setUv(u1, 1F).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
-            vertexconsumer.addVertex(matrix4f, (float) drawTo.x + (float) bottomAngleVec.x, (float) drawTo.y + (float) bottomAngleVec.y, (float) drawTo.z + (float) bottomAngleVec.z).setColor(1F, 1F, 1F, endA).setUv(u2, 1F).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
-            vertexconsumer.addVertex(matrix4f, (float) drawTo.x + (float) topAngleVec.x, (float) drawTo.y + (float) topAngleVec.y, (float) drawTo.z + (float) topAngleVec.z).setColor(1F, 1F, 1F, endA).setUv(u2, 0).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
-            vertexconsumer.addVertex(matrix4f, (float) drawFrom.x + (float) topAngleVec.x, (float) drawFrom.y + (float) topAngleVec.y, (float) drawFrom.z + (float) topAngleVec.z).setColor(1F, 1F, 1F, startA).setUv(u1, 0).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
-            samples++;
-            drawFrom = drawTo;
-        }
-        multibuffersource$buffersource.endBatch();
-        posestack.popPose();
+        collector.submitCustomGeometry(posestack, RenderTypes.entityTranslucentCullItemTarget(TENDRIL_TEXTURE), (pose, vertexconsumer) -> {
+            int samples = 1;
+            Vec3 drawFrom = Vec3.ZERO;
+            Vec3 topAngleVec = new Vec3(0, width, 0);
+            Vec3 bottomAngleVec = new Vec3(0, -width, 0);
+            float sampleCount = 20;
+            while (samples <= sampleCount) {
+                float samplesScale = samples / sampleCount;
+                float wiggleAmount = (float) Math.sin(samplesScale * Math.PI);
+                Vec3 drawTo = getTendrilPosition(samplesScale, wiggleAmount, new Vec3(cameraOffset), partialTick);
+                float u1 = (samples - 1) / sampleCount;
+                float u2 = samples / sampleCount;
+                float overallAlpha = VoidBeingCloudParticle.getAlphaFromAge(age, lifetime);
+                float startA = Math.min(1F, samples / (sampleCount - 8)) * overallAlpha;
+                float endA = Math.min(1F, (samples + 1) / (sampleCount - 8)) * overallAlpha;
+                Matrix4f matrix4f = pose.pose();
+                vertexconsumer.addVertex(matrix4f, (float) drawFrom.x + (float) bottomAngleVec.x, (float) drawFrom.y + (float) bottomAngleVec.y, (float) drawFrom.z + (float) bottomAngleVec.z).setColor(1F, 1F, 1F, startA).setUv(u1, 1F).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
+                vertexconsumer.addVertex(matrix4f, (float) drawTo.x + (float) bottomAngleVec.x, (float) drawTo.y + (float) bottomAngleVec.y, (float) drawTo.z + (float) bottomAngleVec.z).setColor(1F, 1F, 1F, endA).setUv(u2, 1F).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
+                vertexconsumer.addVertex(matrix4f, (float) drawTo.x + (float) topAngleVec.x, (float) drawTo.y + (float) topAngleVec.y, (float) drawTo.z + (float) topAngleVec.z).setColor(1F, 1F, 1F, endA).setUv(u2, 0).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
+                vertexconsumer.addVertex(matrix4f, (float) drawFrom.x + (float) topAngleVec.x, (float) drawFrom.y + (float) topAngleVec.y, (float) drawFrom.z + (float) topAngleVec.z).setColor(1F, 1F, 1F, startA).setUv(u1, 0).setOverlay(NO_OVERLAY).setLight(j).setNormal(0.0F, 1.0F, 0.0F);
+                samples++;
+                drawFrom = drawTo;
+            }
+        });
     }
 
     private Vec3 getTendrilPosition(float f, float wiggleAmount, Vec3 cameraOffset, float partialTick) {
@@ -159,12 +152,12 @@ public class VoidBeingTendrilParticle extends Particle {
 
     private Quaternionf calcCameraAngle(Camera camera, float sampleScale) {
         float followCameraAmount = sampleScale * sampleScale;
-        return new Quaternionf(camera.rotation()).rotateX(followCameraAmount * -0.017453292F * camera.getXRot()).rotateY(followCameraAmount * 0.017453292F * camera.getYRot());
+        return new Quaternionf(camera.rotation()).rotateX(followCameraAmount * -0.017453292F * camera.xRot()).rotateY(followCameraAmount * 0.017453292F * camera.yRot());
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.CUSTOM;
+    public ParticleRenderType getGroup() {
+        return ACCustomParticleGroup.TYPE;
     }
 
 
