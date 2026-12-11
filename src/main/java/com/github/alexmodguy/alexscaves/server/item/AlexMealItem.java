@@ -10,12 +10,12 @@ import java.util.List;
 
 public class AlexMealItem extends ACBowlFoodItem {
     public AlexMealItem() {
-        super(new Item.Properties().food(ACFoods.ALEX_MEAL).rarity(ACItemRegistry.getRarityRainbow()).stacksTo(1));
+        super(new Item.Properties().food(ACFoods.ALEX_MEAL, ACFoods.consumable(ACFoods.ALEX_MEAL)).rarity(ACItemRegistry.getRarityRainbow()).stacksTo(1));
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
-        tooltip.add(Component.translatable("item.alexscaves.alex_meal.desc").withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
-        super.appendHoverText(stack, context, tooltip, flagIn);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flagIn) {
+        tooltip.accept(Component.translatable("item.alexscaves.alex_meal.desc").withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
+        super.appendHoverText(stack, context, display, tooltip, flagIn);
     }
 }

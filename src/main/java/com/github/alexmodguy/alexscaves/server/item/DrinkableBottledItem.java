@@ -1,10 +1,5 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
-import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 
@@ -22,10 +17,6 @@ public class DrinkableBottledItem extends Item {
 
     public ItemStack finishUsingItem(ItemStack itemStack, Level level, LivingEntity livingEntity) {
         super.finishUsingItem(itemStack, level, livingEntity);
-        if (livingEntity instanceof ServerPlayer serverplayer) {
-            CriteriaTriggers.CONSUME_ITEM.trigger(serverplayer, itemStack);
-            serverplayer.awardStat(Stats.ITEM_USED.get(this));
-        }
 
         if (itemStack.isEmpty()) {
             return new ItemStack(Items.GLASS_BOTTLE);
@@ -48,14 +39,6 @@ public class DrinkableBottledItem extends Item {
 
     public ItemUseAnimation getUseAnimation(ItemStack itemStack) {
         return ItemUseAnimation.DRINK;
-    }
-
-    public SoundEvent getDrinkingSound() {
-        return SoundEvents.GENERIC_DRINK;
-    }
-
-    public SoundEvent getEatingSound() {
-        return SoundEvents.GENERIC_DRINK;
     }
 
     public InteractionResult use(Level level, Player player, InteractionHand hand) {

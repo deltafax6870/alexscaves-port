@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.item;
 
+import net.minecraft.core.component.DataComponents;
+
 import com.github.alexmodguy.alexscaves.server.entity.living.DinosaurEntity;
 import com.github.alexmodguy.alexscaves.server.entity.living.RelicheirusEntity;
 import com.github.alexmodguy.alexscaves.server.entity.living.TremorsaurusEntity;
@@ -25,13 +27,17 @@ public class PrehistoricMixtureItem extends ACBowlFoodItem {
     }
 
     public InteractionResult interactLivingEntity(ItemStack itemStack, Player player, LivingEntity livingEntity, InteractionHand hand) {
-        FoodProperties foodProperties = itemStack.getFoodProperties(livingEntity);
+        FoodProperties foodProperties = itemStack.get(DataComponents.FOOD);
         if (!livingEntity.level().isClientSide() && livingEntity instanceof Mob && canFeedMob(player, (Mob) livingEntity) && foodProperties != null) {
             livingEntity.heal(foodProperties.nutrition());
             if (!(livingEntity instanceof DinosaurEntity dinosaur && dinosaur.onFeedMixture(itemStack, player))) {
-                if (!foodProperties.effects().isEmpty()) {
-                    for (FoodProperties.PossibleEffect possibleEffect : foodProperties.effects()) {
-                        livingEntity.addEffect(possibleEffect.effect());
+                var consumable = itemStack.get(DataComponents.CONSUMABLE);
+                if (consumable != null) {
+                    // Mixtures have always granted their declared status effects when fed to dinosaurs.
+                    for (var effect : consumable.onConsumeEffects()) {
+                        if (effect instanceof net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect status) {
+                            for (MobEffectInstance instance : status.effects()) livingEntity.addEffect(new MobEffectInstance(instance));
+                        }
                     }
                 }
                 if (this == ACItemRegistry.SERENE_SALAD.get()) {
@@ -39,7 +45,7 @@ public class PrehistoricMixtureItem extends ACBowlFoodItem {
                 }
             }
             for (int i = 0; i < 4 + livingEntity.getRandom().nextInt(3); i++) {
-                ((ServerLevel) livingEntity.level()).sendParticles(new ItemParticleOption(ParticleTypes.ITEM, itemStack), livingEntity.getRandomX(0.8F), livingEntity.getRandomY(), livingEntity.getRandomZ(0.8F), 0, 0, 0, 0, 0);
+                ((ServerLevel) livingEntity.level()).sendParticles(new ItemParticleOption(ParticleTypes.ITEM, net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(itemStack)), livingEntity.getRandomX(0.8F), livingEntity.getRandomY(), livingEntity.getRandomZ(0.8F), 0, 0, 0, 0, 0);
             }
             if (!player.isCreative()) {
                 itemStack.shrink(1);

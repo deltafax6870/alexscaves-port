@@ -426,7 +426,7 @@ public class ACBlockRegistry {
 
     private static DeferredHolder<Block, Block> registerBlockAndItemEdible(String name, Supplier<Block> block, FoodProperties foodProperties) {
         DeferredHolder<Block, Block> blockObj = DEF_REG.register(name, block);
-        ACItemRegistry.DEF_REG.register(name, () -> new BlockItemWithSupplier(blockObj, new Item.Properties().food(foodProperties)));
+        ACItemRegistry.DEF_REG.register(name, () -> new BlockItemWithSupplier(blockObj, new Item.Properties().food(foodProperties, ACFoods.consumable(foodProperties))));
         return blockObj;
     }
 
