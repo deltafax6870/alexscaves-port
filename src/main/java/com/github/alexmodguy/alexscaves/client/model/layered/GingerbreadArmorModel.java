@@ -2,12 +2,13 @@ package com.github.alexmodguy.alexscaves.client.model.layered;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.world.entity.LivingEntity;
 
-public class GingerbreadArmorModel extends HumanoidModel {
+public class GingerbreadArmorModel extends HumanoidModel<HumanoidRenderState> {
 
     public GingerbreadArmorModel(ModelPart root) {
         super(root);

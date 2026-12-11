@@ -2,6 +2,7 @@ package com.github.alexmodguy.alexscaves.client.model.layered;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
@@ -9,7 +10,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 
-public class RainbounceArmorModel extends HumanoidModel {
+public class RainbounceArmorModel extends HumanoidModel<HumanoidRenderState> {
 
 
     public RainbounceArmorModel(ModelPart root) {

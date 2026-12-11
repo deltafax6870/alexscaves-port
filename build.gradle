@@ -93,7 +93,7 @@ neoForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.compilerArgs.addAll(['-Xmaxerrs', '3000'])
+    options.compilerArgs.addAll(['-Xmaxerrs', '10000'])
 }
 
 idea {
