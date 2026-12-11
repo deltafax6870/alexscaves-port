@@ -47,7 +47,7 @@ public class RaycatRenderer extends ACMobRenderer<RaycatEntity, RaycatModel> imp
         if (translucent) {
             return net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucentCullItemTarget(resourcelocation);
         } else if (normal) {
-            return sepia ? null : AlexsCaves.CLIENT_CONFIG.radiationGlowEffect.get() ? ACRenderTypes.getRadiationGlow(resourcelocation) : ACRenderTypes.entityTranslucent(resourcelocation);
+            return sepia ? null : AlexsCaves.CLIENT_CONFIG.radiationGlowEffect.get() ? ACRenderTypes.getRadiationGlow(resourcelocation) : RenderTypes.entityTranslucent(resourcelocation);
         } else {
             return outline ? RenderTypes.outline(resourcelocation) : null;
         }

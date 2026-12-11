@@ -24,37 +24,21 @@ import java.util.stream.Collectors;
 @OnlyIn(Dist.CLIENT)
 public class ClientLayerRegistry {
 
-    @SubscribeEvent
-    @OnlyIn(Dist.CLIENT)
-    public static void addLayers(EntityRenderersEvent.AddLayers event) {
-        List<EntityType<? extends LivingEntity>> entityTypes = ImmutableList.copyOf(
-                BuiltInRegistries.ENTITY_TYPE.stream()
-                        .filter(DefaultAttributes::hasSupplier)
-                        .map(entityType -> (EntityType<? extends LivingEntity>) entityType)
-                        .collect(Collectors.toList()));
-        entityTypes.forEach((entityType -> {
-            addLayerIfApplicable(entityType, event);
-        }));
-        for (PlayerSkin.Model modelType : event.getSkins()) {
-            EntityRenderer<? extends Player> renderer = event.getSkin(modelType);
-            if (renderer instanceof LivingEntityRenderer<?, ?> livingRenderer) {
-                livingRenderer.addLayer(new ACPotionEffectLayer(livingRenderer));
-            }
-        }
+    public static void registerStateModifiers(net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent event) {
+        event.registerEntityModifier(new com.google.common.reflect.TypeToken<net.minecraft.client.renderer.entity.LivingEntityRenderer<LivingEntity,net.minecraft.client.renderer.entity.state.LivingEntityRenderState,?>>() {},ACPotionEffectLayer::extractNative);
     }
 
-    @SuppressWarnings("unchecked")
-    private static void addLayerIfApplicable(EntityType<? extends LivingEntity> entityType, EntityRenderersEvent.AddLayers event) {
-        LivingEntityRenderer renderer = null;
-        if (entityType != EntityType.ENDER_DRAGON) {
-            try {
-                renderer = (LivingEntityRenderer) event.getRenderer(entityType);
-            } catch (Exception e) {
-                AlexsCaves.LOGGER.warn("Could not apply radiation glow layer to " + BuiltInRegistries.ENTITY_TYPE.getKey(entityType) + ", has custom renderer that is not LivingEntityRenderer.");
-            }
-            if (renderer != null) {
-                renderer.addLayer(new ACPotionEffectLayer(renderer));
-            }
+    @SubscribeEvent
+    @SuppressWarnings({"rawtypes","unchecked"})
+    public static void addLayers(EntityRenderersEvent.AddLayers event) {
+        for(var entityType:BuiltInRegistries.ENTITY_TYPE){
+            if(entityType!=EntityType.ENDER_DRAGON && DefaultAttributes.hasSupplier(entityType))add(event.getRenderer((EntityType)entityType));
         }
+        for(var model:event.getSkins())add(event.getPlayerRenderer(model));
+    }
+    @SuppressWarnings({"rawtypes","unchecked"})
+    private static void add(EntityRenderer renderer){
+        if(renderer instanceof com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer authored)authored.addLayer(new ACPotionEffectLayer.Authored(authored));
+        else if(renderer instanceof net.minecraft.client.renderer.entity.LivingEntityRenderer nativeRenderer)nativeRenderer.addLayer(new ACPotionEffectLayer(nativeRenderer));
     }
 }

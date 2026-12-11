@@ -186,6 +186,7 @@ public class ClientProxy extends CommonProxy {
     public void clientInit(IEventBus modEventBus) {
         NeoForge.EVENT_BUS.register(new ClientEvents());
         modEventBus.addListener(ClientLayerRegistry::addLayers);
+        modEventBus.addListener(ClientLayerRegistry::registerStateModifiers);
         modEventBus.addListener(this::bakeModels);
         modEventBus.addListener(this::registerShaders);
         EntityRenderers.register(ACEntityRegistry.BOAT.get(), (context) -> {
