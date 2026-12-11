@@ -197,7 +197,7 @@ public class GumbeeperEntity extends Monster implements PowerableMob, PossessedB
                 itemstack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             }
 
-            return InteractionResult.sidedSuccess(this.level().isClientSide());
+            return (this.level().isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
         } else {
             return super.mobInteract(player, hand);
         }

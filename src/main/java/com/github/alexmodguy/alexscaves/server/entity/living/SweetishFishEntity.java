@@ -227,7 +227,7 @@ public class SweetishFishEntity extends WaterAnimal implements Bucketable, HasGu
                     CriteriaTriggers.FILLED_BUCKET.trigger((ServerPlayer) player, itemstack1);
                 }
                 this.discard();
-                return InteractionResult.sidedSuccess(this.level().isClientSide());
+                return (this.level().isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
             }
         }
         return type;
