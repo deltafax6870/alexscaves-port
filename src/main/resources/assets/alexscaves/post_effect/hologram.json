@@ -1,0 +1,105 @@
+{
+  "targets": {
+    "alexscaves:swap": {}
+  },
+  "passes": [
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "citadel:post/blur",
+      "inputs": [
+        {
+          "sampler_name": "Diffuse",
+          "target": "citadel:final"
+        }
+      ],
+      "output": "alexscaves:swap",
+      "uniforms": {
+        "BlurConfig": [
+          {
+            "name": "BlurDir",
+            "type": "vec2",
+            "value": [
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "name": "Radius",
+            "type": "float",
+            "value": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "citadel:post/blur",
+      "inputs": [
+        {
+          "sampler_name": "Diffuse",
+          "target": "alexscaves:swap"
+        }
+      ],
+      "output": "citadel:final",
+      "uniforms": {
+        "BlurConfig": [
+          {
+            "name": "BlurDir",
+            "type": "vec2",
+            "value": [
+              1.0,
+              0.0
+            ]
+          },
+          {
+            "name": "Radius",
+            "type": "float",
+            "value": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "alexscaves:post/hologram",
+      "inputs": [
+        {
+          "sampler_name": "Diffuse",
+          "target": "citadel:final"
+        }
+      ],
+      "output": "alexscaves:swap",
+      "uniforms": {
+        "HologramConfig": [
+          {
+            "name": "Frequency",
+            "type": "vec2",
+            "value": [
+              64.0,
+              64.0
+            ]
+          },
+          {
+            "name": "WobbleAmount",
+            "type": "vec2",
+            "value": [
+              0.001,
+              0.001
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "citadel:post/blit",
+      "inputs": [
+        {
+          "sampler_name": "Diffuse",
+          "target": "alexscaves:swap"
+        }
+      ],
+      "output": "citadel:final"
+    }
+  ]
+}

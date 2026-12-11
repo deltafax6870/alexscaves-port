@@ -550,41 +550,8 @@ public class ClientProxy extends CommonProxy {
         }
     }
 
-    private void registerShaders(final RegisterShadersEvent e) {
-        try {
-            e.registerShader(new ShaderInstance(e.getResourceProvider(),
-                    Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "rendertype_ferrouslime_gel"),
-                    DefaultVertexFormat.NEW_ENTITY), ACInternalShaders::setRenderTypeFerrouslimeGelShader);
-            e.registerShader(new ShaderInstance(e.getResourceProvider(),
-                    Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "rendertype_hologram"),
-                    DefaultVertexFormat.POSITION_COLOR), ACInternalShaders::setRenderTypeHologramShader);
-            e.registerShader(
-                    new ShaderInstance(e.getResourceProvider(),
-                            Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "rendertype_irradiated"),
-                            DefaultVertexFormat.NEW_ENTITY),
-                    ACInternalShaders::setRenderTypeIrradiatedShader);
-            e.registerShader(
-                    new ShaderInstance(e.getResourceProvider(),
-                            Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "rendertype_blue_irradiated"),
-                            DefaultVertexFormat.NEW_ENTITY),
-                    ACInternalShaders::setRenderTypeBlueIrradiatedShader);
-            e.registerShader(new ShaderInstance(e.getResourceProvider(),
-                    Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "rendertype_bubbled"),
-                    DefaultVertexFormat.NEW_ENTITY), ACInternalShaders::setRenderTypeBubbledShader);
-            e.registerShader(new ShaderInstance(e.getResourceProvider(),
-                    Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "rendertype_sepia"),
-                    DefaultVertexFormat.NEW_ENTITY), ACInternalShaders::setRenderTypeSepiaShader);
-            e.registerShader(new ShaderInstance(e.getResourceProvider(),
-                    Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "rendertype_red_ghost"),
-                    DefaultVertexFormat.NEW_ENTITY), ACInternalShaders::setRenderTypeRedGhostShader);
-            e.registerShader(new ShaderInstance(e.getResourceProvider(),
-                    Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "rendertype_purple_witch"),
-                    DefaultVertexFormat.NEW_ENTITY), ACInternalShaders::setRenderTypePurpleWitchShader);
-            AlexsCaves.LOGGER.info("registered internal shaders");
-        } catch (IOException exception) {
-            AlexsCaves.LOGGER.error("could not register internal shaders");
-            exception.printStackTrace();
-        }
+    private void registerShaders(final net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent event) {
+        ACRenderTypes.registerPipelines(event::registerPipeline);
     }
 
     private void registerKeybinds(RegisterKeyMappingsEvent e) {

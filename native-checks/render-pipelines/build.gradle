@@ -1,0 +1,48 @@
+plugins { id 'java-library'; id 'net.neoforged.moddev' }
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+neoForge { version = '26.1.2.122' }
+sourceSets.main.java {
+    setSrcDirs(['../../src/main/java', 'src/main/java'])
+    include 'com/github/alexmodguy/alexscaves/client/render/ACRenderTypes.java'
+    include 'com/github/alexmodguy/alexscaves/client/render/ACInternalShaders.java'
+    include 'portchecks/render/**'
+}
+dependencies {
+    implementation files(providers.gradleProperty('citadelJar').orElse('../../.local/dependencies/citadel-26.1.2-2.7.1-port26.1.2-SNAPSHOT.jar').get())
+}
+tasks.named('processResources') {
+    from('../../src/main/resources') { include 'assets/alexscaves/**'; exclude '**/models/**', '**/blockstates/**', '**/items/**' }
+}
+neoForge {
+    mods { alexscaves_render_checks { sourceSet sourceSets.main } }
+    runs {
+        client {
+            client()
+            gameDirectory = rootProject.layout.projectDirectory.dir('.local/render-probe-client')
+            jvmArguments.addAll(['-Xms256M', '-Xmx2G'])
+            if (providers.gradleProperty('portPostProbe').isPresent()) jvmArguments.add('-Dalexscaves.renderProbe.post=true')
+            if (providers.gradleProperty('portCacheProbe').isPresent()) jvmArguments.add('-Dalexscaves.renderProbe.cache=true')
+            if (providers.gradleProperty('portFixtureRunId').isPresent()) jvmArguments.add('-Dportedmod.fixtureRun=' + providers.gradleProperty('portFixtureRunId').get())
+        }
+    }
+}
+tasks.named('jar') { doFirst { throw new GradleException('A graphics verification fixture cannot produce a production mod JAR.') } }
+tasks.named('runClient') {
+    doFirst {
+        def game = rootProject.file('.local/render-probe-client'); game.mkdirs()
+        new File(game, 'options.txt').text = 'onboardAccessibility:false\npauseOnLostFocus:false\nrenderDistance:2\nsimulationDistance:5\nresourcePacks:[]\nincompatibleResourcePacks:[]\ntutorialStep:none\n'
+        new File(game, 'native-render-checks.passed').delete()
+    }
+    doLast {
+        if (!rootProject.file('.local/render-probe-client/native-render-checks.passed').isFile()) throw new GradleException('Native graphics checks did not finish successfully.')
+    }
+}
+
+tasks.register('benchmarkCache', JavaExec) {
+    dependsOn 'classes'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'portchecks.render.RenderSetupCacheChecks'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+    workingDir = rootProject.file('.local/render-probe-client')
+    systemProperty 'alexscaves.benchmarkOutput', 'render-setup-cache-benchmark-steady.json'
+}

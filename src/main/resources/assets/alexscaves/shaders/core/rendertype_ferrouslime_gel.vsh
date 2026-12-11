@@ -1,7 +1,11 @@
-#version 150
+#version 330
 
-#moj_import <light.glsl>
-#moj_import <fog.glsl>
+#moj_import <minecraft:dynamictransforms.glsl>
+#moj_import <minecraft:projection.glsl>
+#moj_import <minecraft:globals.glsl>
+
+#moj_import <minecraft:light.glsl>
+#moj_import <minecraft:fog.glsl>
 
 in vec3 Position;
 in vec4 Color;
@@ -13,15 +17,8 @@ in vec3 Normal;
 uniform sampler2D Sampler1;
 uniform sampler2D Sampler2;
 
-uniform mat4 ModelViewMat;
-uniform mat4 ProjMat;
-uniform int FogShape;
-
-uniform vec3 Light0_Direction;
-uniform vec3 Light1_Direction;
-uniform float GameTime;
-
-out float vertexDistance;
+out float sphericalVertexDistance;
+out float cylindricalVertexDistance;
 out vec4 vertexColor;
 out vec4 lightMapColor;
 out vec4 overlayColor;
@@ -35,7 +32,8 @@ void main() {
     float zs = -sin(Position.z  + animation);
     vec4 animatedPos = vec4(Position, 1) + vec4(xs * 0.12, abs(ys) * 0.12, zs * 0.12, 0);
     gl_Position = ProjMat * ModelViewMat * animatedPos;
-    vertexDistance = fog_distance((ModelViewMat * animatedPos).xyz, FogShape);
+    sphericalVertexDistance = fog_spherical_distance((ModelViewMat * animatedPos).xyz);
+    cylindricalVertexDistance = fog_cylindrical_distance((ModelViewMat * animatedPos).xyz);
     vertexColor = minecraft_mix_light(Light0_Direction, Light1_Direction, Normal, Color);
     lightMapColor = texelFetch(Sampler2, UV2 / 16, 0);
     overlayColor = texelFetch(Sampler1, UV1, 0);

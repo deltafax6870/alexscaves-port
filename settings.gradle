@@ -11,3 +11,9 @@ plugins {
 }
 
 rootProject.name = 'alexscaves'
+
+// Explicit, non-packaging graphics fixture; the production project always compiles every source.
+if (providers.gradleProperty('portShaderProbe').isPresent()) {
+    include 'renderProbe'
+    project(':renderProbe').projectDir = file('native-checks/render-pipelines')
+}
