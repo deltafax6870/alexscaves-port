@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
+
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import com.github.alexmodguy.alexscaves.client.particle.ACParticleRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+
 import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
@@ -24,7 +26,7 @@ import javax.annotation.Nullable;
 public class NeodymiumPillarBlock extends Block {
     private boolean azure = false;
     public static final BooleanProperty TOP = BooleanProperty.create("top");
-    public static final DirectionProperty FACING = BlockStateProperties.FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     public NeodymiumPillarBlock(boolean azure) {
         super(Properties.of().mapColor(DyeColor.WHITE).requiresCorrectToolForDrops().strength(2F, 6.0F).sound(ACSoundTypes.NEODYMIUM).lightLevel((i) -> 2).emissiveRendering((state, level, pos) -> true));

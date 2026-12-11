@@ -1,5 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.block;
 
+
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import com.mojang.serialization.MapCodec;
 import com.github.alexmodguy.alexscaves.server.block.blockentity.ACBlockEntityRegistry;
 import com.github.alexmodguy.alexscaves.server.block.blockentity.MagnetBlockEntity;
@@ -25,7 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -34,7 +36,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class MagnetBlock extends BaseEntityBlock {
     public static final MapCodec<MagnetBlock> CODEC = MapCodec.unit(() -> new MagnetBlock(false));
-    public static final DirectionProperty FACING = BlockStateProperties.FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     private final boolean azure;
 
