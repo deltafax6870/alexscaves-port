@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
@@ -11,12 +10,12 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
-public class FerrouslimeParticle extends TextureSheetParticle {
+public class FerrouslimeParticle extends ACTextureSheetParticle {
 
     private final int followEntityId;
 
     protected FerrouslimeParticle(ClientLevel world, double x, double y, double z, double followEntityId, SpriteSet spriteSet) {
-        super(world, x, y, z, 0, 0, 0);
+        super(world, x, y, z, 0, 0, 0, spriteSet);
         this.quadSize *= 1.2F + world.getRandom().nextFloat() * 0.5F;
         this.hasPhysics = true;
         this.followEntityId = (int) followEntityId;
@@ -58,8 +57,8 @@ public class FerrouslimeParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
     @OnlyIn(Dist.CLIENT)

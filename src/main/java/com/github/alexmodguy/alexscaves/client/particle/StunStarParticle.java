@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.server.entity.living.SauropodBaseEntity;
@@ -56,7 +55,7 @@ public class StunStarParticle extends AbstractTrailParticle {
         this.zo = z;
     }
 
-    public int getLightColor(float partialTicks) {
+    public int getLightCoords(float partialTicks) {
         return 240;
     }
 

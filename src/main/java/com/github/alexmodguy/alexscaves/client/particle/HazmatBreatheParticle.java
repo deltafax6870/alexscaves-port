@@ -1,20 +1,19 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
 
-public class HazmatBreatheParticle extends TextureSheetParticle {
+public class HazmatBreatheParticle extends ACTextureSheetParticle {
     private final SpriteSet sprites;
 
     private float greenOff = 0;
     private float initialColor = 0;
 
     protected HazmatBreatheParticle(ClientLevel level, double x, double y, double z, double xMotion, double yMotion, double zMotion, SpriteSet sprites, boolean blue) {
-        super(level, x, y, z, xMotion, yMotion, zMotion);
+        super(level, x, y, z, xMotion, yMotion, zMotion, sprites);
         this.friction = 0.96F;
         this.gravity = -0.02F - 0.03F * level.getRandom().nextFloat();
         this.speedUpWhenYMotionIsBlocked = true;
@@ -45,12 +44,12 @@ public class HazmatBreatheParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_LIT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
 
-    public int getLightColor(float partialTicks) {
+    public int getLightCoords(float partialTicks) {
         return 240;
     }
 

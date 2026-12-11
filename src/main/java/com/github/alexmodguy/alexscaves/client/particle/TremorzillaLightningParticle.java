@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.client.render.entity.TremorzillaRenderer;
 import com.github.alexmodguy.alexscaves.server.entity.living.TremorzillaEntity;
@@ -10,7 +9,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
-public class TremorzillaLightningParticle extends TextureSheetParticle {
+public class TremorzillaLightningParticle extends ACTextureSheetParticle {
     private final SpriteSet sprites;
     private final int tremorzillaId;
     private final Vec3 inMouthOffset;
@@ -18,7 +17,7 @@ public class TremorzillaLightningParticle extends TextureSheetParticle {
     private final Vec3 beamPosOffset;
 
     protected TremorzillaLightningParticle(ClientLevel level, double x, double y, double z, int tremorzillaId, SpriteSet sprites) {
-        super(level, x, y, z, 0.0D, 0.0D, 0.0D);
+        super(level, x, y, z, 0.0D, 0.0D, 0.0D, sprites);
         this.friction = 0.96F;
         this.gravity = 0;
         this.speedUpWhenYMotionIsBlocked = true;
@@ -75,13 +74,13 @@ public class TremorzillaLightningParticle extends TextureSheetParticle {
         return Vec3.ZERO;
     }
 
-    public int getLightColor(float partialTicks) {
+    public int getLightCoords(float partialTicks) {
         return 240;
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_LIT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
 

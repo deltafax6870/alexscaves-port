@@ -7,7 +7,7 @@ import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
 
 
-public class SmallExplosionParticle extends TextureSheetParticle {
+public class SmallExplosionParticle extends ACTextureSheetParticle {
 
     private final SpriteSet sprites;
     private boolean hasFadeColor = false;
@@ -15,7 +15,7 @@ public class SmallExplosionParticle extends TextureSheetParticle {
     private float fadeG;
     private float fadeB;
     protected SmallExplosionParticle(ClientLevel world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, SpriteSet sprites, boolean shortLifespan, int color1) {
-        super(world, x, y, z, xSpeed, ySpeed, zSpeed);
+        super(world, x, y, z, xSpeed, ySpeed, zSpeed, sprites);
         this.xd = xSpeed;
         this.yd = ySpeed;
         this.zd = zSpeed;
@@ -60,15 +60,15 @@ public class SmallExplosionParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_LIT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
     public float getQuadSize(float scaleFactor) {
         return super.getQuadSize(scaleFactor);
     }
 
-    public int getLightColor(float partialTicks) {
+    public int getLightCoords(float partialTicks) {
         return 240;
     }
 

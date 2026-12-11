@@ -1,17 +1,16 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
 
-public class CaramelDropParticle extends TextureSheetParticle {
+public class CaramelDropParticle extends ACTextureSheetParticle {
 
     private final SpriteSet sprites;
 
     protected CaramelDropParticle(ClientLevel world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, SpriteSet sprites) {
-        super(world, x, y, z, xSpeed, ySpeed, zSpeed);
+        super(world, x, y, z, xSpeed, ySpeed, zSpeed, sprites);
         this.quadSize = 0.15F + world.getRandom().nextFloat() * 0.05F;
         this.lifetime = 8 + world.getRandom().nextInt(8);
         this.sprites = sprites;
@@ -26,8 +25,8 @@ public class CaramelDropParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.OPAQUE;
     }
 
     public static class Factory implements ParticleProvider<SimpleParticleType> {

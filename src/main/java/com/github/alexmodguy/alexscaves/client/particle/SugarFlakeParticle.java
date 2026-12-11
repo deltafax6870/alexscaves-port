@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
@@ -9,13 +8,13 @@ import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.phys.Vec3;
 
-public class SugarFlakeParticle extends TextureSheetParticle {
+public class SugarFlakeParticle extends ACTextureSheetParticle {
 
     private final float particleRandom;
     private final float maxLife;
     private final  SpriteSet sprites;
     public SugarFlakeParticle(ClientLevel world, double x, double y, double z, SpriteSet sprites) {
-        super(world, x, y, z);
+        super(world, x, y, z, sprites);
         this.sprites = sprites;
         this.maxLife = 50 + random.nextInt(50);
         this.lifetime = (int) maxLife;
@@ -29,8 +28,8 @@ public class SugarFlakeParticle extends TextureSheetParticle {
         this.setSprite(sprites.get(this.lifetime, this.lifetime));
     }
 
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
 
@@ -65,9 +64,7 @@ public class SugarFlakeParticle extends TextureSheetParticle {
         }
     }
 
-    public void render(VertexConsumer consumer, Camera camera, float partialTick) {
-        super.render(consumer, camera, partialTick);
-    }
+
 
 
     public static class Factory implements ParticleProvider<SimpleParticleType> {

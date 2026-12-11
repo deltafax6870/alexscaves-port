@@ -44,7 +44,7 @@ public class ProtonParticle extends MagneticOrbitParticle {
         this.lifetime = 30 + this.random.nextInt(20);
     }
 
-    public int getLightColor(float partialTicks) {
+    public int getLightCoords(float partialTicks) {
         return 240;
     }
 

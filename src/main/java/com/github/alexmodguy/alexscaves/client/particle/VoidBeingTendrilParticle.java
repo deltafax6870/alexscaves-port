@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.render.ACRenderTypes;
@@ -122,7 +121,7 @@ public class VoidBeingTendrilParticle extends Particle {
         Vec3 drawFrom = new Vec3(0, 0, 0);
         Vec3 topAngleVec = new Vec3(0, width, 0);
         Vec3 bottomAngleVec = new Vec3(0, -width, 0);
-        int j = getLightColor(partialTick);
+        int j = getLightCoords(partialTick);
         float sampleCount = 20;
         while (samples <= sampleCount) {
             float samplesScale = samples / sampleCount;

@@ -8,12 +8,12 @@ import net.minecraft.core.particles.SimpleParticleType;
 
 import net.minecraft.world.phys.Vec3;
 
-public class MothDustParticle extends TextureSheetParticle {
+public class MothDustParticle extends ACTextureSheetParticle {
 
     private final SpriteSet sprites;
 
     protected MothDustParticle(ClientLevel world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, SpriteSet sprites) {
-        super(world, x, y, z, xSpeed, ySpeed, zSpeed);
+        super(world, x, y, z, xSpeed, ySpeed, zSpeed, sprites);
         this.setSize(0.5F, 0.5F);
         this.quadSize = 0.1F + world.getRandom().nextFloat() * 0.7F;
         this.lifetime = 20 + world.getRandom().nextInt(20);
@@ -50,8 +50,8 @@ public class MothDustParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
     public float getQuadSize(float scaleFactor) {

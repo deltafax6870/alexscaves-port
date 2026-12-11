@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
@@ -10,14 +9,14 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
-public class AmberMonolithParticle extends TextureSheetParticle {
+public class AmberMonolithParticle extends ACTextureSheetParticle {
     private final SpriteSet sprites;
     private Vec3 target;
 
     private float initialDistance = 0;
 
     public AmberMonolithParticle(ClientLevel level, double x, double y, double z, double toX, double toY, double toZ, SpriteSet spriteSet) {
-        super(level, x, y, z, 0, 0, 0);
+        super(level, x, y, z, 0, 0, 0, spriteSet);
         this.friction = 0.96F;
         this.gravity = 0.1F;
         this.speedUpWhenYMotionIsBlocked = true;
@@ -40,14 +39,14 @@ public class AmberMonolithParticle extends TextureSheetParticle {
 
     }
 
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
-    public int getLightColor(float partialTicks) {
+    public int getLightCoords(float partialTicks) {
         Vec3 to = this.target.subtract(x, y, z);
         float glowBy = (float) (to.length() / this.initialDistance);
-        int i = super.getLightColor(partialTicks);
+        int i = super.getLightCoords(partialTicks);
         int j = i & 255;
         int k = i >> 16 & 255;
         j += (int) (glowBy * 15.0F * 16.0F);

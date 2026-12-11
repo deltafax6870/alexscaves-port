@@ -48,7 +48,7 @@ public class PurpleWitchMagicParticle extends AbstractTrailParticle {
         this.lifetime = 100 + this.random.nextInt(20);
     }
 
-    public int getLightColor(float partialTicks) {
+    public int getLightCoords(float partialTicks) {
         return 240;
     }
 

@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
@@ -8,13 +7,13 @@ import net.minecraft.core.particles.SimpleParticleType;
 
 import net.minecraft.util.Mth;
 
-public class IceCreamDripParticle extends TextureSheetParticle {
+public class IceCreamDripParticle extends ACTextureSheetParticle {
     private final SpriteSet sprites;
     private int onGroundTime;
     private int iceCreamType;
 
     protected IceCreamDripParticle(ClientLevel level, double x, double y, double z, int iceCreamType, SpriteSet sprites) {
-        super(level, x, y, z, 0.0D, 0.0D, 0.0D);
+        super(level, x, y, z, 0.0D, 0.0D, 0.0D, sprites);
         this.friction = 0.98F;
         this.gravity = 0;
         this.speedUpWhenYMotionIsBlocked = true;
@@ -72,8 +71,8 @@ public class IceCreamDripParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.OPAQUE;
     }
 
     public static class Factory implements ParticleProvider<SimpleParticleType> {

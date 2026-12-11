@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.render.ACRenderTypes;
@@ -87,7 +86,7 @@ public class RainbowParticle extends Particle {
         float f = processAngle((float) angle, partialTick, posestack);
         posestack.mulPose(Axis.YP.rotation(f  - Mth.HALF_PI));
         scaleRainbow(partialTick, posestack);
-        int j = getLightColor(partialTick);
+        int j = getLightCoords(partialTick);
         int vertIndex = 0;
         float width = getRainbowWidth();
         float alphaLerped = prevAlpha + (alpha - prevAlpha) * partialTick;

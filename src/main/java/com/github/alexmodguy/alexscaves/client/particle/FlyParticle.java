@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
@@ -10,7 +9,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
-public class FlyParticle extends TextureSheetParticle {
+public class FlyParticle extends ACTextureSheetParticle {
 
     private SpriteSet spriteSet;
     private final double orbitX;
@@ -21,7 +20,7 @@ public class FlyParticle extends TextureSheetParticle {
     private Vec3 orbitOffset;
 
     protected FlyParticle(ClientLevel world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, SpriteSet spriteSet) {
-        super(world, x, y, z, xSpeed, ySpeed, zSpeed);
+        super(world, x, y, z, xSpeed, ySpeed, zSpeed, spriteSet);
         this.quadSize *= 1F + world.getRandom().nextFloat() * 0.3F;
         this.hasPhysics = true;
         this.orbitX = xSpeed;
@@ -72,8 +71,8 @@ public class FlyParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.OPAQUE;
     }
 
     @OnlyIn(Dist.CLIENT)

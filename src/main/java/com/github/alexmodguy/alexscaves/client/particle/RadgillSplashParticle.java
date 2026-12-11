@@ -1,17 +1,16 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
 
-public class RadgillSplashParticle extends TextureSheetParticle {
+public class RadgillSplashParticle extends ACTextureSheetParticle {
 
     private boolean fallLeft;
 
     public RadgillSplashParticle(ClientLevel world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, SpriteSet sprites) {
-        super(world, x, y, z);
+        super(world, x, y, z, sprites);
         this.pickSprite(sprites);
         this.lifetime = 10 + random.nextInt(10);
         this.quadSize = 0.1F + random.nextFloat() * 0.3F;
@@ -47,13 +46,13 @@ public class RadgillSplashParticle extends TextureSheetParticle {
         }
     }
 
-    public int getLightColor(float partialTicks) {
+    public int getLightCoords(float partialTicks) {
         return 240;
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_LIT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
 

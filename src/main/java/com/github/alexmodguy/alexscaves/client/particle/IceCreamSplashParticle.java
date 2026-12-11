@@ -1,17 +1,16 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
 
-public class IceCreamSplashParticle extends TextureSheetParticle {
+public class IceCreamSplashParticle extends ACTextureSheetParticle {
 
     private boolean fallLeft;
 
     public IceCreamSplashParticle(ClientLevel world, double x, double y, double z, double xSpeed, int iceCreamType, double zSpeed, SpriteSet sprites) {
-        super(world, x, y, z);
+        super(world, x, y, z, sprites);
         this.pickSprite(sprites);
         this.lifetime = 10 + random.nextInt(10);
         this.quadSize = 0.1F + random.nextFloat() * 0.3F;
@@ -51,8 +50,8 @@ public class IceCreamSplashParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.OPAQUE;
     }
 
 

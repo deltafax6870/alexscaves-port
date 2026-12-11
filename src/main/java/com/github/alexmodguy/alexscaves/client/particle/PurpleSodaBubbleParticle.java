@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.server.block.fluid.ACFluidRegistry;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -11,10 +10,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.phys.Vec3;
 
-public class PurpleSodaBubbleParticle extends TextureSheetParticle {
+public class PurpleSodaBubbleParticle extends ACTextureSheetParticle {
 
     public PurpleSodaBubbleParticle(ClientLevel world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, SpriteSet sprites) {
-        super(world, x, y, z);
+        super(world, x, y, z, sprites);
         this.pickSprite(sprites);
         this.gravity = -0.15F - random.nextFloat() * 0.02F;
         this.lifetime = 80 + random.nextInt(70);
@@ -46,8 +45,8 @@ public class PurpleSodaBubbleParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.OPAQUE;
     }
 
 

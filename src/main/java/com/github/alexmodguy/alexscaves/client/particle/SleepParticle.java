@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
@@ -9,7 +8,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
-public class SleepParticle extends TextureSheetParticle {
+public class SleepParticle extends ACTextureSheetParticle {
 
     private final SpriteSet sprites;
     private float yRotAngle = 0;
@@ -17,7 +16,7 @@ public class SleepParticle extends TextureSheetParticle {
     private static final Vec3 ROTATE_BY = new Vec3(1F, 0, 0);
 
     protected SleepParticle(ClientLevel world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, SpriteSet spriteSet) {
-        super(world, x, y, z, xSpeed, ySpeed, zSpeed);
+        super(world, x, y, z, xSpeed, ySpeed, zSpeed, spriteSet);
         this.sprites = spriteSet;
         this.yRotAngle = (float) (Math.PI * 2 * random.nextFloat());
         this.rotations = random.nextFloat() * 5F + 5F;
@@ -44,8 +43,8 @@ public class SleepParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.OPAQUE;
     }
 
     @OnlyIn(Dist.CLIENT)

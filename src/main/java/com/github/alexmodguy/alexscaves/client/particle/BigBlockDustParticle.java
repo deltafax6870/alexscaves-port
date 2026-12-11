@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.client.render.misc.BlockColorFinder;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -9,11 +8,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class BigBlockDustParticle extends TextureSheetParticle {
+public class BigBlockDustParticle extends ACTextureSheetParticle {
 
     private float initialAlpha = 0.5F;
-    protected BigBlockDustParticle(ClientLevel world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, BlockState state) {
-        super(world, x, y, z, xSpeed, ySpeed, zSpeed);
+    protected BigBlockDustParticle(ClientLevel world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, BlockState state, SpriteSet spriteSet) {
+        super(world, x, y, z, xSpeed, ySpeed, zSpeed, spriteSet);
         this.setSize(0.5F, 0.5F);
         this.quadSize = 1.5F + world.getRandom().nextFloat() * 0.4F;
         this.lifetime = 10 + world.getRandom().nextInt(4);
@@ -40,8 +39,8 @@ public class BigBlockDustParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
     public float getQuadSize(float scaleFactor) {
@@ -64,7 +63,7 @@ public class BigBlockDustParticle extends TextureSheetParticle {
         }
 
         public Particle createParticle(BlockParticleOption typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
-            BigBlockDustParticle particle = new BigBlockDustParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, typeIn.getState());
+            BigBlockDustParticle particle = new BigBlockDustParticle(worldIn, x, y, z, xSpeed, ySpeed, zSpeed, typeIn.getState(), spriteSet);
             particle.pickSprite(spriteSet);
             return particle;
         }

@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.AlexsCaves;
 import com.github.alexmodguy.alexscaves.client.model.SplashModel;
@@ -67,7 +66,7 @@ public class BigSplashParticle extends Particle {
         float f = (float) (Mth.lerp((double) partialTick, this.xo, this.x) - vec3.x());
         float f1 = (float) (Mth.lerp((double) partialTick, this.yo, this.y) - vec3.y());
         float f2 = (float) (Mth.lerp((double) partialTick, this.zo, this.z) - vec3.z());
-        int packedLight = getLightColor(partialTick);
+        int packedLight = getLightCoords(partialTick);
         float colorR = (waterColor >> 16 & 255) / 255F;
         float colorG = (waterColor >> 8 & 255) / 255F;
         float colorB = (waterColor & 255) / 255F;

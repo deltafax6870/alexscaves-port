@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import com.github.alexmodguy.alexscaves.client.render.entity.LuxtructosaurusRenderer;
 import com.github.alexmodguy.alexscaves.server.entity.living.LuxtructosaurusEntity;
@@ -10,14 +9,14 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
-public class LuxtructosaurusSpitParticle extends TextureSheetParticle {
+public class LuxtructosaurusSpitParticle extends ACTextureSheetParticle {
     private final SpriteSet sprites;
     private int onGroundTime;
     private final int luxtructosaurusId;
     private Vec3 inMouthOffset;
 
     protected LuxtructosaurusSpitParticle(ClientLevel level, double x, double y, double z, int luxtructosaurusId, SpriteSet sprites) {
-        super(level, x, y, z, 0.0D, 0.0D, 0.0D);
+        super(level, x, y, z, 0.0D, 0.0D, 0.0D, sprites);
         this.friction = 0.96F;
         this.gravity = 0;
         this.speedUpWhenYMotionIsBlocked = true;
@@ -67,7 +66,7 @@ public class LuxtructosaurusSpitParticle extends TextureSheetParticle {
         return this.age < this.lifetime * 0.25F;
     }
 
-    public int getLightColor(float partialTicks) {
+    public int getLightCoords(float partialTicks) {
         return 240;
     }
     public void setInMouthPos(float partialTick) {
@@ -81,8 +80,8 @@ public class LuxtructosaurusSpitParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_LIT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
 

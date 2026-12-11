@@ -8,12 +8,12 @@ import net.minecraft.core.particles.SimpleParticleType;
 
 import net.minecraft.world.phys.Vec3;
 
-public class GammaroachParticle extends TextureSheetParticle {
+public class GammaroachParticle extends ACTextureSheetParticle {
 
     private final SpriteSet sprites;
 
     protected GammaroachParticle(ClientLevel world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, SpriteSet sprites) {
-        super(world, x, y, z, xSpeed, ySpeed, zSpeed);
+        super(world, x, y, z, xSpeed, ySpeed, zSpeed, sprites);
         this.xd = 0;
         this.yd = 0;
         this.zd = 0;
@@ -51,15 +51,15 @@ public class GammaroachParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
     public float getQuadSize(float scaleFactor) {
         return super.getQuadSize(scaleFactor);
     }
 
-    public int getLightColor(float partialTicks) {
+    public int getLightCoords(float partialTicks) {
         return 240;
     }
 

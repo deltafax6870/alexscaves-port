@@ -1,6 +1,6 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
+import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
 import net.minecraft.util.RandomSource;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
@@ -16,14 +16,14 @@ import org.joml.Vector3f;
 
 import java.util.function.Consumer;
 
-public class GobthumperParticle extends TextureSheetParticle {
+public class GobthumperParticle extends ACTextureSheetParticle {
 
     private float fadeR;
     private float fadeG;
     private float fadeB;
 
-    protected GobthumperParticle(ClientLevel world, double x, double y, double z) {
-        super(world, x, y, z, 0.0, 0.0, 0.0);
+    protected GobthumperParticle(ClientLevel world, double x, double y, double z, SpriteSet spriteSet) {
+        super(world, x, y, z, 0.0, 0.0, 0.0, spriteSet);
         this.xd = 0.0;
         this.yd = 0.0;
         this.zd = 0.0;
@@ -69,11 +69,11 @@ public class GobthumperParticle extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
-    public int getLightColor(float partialTicks) {
+    public int getLightCoords(float partialTicks) {
         return 240;
     }
 
@@ -81,43 +81,13 @@ public class GobthumperParticle extends TextureSheetParticle {
         return this.quadSize * Mth.clamp(((float) this.age + scaleFactor) / (float) this.lifetime, 0.0F, 1.0F) * 6.0F;
     }
 
-    public void render(VertexConsumer vertexConsumer, Camera camera, float partialTick) {
-        this.renderSignal(vertexConsumer, camera, partialTick, (quaternionf) -> {
-            quaternionf.rotateX((float) (-Math.PI * 0.5F));
-        });
-        this.renderSignal(vertexConsumer, camera, partialTick, (quaternionf) -> {
-            quaternionf.rotateX((float) (Math.PI * 0.5F));
-        });
+        @Override
+    public void extract(QuadParticleRenderState renderState, Camera camera, float partialTick) {
+        this.extractSignal(renderState, camera, partialTick, rotation -> rotation.rotateX((float) (-Math.PI * 0.5F)));
+        this.extractSignal(renderState, camera, partialTick, rotation -> rotation.rotateX((float) (Math.PI * 0.5F)));
     }
 
-    private void renderSignal(VertexConsumer consumer, Camera camera, float partialTicks, Consumer<Quaternionf> rots) {
-        Vec3 vec3 = camera.position();
-        float f = (float) (Mth.lerp(partialTicks, this.xo, this.x) - vec3.x());
-        float f1 = (float) (Mth.lerp(partialTicks, this.yo, this.y) - vec3.y());
-        float f2 = (float) (Mth.lerp(partialTicks, this.zo, this.z) - vec3.z());
-        Vector3f vector3f = (new Vector3f(0.5F, 0.5F, 0.5F)).normalize();
-        Quaternionf quaternionf = (new Quaternionf()).setAngleAxis(0.0F, vector3f.x(), vector3f.y(), vector3f.z());
-        rots.accept(quaternionf);
-        Vector3f[] avector3f = new Vector3f[]{new Vector3f(-1.0F, -1.0F, 0.0F), new Vector3f(-1.0F, 1.0F, 0.0F), new Vector3f(1.0F, 1.0F, 0.0F), new Vector3f(1.0F, -1.0F, 0.0F)};
-        float f3 = this.getQuadSize(partialTicks);
 
-        for (int i = 0; i < 4; ++i) {
-            Vector3f vector3f1 = avector3f[i];
-            vector3f1.rotate(quaternionf);
-            vector3f1.mul(f3);
-            vector3f1.add(f, f1, f2);
-        }
-
-        float f6 = this.getU0();
-        float f7 = this.getU1();
-        float f4 = this.getV0();
-        float f5 = this.getV1();
-        int j = this.getLightColor(partialTicks);
-        consumer.addVertex(avector3f[0].x(), avector3f[0].y(), avector3f[0].z()).setUv(f7, f5).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setLight(j);
-        consumer.addVertex(avector3f[1].x(), avector3f[1].y(), avector3f[1].z()).setUv(f7, f4).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setLight(j);
-        consumer.addVertex(avector3f[2].x(), avector3f[2].y(), avector3f[2].z()).setUv(f6, f4).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setLight(j);
-        consumer.addVertex(avector3f[3].x(), avector3f[3].y(), avector3f[3].z()).setUv(f6, f5).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setLight(j);
-    }
 
 
     @OnlyIn(Dist.CLIENT)
@@ -129,7 +99,7 @@ public class GobthumperParticle extends TextureSheetParticle {
         }
 
         public Particle createParticle(SimpleParticleType typeIn, ClientLevel worldIn, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, RandomSource random) {
-            GobthumperParticle particle = new GobthumperParticle(worldIn, x, y, z);
+            GobthumperParticle particle = new GobthumperParticle(worldIn, x, y, z, spriteSet);
             particle.pickSprite(spriteSet);
             int gumwormColor;
             if (xSpeed == 0) {

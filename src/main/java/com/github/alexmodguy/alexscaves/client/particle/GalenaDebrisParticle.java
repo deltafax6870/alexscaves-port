@@ -1,6 +1,5 @@
 package com.github.alexmodguy.alexscaves.client.particle;
 
-
 import net.minecraft.util.RandomSource;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
@@ -9,7 +8,7 @@ import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.phys.Vec3;
 
-public class GalenaDebrisParticle extends TextureSheetParticle {
+public class GalenaDebrisParticle extends ACTextureSheetParticle {
 
     private boolean fromRoof;
     private float rotSpeed;
@@ -18,7 +17,7 @@ public class GalenaDebrisParticle extends TextureSheetParticle {
     private int hoverTime = 0;
 
     public GalenaDebrisParticle(ClientLevel world, double x, double y, double z, boolean fromRoof, SpriteSet sprites) {
-        super(world, x, y, z);
+        super(world, x, y, z, sprites);
         this.pickSprite(sprites);
         this.fromRoof = fromRoof;
         this.gravity = fromRoof ? 0.001F : -0.001F;
@@ -54,13 +53,11 @@ public class GalenaDebrisParticle extends TextureSheetParticle {
         }
     }
 
-    public void render(VertexConsumer consumer, Camera camera, float partialTick) {
-        super.render(consumer, camera, partialTick);
-    }
+
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    public SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
 
