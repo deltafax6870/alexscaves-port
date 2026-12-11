@@ -89,7 +89,7 @@ public class GingerbreadRoadPiece extends StructurePiece {
         while (built < length){
             int y = (int) CakeCaveStructurePiece.calculatePlateauHeight(building.getX(), building.getZ(), 7, true);
             BlockPos set = building.atY(y - 1);
-            if(worldGenLevel.getBlockState(set.above()).isSolid() && set.getY() < worldGenLevel.getMaxBuildHeight()){
+            if(worldGenLevel.getBlockState(set.above()).isSolid() && set.getY() < (worldGenLevel.getMaxY() + 1)){
                 set = set.above();
             }
             if(boundingBox.isInside(set)){

@@ -336,7 +336,7 @@ public class SweetishFishEntity extends WaterAnimal implements Bucketable, HasGu
             BlockPos fishPos = SweetishFishEntity.this.blockPosition();
             for (int i = 0; i < 15; i++) {
                 BlockPos offset = fishPos.offset(SweetishFishEntity.this.random.nextInt(10) - 5, 0, SweetishFishEntity.this.random.nextInt(10) - 5);
-                while (isLiquidAt(offset) && offset.getY() < level().getMaxBuildHeight()) {
+                while (isLiquidAt(offset) && offset.getY() < (level().getMaxY() + 1)) {
                     offset = offset.above();
                 }
                 if (!isLiquidAt(offset) && isLiquidAt(offset.below())) {

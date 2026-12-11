@@ -276,7 +276,7 @@ public class MagnetronEntity extends Monster {
                 for (MagnetronPartEntity part : allParts) {
                     if (part.getBlockState() != null && level().getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false)) {
                         BlockPos placeAt = part.blockPosition();
-                        while (!level().getBlockState(placeAt).isAir() && placeAt.getY() < level().getMaxBuildHeight()) {
+                        while (!level().getBlockState(placeAt).isAir() && placeAt.getY() < (level().getMaxY() + 1)) {
                             placeAt = placeAt.above();
                         }
                         FallingBlockEntity.fall(level(), placeAt, part.getBlockState());
@@ -401,7 +401,7 @@ public class MagnetronEntity extends Monster {
             Vec3 aboveGround = ground.add(0, idealDistance, 0);
             Vec3 diff = aboveGround.subtract(bottom);
             this.gravityFlag = true;
-            if (this.isAlive() && bottom.distanceTo(ground) < 7 && ground.y > level().getMinBuildHeight()) {
+            if (this.isAlive() && bottom.distanceTo(ground) < 7 && ground.y > level().getMinY()) {
                 if (diff.length() > 1) {
                     diff = diff.normalize();
                 }

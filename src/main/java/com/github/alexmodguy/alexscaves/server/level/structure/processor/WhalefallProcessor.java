@@ -41,7 +41,7 @@ public class WhalefallProcessor extends StructureProcessor {
         BlockPos fallTo = info.pos();
         if (gravity) {
             BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos(info.pos().getX(), info.pos().getY(), info.pos().getZ());
-            while (gravity && sinkThrough(levelReader.getBlockState(mutableBlockPos)) && mutableBlockPos.getY() > levelReader.getMinBuildHeight()) {
+            while (gravity && sinkThrough(levelReader.getBlockState(mutableBlockPos)) && mutableBlockPos.getY() > levelReader.getMinY()) {
                 mutableBlockPos.move(0, -1, 0);
             }
             int i = mutableBlockPos.getY();

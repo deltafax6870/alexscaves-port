@@ -233,10 +233,10 @@ public class UnderzealotEntity extends Monster implements PackAnimal, IAnimatedE
     public BlockPos findReemergePos(BlockPos origin, int range) {
         for (int i = 0; i < 15; i++) {
             BlockPos blockPos = origin.offset(this.getRandom().nextInt(range) - range / 2, this.getRandom().nextInt(range) - range / 2, this.getRandom().nextInt(range) - range / 2);
-            while (!level().isEmptyBlock(blockPos) && blockPos.getY() < level().getMaxBuildHeight()) {
+            while (!level().isEmptyBlock(blockPos) && blockPos.getY() < (level().getMaxY() + 1)) {
                 blockPos = blockPos.above();
             }
-            while (level().isEmptyBlock(blockPos.below()) && blockPos.getY() > level().getMinBuildHeight()) {
+            while (level().isEmptyBlock(blockPos.below()) && blockPos.getY() > level().getMinY()) {
                 blockPos = blockPos.below();
             }
             if (!level().isEmptyBlock(blockPos.below()) && blockPos.distSqr(origin) < range * range + 10) {

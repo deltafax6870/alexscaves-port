@@ -123,7 +123,7 @@ public class VolcanoStructurePiece extends StructurePiece {
                     }
                     carve.set(carve.getX(), cornerY - 1, carve.getZ());
                     int j = 0;
-                    while((volcanoReplacesBeneath(checkedGetBlock(level, carve)) || j < 3) && carve.getY() > level.getMinBuildHeight()){
+                    while((volcanoReplacesBeneath(checkedGetBlock(level, carve)) || j < 3) && carve.getY() > level.getMinY()){
                         checkedSetBlock(level, carve, ACBlockRegistry.LIMESTONE.get().defaultBlockState());
                         carve.move(0, -1, 0);
                         j++;

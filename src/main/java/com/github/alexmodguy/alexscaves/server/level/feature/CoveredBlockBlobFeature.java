@@ -21,7 +21,7 @@ public class CoveredBlockBlobFeature extends Feature<CoveredBlockBlobConfigurati
         RandomSource randomsource = context.random();
 
         CoveredBlockBlobConfiguration blockstateconfiguration;
-        for (blockstateconfiguration = context.config(); blockpos.getY() > worldgenlevel.getMinBuildHeight() + 3; blockpos = blockpos.below()) {
+        for (blockstateconfiguration = context.config(); blockpos.getY() > worldgenlevel.getMinY() + 3; blockpos = blockpos.below()) {
             if (!worldgenlevel.isEmptyBlock(blockpos.below())) {
                 BlockState blockstate = worldgenlevel.getBlockState(blockpos.below());
                 if (isDirt(blockstate) || isStone(blockstate)) {
@@ -30,7 +30,7 @@ public class CoveredBlockBlobFeature extends Feature<CoveredBlockBlobConfigurati
             }
         }
 
-        if (blockpos.getY() <= worldgenlevel.getMinBuildHeight() + 3) {
+        if (blockpos.getY() <= worldgenlevel.getMinY() + 3) {
             return false;
         } else {
             for (int l = 0; l < 3; ++l) {

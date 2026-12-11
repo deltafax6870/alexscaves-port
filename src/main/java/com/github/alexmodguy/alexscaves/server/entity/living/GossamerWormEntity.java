@@ -241,7 +241,7 @@ public class GossamerWormEntity extends WaterAnimal implements Bucketable {
 
     private void doInitialPosing(LevelAccessor world) {
         BlockPos down = this.blockPosition();
-        while (!world.getFluidState(down).isEmpty() && down.getY() > world.getMinBuildHeight()) {
+        while (!world.getFluidState(down).isEmpty() && down.getY() > world.getMinY()) {
             down = down.below();
         }
         float f = this.blockPosition().getY() - down.getY();

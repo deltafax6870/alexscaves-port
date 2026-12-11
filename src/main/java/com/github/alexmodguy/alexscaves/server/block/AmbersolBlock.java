@@ -30,7 +30,7 @@ public class AmbersolBlock extends BaseEntityBlock {
 
     public static BlockPos fillWithLights(BlockPos current, LevelAccessor level) {
         current = current.below();
-        while (current.getY() > level.getMinBuildHeight() && AmbersolLightBlock.testSkylight(level, level.getBlockState(current), current)) {
+        while (current.getY() > level.getMinY() && AmbersolLightBlock.testSkylight(level, level.getBlockState(current), current)) {
             if (level.getBlockState(current).isAir()) {
                 level.setBlock(current, ACBlockRegistry.AMBERSOL_LIGHT.get().defaultBlockState(), 3);
             }

@@ -114,7 +114,7 @@ public class VolcanicCoreBlockEntity extends BlockEntity {
     private BlockPos.MutableBlockPos getTopOfVolcano(BlockPos posIn){
         BlockPos.MutableBlockPos volcanoTop = new BlockPos.MutableBlockPos();
         volcanoTop.set(posIn);
-        while (level.getBlockState(volcanoTop).is(ACTagRegistry.VOLCANO_BLOCKS) && volcanoTop.getY() < level.getMaxBuildHeight()) {
+        while (level.getBlockState(volcanoTop).is(ACTagRegistry.VOLCANO_BLOCKS) && volcanoTop.getY() < (level.getMaxY() + 1)) {
             volcanoTop.move(0, 1, 0);
         }
         volcanoTop.move(0, -1, 0);

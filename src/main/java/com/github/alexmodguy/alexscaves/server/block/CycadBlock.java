@@ -117,7 +117,7 @@ public class CycadBlock extends BushBlock implements BonemealableBlock {
             int size = 0;
             BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
             mutable.set(blockPos);
-            while(level.getBlockState(mutable).is(this) && mutable.getY() > level.getMinBuildHeight()){
+            while(level.getBlockState(mutable).is(this) && mutable.getY() > level.getMinY()){
                 mutable.move(0, -1, 0);
                 size++;
             }

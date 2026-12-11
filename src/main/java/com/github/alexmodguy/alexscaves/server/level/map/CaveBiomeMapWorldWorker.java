@@ -86,7 +86,7 @@ public class CaveBiomeMapWorldWorker {
                 nextPos.move(sampleDirection, SAMPLE_INCREMENT);
             }
 
-            int[] searchedHeights = Mth.outFromOrigin(y, serverLevel.getMinBuildHeight() + 1, serverLevel.getMaxBuildHeight(), height).toArray();
+            int[] searchedHeights = Mth.outFromOrigin(y, serverLevel.getMinY() + 1, (serverLevel.getMaxY() + 1), height).toArray();
 
             int nextBlockX = nextPos.getX();
             int nextBlockZ = nextPos.getZ();
@@ -237,7 +237,7 @@ public class CaveBiomeMapWorldWorker {
                         mutableBlockPos.setY(first.getY() - 5);
                         holder1 = source.getNoiseBiome(mutableBlockPos.getX() >> 2, mutableBlockPos.getY() >> 2, mutableBlockPos.getZ() >> 2, sampler);
                     } else {
-                        for (int yUpFromBottom = serverLevel.getMinBuildHeight() + 1; yUpFromBottom < serverLevel.getSeaLevel(); yUpFromBottom += 32) {
+                        for (int yUpFromBottom = serverLevel.getMinY() + 1; yUpFromBottom < serverLevel.getSeaLevel(); yUpFromBottom += 32) {
                             mutableBlockPos.setY(yUpFromBottom);
                             holder1 = source.getNoiseBiome(mutableBlockPos.getX() >> 2, mutableBlockPos.getY() >> 2, mutableBlockPos.getZ() >> 2, sampler);
                             if (holder1.is(biomeResourceKey)) {

@@ -51,7 +51,7 @@ public class SulfurBudBlock extends Block implements SimpleWaterloggedBlock {
     public void randomTick(BlockState currentState, ServerLevel level, BlockPos blockPos, RandomSource randomSource) {
         if (randomSource.nextInt(3) == 0 && !currentState.is(ACBlockRegistry.SULFUR_CLUSTER.get())) {
             BlockPos acidAbove = blockPos.above();
-            while (level.getBlockState(acidAbove).isAir() && acidAbove.getY() < level.getMaxBuildHeight()) {
+            while (level.getBlockState(acidAbove).isAir() && acidAbove.getY() < (level.getMaxY() + 1)) {
                 acidAbove = acidAbove.above();
             }
             BlockState acidState = level.getBlockState(acidAbove);

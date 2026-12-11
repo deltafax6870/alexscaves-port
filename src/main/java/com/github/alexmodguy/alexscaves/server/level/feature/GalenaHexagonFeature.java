@@ -27,7 +27,7 @@ public class GalenaHexagonFeature extends Feature<GalenaHexagonFeatureConfigurat
         WorldGenLevel level = context.level();
         RandomSource randomSource = context.random();
         List<BlockPos> genPos = new ArrayList<>();
-        BlockPos chunkCenter = new BlockPos(context.origin().getX(), level.getMinBuildHeight() + 3, context.origin().getZ());
+        BlockPos chunkCenter = new BlockPos(context.origin().getX(), level.getMinY() + 3, context.origin().getZ());
         int surface = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, chunkCenter.getX(), chunkCenter.getZ());
         while (chunkCenter.getY() < surface) {
             BlockPos next = chunkCenter.above();

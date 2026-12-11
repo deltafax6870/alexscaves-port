@@ -163,7 +163,7 @@ public class AmberMonolithBlockEntity extends BlockEntity {
             if (!level.isLoaded(mutableBlockPos)) {
                 continue;
             } else {
-                while ((level.getBlockState(mutableBlockPos).isAir() || level.getBlockState(mutableBlockPos).canBeReplaced()) && mutableBlockPos.getY() > level.getMinBuildHeight()) {
+                while ((level.getBlockState(mutableBlockPos).isAir() || level.getBlockState(mutableBlockPos).canBeReplaced()) && mutableBlockPos.getY() > level.getMinY()) {
                     mutableBlockPos.move(0, -1, 0);
                 }
                 if (Math.abs(mutableBlockPos.getY() - this.getBlockPos().getY()) < 20) {

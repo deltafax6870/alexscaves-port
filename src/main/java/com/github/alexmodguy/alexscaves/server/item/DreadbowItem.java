@@ -232,7 +232,7 @@ public class DreadbowItem extends ProjectileWeaponItem implements UpdatesStackTa
                     BlockPos mutableSkyPos = new BlockPos.MutableBlockPos(realHitResult.getLocation().x, realHitResult.getLocation().y + 1.5, realHitResult.getLocation().z);
                     int maxFallHeight = 15;
                     int k = 0;
-                    while(mutableSkyPos.getY() < level.getMaxBuildHeight() && level.isEmptyBlock(mutableSkyPos) && k < maxFallHeight){
+                    while(mutableSkyPos.getY() < (level.getMaxY() + 1) && level.isEmptyBlock(mutableSkyPos) && k < maxFallHeight){
                         mutableSkyPos = mutableSkyPos.above();
                         k++;
                     }

@@ -54,7 +54,7 @@ public class FallingTreeBlockEntity extends AbstractMovingBlockEntity {
                     if (!offset.equals(BlockPos.ZERO)) {
                         BlockPos rotatedOffset = new BlockPos(offset.getX(), offset.getZ(), -offset.getY()).rotate(getRotationFromDirection(this.getFallDirection()));
                         BlockPos fallPos = pos.offset(rotatedOffset);
-                        while (level().getBlockState(fallPos).isAir() && fallPos.getY() > level().getMinBuildHeight()) {
+                        while (level().getBlockState(fallPos).isAir() && fallPos.getY() > level().getMinY()) {
                             fallPos = fallPos.below();
                         }
                         createBlockDropAt(fallPos.above(), dataBlock.getState(), dataBlock.blockData);

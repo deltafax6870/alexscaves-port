@@ -146,7 +146,7 @@ public class WaterBoltEntity extends Projectile {
         if (!spawnedSplash && level() instanceof ServerLevel serverLevel) {
             spawnedSplash = true;
             BlockPos pos = this.blockPosition().above();
-            while (level().isEmptyBlock(pos) && pos.getY() > level().getMinBuildHeight()) {
+            while (level().isEmptyBlock(pos) && pos.getY() > level().getMinY()) {
                 pos = pos.below();
             }
             serverLevel.sendParticles(ACParticleRegistry.BIG_SPLASH.get(), this.getX(), pos.getY() + 1.5F, this.getZ(), 0, 1.3F, 1, 0, 1.0D);

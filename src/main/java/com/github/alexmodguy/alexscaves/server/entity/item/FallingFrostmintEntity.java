@@ -84,7 +84,7 @@ public class FallingFrostmintEntity extends FallingBlockEntity {
             this.move(MoverType.SELF, this.getDeltaMovement());
             if (!this.level().isClientSide()) {
                 if (!this.onGround()) {
-                    if (!this.level().isClientSide() && (this.time > 100 && (blockpos.getY() <= this.level().getMinBuildHeight() || blockpos.getY() > this.level().getMaxBuildHeight()) || this.time > 600)) {
+                    if (!this.level().isClientSide() && (this.time > 100 && (blockpos.getY() <= this.level().getMinY() || blockpos.getY() > (this.level().getMaxY() + 1)) || this.time > 600)) {
                         if (this.dropItem && this.level().getGameRules().getBooleanOr(GameRules.RULE_DOENTITYDROPS, false)) {
                             this.spawnAtLocation(block);
                         }

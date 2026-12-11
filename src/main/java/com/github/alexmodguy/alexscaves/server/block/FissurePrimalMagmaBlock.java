@@ -137,7 +137,7 @@ public class FissurePrimalMagmaBlock extends Block {
     }
 
     private BlockState findNonMagmaBlockBeneath(Level level, BlockPos blockPos) {
-        while (blockPos.getY() > level.getMinBuildHeight() && level.getBlockState(blockPos).is(this)){
+        while (blockPos.getY() > level.getMinY() && level.getBlockState(blockPos).is(this)){
             blockPos = blockPos.below();
         }
         return level.getBlockState(blockPos);

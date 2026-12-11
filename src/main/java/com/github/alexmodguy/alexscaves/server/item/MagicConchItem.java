@@ -128,7 +128,7 @@ public class MagicConchItem extends Item {
     private DeepOneBaseEntity summonDeepOne(EntityType type, LivingEntity summoner, int time) {
         RandomSource random = summoner.getRandom();
         BlockPos randomPos = summoner.blockPosition().offset(random.nextInt(20) - 10, 7, random.nextInt(20) - 10);
-        while ((summoner.level().getFluidState(randomPos).is(FluidTags.WATER) || summoner.level().isEmptyBlock(randomPos)) && randomPos.getY() > summoner.level().getMinBuildHeight()) {
+        while ((summoner.level().getFluidState(randomPos).is(FluidTags.WATER) || summoner.level().isEmptyBlock(randomPos)) && randomPos.getY() > summoner.level().getMinY()) {
             randomPos = randomPos.below();
         }
         BlockState state = summoner.level().getBlockState(randomPos);

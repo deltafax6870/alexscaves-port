@@ -131,7 +131,7 @@ public class ForlornBridgeStructurePiece extends StructurePiece {
     private void buildBeam(WorldGenLevel level, BlockPos below) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         pos.set(below);
-        while (!checkedGetBlock(level, pos).isSolid() && pos.getY() > level.getMinBuildHeight()) {
+        while (!checkedGetBlock(level, pos).isSolid() && pos.getY() > level.getMinY()) {
             checkedSetBlock(level, pos, Blocks.STRIPPED_DARK_OAK_LOG.defaultBlockState());
             pos.move(0, -1, 0);
         }
@@ -140,10 +140,10 @@ public class ForlornBridgeStructurePiece extends StructurePiece {
     private void buildChain(WorldGenLevel level, BlockPos above) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         pos.set(above);
-        if (level.canSeeSky(pos) || level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, above.getX(), above.getZ()) >= level.getMaxBuildHeight()) {
+        if (level.canSeeSky(pos) || level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, above.getX(), above.getZ()) >= (level.getMaxY() + 1)) {
             return;
         }
-        while (!checkedGetBlock(level, pos).isSolid() && pos.getY() < level.getMaxBuildHeight() && !level.canSeeSky(pos)) {
+        while (!checkedGetBlock(level, pos).isSolid() && pos.getY() < (level.getMaxY() + 1) && !level.canSeeSky(pos)) {
             checkedSetBlock(level, pos, Blocks.CHAIN.defaultBlockState());
             pos.move(0, 1, 0);
         }

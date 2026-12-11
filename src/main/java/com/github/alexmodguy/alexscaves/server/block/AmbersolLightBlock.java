@@ -54,14 +54,14 @@ public class AmbersolLightBlock extends Block {
     }
 
     public BlockPos getTopOfColumn(BlockPos current, LevelReader levelReader, Predicate<BlockState> predicate) {
-        while (current.getY() < levelReader.getMaxBuildHeight() && predicate.test(levelReader.getBlockState(current))) {
+        while (current.getY() < (levelReader.getMaxY() + 1) && predicate.test(levelReader.getBlockState(current))) {
             current = current.above();
         }
         return current;
     }
 
     public BlockPos getTopOfColumnLight(BlockPos current, LevelReader levelReader) {
-        while (current.getY() < levelReader.getMaxBuildHeight() && testSkylight(levelReader, levelReader.getBlockState(current), current)) {
+        while (current.getY() < (levelReader.getMaxY() + 1) && testSkylight(levelReader, levelReader.getBlockState(current), current)) {
             current = current.above();
         }
         return current;

@@ -40,7 +40,7 @@ public class FrostmintBlock extends SlabBlock implements Fallable {
     @Override
     public void onProjectileHit(Level level, BlockState blockState, BlockHitResult blockHitResult, Projectile projectile) {
         BlockPos blockPos = blockHitResult.getBlockPos();
-        while(level.getBlockState(blockPos.below()).is(this) && blockPos.getY() > level.getMinBuildHeight()){
+        while(level.getBlockState(blockPos.below()).is(this) && blockPos.getY() > level.getMinY()){
             blockPos = blockPos.below();
         }
         level.scheduleTick(blockPos, this, this.getDelayAfterPlace());
@@ -49,7 +49,7 @@ public class FrostmintBlock extends SlabBlock implements Fallable {
 
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos blockPos, RandomSource randomSource) {
-        if ((isFree(level.getBlockState(blockPos.below())) || state.getValue(TYPE) == SlabType.TOP) && blockPos.getY() >= level.getMinBuildHeight()) {
+        if ((isFree(level.getBlockState(blockPos.below())) || state.getValue(TYPE) == SlabType.TOP) && blockPos.getY() >= level.getMinY()) {
             FallingFrostmintEntity.fall(level, blockPos, state);
         }
     }

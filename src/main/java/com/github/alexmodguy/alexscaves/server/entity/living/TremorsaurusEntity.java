@@ -296,7 +296,7 @@ public class TremorsaurusEntity extends DinosaurEntity implements KeybindUsingMo
                 for (int z = -radius; z <= radius; z++) {
                     if (x * x + z * z <= radius * radius) {
                         mutableBlockPos.set(this.getX() + x, this.getY() + 5, this.getZ() + z);
-                        while (mutableBlockPos.getY() > level().getMinBuildHeight() && level().getBlockState(mutableBlockPos).isAir()) {
+                        while (mutableBlockPos.getY() > level().getMinY() && level().getBlockState(mutableBlockPos).isAir()) {
                             mutableBlockPos.move(Direction.DOWN);
                         }
                         float water = getWaterLevelForBlock(level(), mutableBlockPos);

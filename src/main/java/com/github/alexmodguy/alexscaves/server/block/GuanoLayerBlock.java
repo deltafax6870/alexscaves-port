@@ -55,7 +55,7 @@ public class GuanoLayerBlock extends SnowLayerBlock implements Fallable {
 
     @Override
     public void tick(BlockState state, ServerLevel blockState, BlockPos blockPos, RandomSource randomSource) {
-        if (isFree(blockState.getBlockState(blockPos.below())) && blockPos.getY() >= blockState.getMinBuildHeight()) {
+        if (isFree(blockState.getBlockState(blockPos.below())) && blockPos.getY() >= blockState.getMinY()) {
             FallingGuanoEntity.fall(blockState, blockPos, state);
         }
     }

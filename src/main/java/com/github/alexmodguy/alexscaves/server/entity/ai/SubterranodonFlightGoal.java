@@ -133,7 +133,7 @@ public class SubterranodonFlightGoal extends Goal {
         } else {
             Vec3 ground = groundPosition(heightAdjusted);
             BlockPos ceiling = BlockPos.containing(ground).above(2);
-            while (ceiling.getY() < entity.level().getMaxBuildHeight() && !entity.level().getBlockState(ceiling).isSolid()) {
+            while (ceiling.getY() < (entity.level().getMaxY() + 1) && !entity.level().getBlockState(ceiling).isSolid()) {
                 ceiling = ceiling.above();
             }
             float randCeilVal = 0.5F + entity.getRandom().nextFloat() * 0.2F;
@@ -178,22 +178,22 @@ public class SubterranodonFlightGoal extends Goal {
 
     private boolean isOverWaterOrVoid() {
         BlockPos position = entity.blockPosition();
-        while (position.getY() > entity.level().getMinBuildHeight() && entity.level().isEmptyBlock(position) && entity.level().getFluidState(position).isEmpty()) {
+        while (position.getY() > entity.level().getMinY() && entity.level().isEmptyBlock(position) && entity.level().getFluidState(position).isEmpty()) {
             position = position.below();
         }
-        return !entity.level().getFluidState(position).isEmpty() || entity.level().getBlockState(position).is(Blocks.VINE) || position.getY() <= entity.level().getMinBuildHeight();
+        return !entity.level().getFluidState(position).isEmpty() || entity.level().getBlockState(position).is(Blocks.VINE) || position.getY() <= entity.level().getMinY();
     }
 
     public Vec3 groundPosition(Vec3 airPosition) {
         BlockPos.MutableBlockPos ground = new BlockPos.MutableBlockPos();
         ground.set(airPosition.x, airPosition.y, airPosition.z);
         boolean flag = false;
-        while (ground.getY() < entity.level().getMaxBuildHeight() && !entity.level().getBlockState(ground).isSolid() && entity.level().getFluidState(ground).isEmpty()){
+        while (ground.getY() < (entity.level().getMaxY() + 1) && !entity.level().getBlockState(ground).isSolid() && entity.level().getFluidState(ground).isEmpty()){
             ground.move(0, 1, 0);
             flag = true;
         }
         ground.move(0, -1, 0);
-        while (ground.getY() > entity.level().getMinBuildHeight() && !entity.level().getBlockState(ground).isSolid() && entity.level().getFluidState(ground).isEmpty()) {
+        while (ground.getY() > entity.level().getMinY() && !entity.level().getBlockState(ground).isSolid() && entity.level().getFluidState(ground).isEmpty()) {
             ground.move(0, -1, 0);
         }
         return Vec3.atCenterOf(flag ? ground.above() : ground.below());

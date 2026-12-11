@@ -75,7 +75,7 @@ public class AbyssalRuinsStructurePiece extends TemplateStructurePiece {
             BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos(i1, k1, j1);
             BlockState blockstate = level.getBlockState(blockpos$mutableblockpos);
 
-            for (FluidState fluidstate = level.getFluidState(blockpos$mutableblockpos); (blockstate.isAir() || fluidstate.is(FluidTags.WATER) || blockstate.is(BlockTags.ICE)) && k1 > level.getMinBuildHeight() + 1; fluidstate = level.getFluidState(blockpos$mutableblockpos)) {
+            for (FluidState fluidstate = level.getFluidState(blockpos$mutableblockpos); (blockstate.isAir() || fluidstate.is(FluidTags.WATER) || blockstate.is(BlockTags.ICE)) && k1 > level.getMinY() + 1; fluidstate = level.getFluidState(blockpos$mutableblockpos)) {
                 --k1;
                 blockpos$mutableblockpos.set(i1, k1, j1);
                 blockstate = level.getBlockState(blockpos$mutableblockpos);
@@ -116,7 +116,7 @@ public class AbyssalRuinsStructurePiece extends TemplateStructurePiece {
 
     private void spawnSubmarine(ServerLevelAccessor level, BlockPos pos, boolean totaled) {
         SubmarineEntity submarine = ACEntityRegistry.SUBMARINE.get().create(level.getLevel());
-        while (level.getBlockState(pos).getFluidState().isEmpty() && !level.isEmptyBlock(pos) && pos.getY() < level.getMaxBuildHeight()) {
+        while (level.getBlockState(pos).getFluidState().isEmpty() && !level.isEmptyBlock(pos) && pos.getY() < (level.getMaxY() + 1)) {
             pos = pos.above();
         }
         Vec3 vec31 = Vec3.atCenterOf(pos);

@@ -288,7 +288,7 @@ public class RadgillEntity extends WaterAnimal implements Bucketable {
             BlockPos fishPos = RadgillEntity.this.blockPosition();
             for (int i = 0; i < 15; i++) {
                 BlockPos offset = fishPos.offset(RadgillEntity.this.random.nextInt(16) - 8, 0, RadgillEntity.this.random.nextInt(16) - 8);
-                while (isLiquidAt(offset) && offset.getY() < level().getMaxBuildHeight()) {
+                while (isLiquidAt(offset) && offset.getY() < (level().getMaxY() + 1)) {
                     offset = offset.above();
                 }
                 if (!isLiquidAt(offset) && isLiquidAt(offset.below())) {

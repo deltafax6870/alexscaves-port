@@ -66,8 +66,8 @@ public class GobthumperBlockEntity extends BlockEntity {
                     BlockPos summonPos = null;
                     for(int i = 0; i < 15; i++){
                         summonPos = this.getBlockPos().offset(level.getRandom().nextInt(200) - 100, -30, level.getRandom().nextInt(200) - 100);
-                        if(summonPos.getY() < level.getMinBuildHeight() + 2){
-                            summonPos = summonPos.atY(level.getMinBuildHeight() + 2);
+                        if(summonPos.getY() < level.getMinY() + 2){
+                            summonPos = summonPos.atY(level.getMinY() + 2);
                         }
                         if(level.isLoaded(summonPos) && level.getBlockState(summonPos).isSolid() && !level.getBlockState(summonPos).is(ACTagRegistry.GUM_WORM_BLOCKS_DIGGING)){
                             flag = true;

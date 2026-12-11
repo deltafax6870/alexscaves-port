@@ -265,7 +265,7 @@ public class BoundroidWinchEntity extends Monster {
     private boolean hasBlockAbove() {
         if(!this.level().canSeeSky(this.blockPosition())){
             BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos(this.getX(), this.getEyeY(), this.getZ());
-            while (mutableBlockPos.getY() < this.level().getMaxBuildHeight()){
+            while (mutableBlockPos.getY() < (this.level().getMaxY() + 1)){
                 if(this.level().getBlockState(mutableBlockPos).isSolid()){
                     return true;
                 }
@@ -341,7 +341,7 @@ public class BoundroidWinchEntity extends Monster {
     }
 
     public BlockPos getCeilingOf(BlockPos usPos) {
-        while (!level().getBlockState(usPos).isFaceSturdy(level(), usPos, Direction.DOWN) && usPos.getY() < level().getMaxBuildHeight()) {
+        while (!level().getBlockState(usPos).isFaceSturdy(level(), usPos, Direction.DOWN) && usPos.getY() < (level().getMaxY() + 1)) {
             usPos = usPos.above();
         }
         return usPos;

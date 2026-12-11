@@ -179,7 +179,7 @@ public class DinosaurChopBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     private boolean isFireBelow(Level level, BlockPos pos) {
-        while (level.getBlockState(pos).isAir() && pos.getY() > level.getMinBuildHeight()) {
+        while (level.getBlockState(pos).isAir() && pos.getY() > level.getMinY()) {
             pos = pos.below();
         }
         BlockState fireState = level.getBlockState(pos);

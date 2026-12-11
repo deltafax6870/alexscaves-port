@@ -211,7 +211,7 @@ public class LuxtructosaurusEntity extends SauropodBaseEntity implements Enemy {
             }
             if (this.getAnimation() == ANIMATION_ROAR && this.getAnimationTick() >= 10 && this.getAnimationTick() < 55 && this.getAnimationTick() % 5 == 0 && this.isAlive()) {
                 BlockPos tephraSpawnAt = this.blockPosition().offset(random.nextInt(20) - 10, 2, random.nextInt(20) - 10);
-                while (tephraSpawnAt.getY() < Math.min(level().getMaxBuildHeight(), this.getBlockY() + 100) && !level().getBlockState(tephraSpawnAt).isSolid()) {
+                while (tephraSpawnAt.getY() < Math.min((level().getMaxY() + 1), this.getBlockY() + 100) && !level().getBlockState(tephraSpawnAt).isSolid()) {
                     tephraSpawnAt = tephraSpawnAt.above();
                 }
                 tephraSpawnAt = tephraSpawnAt.below();
@@ -612,7 +612,7 @@ public class LuxtructosaurusEntity extends SauropodBaseEntity implements Enemy {
                 int y = blockPos.getY();
                 for (int i = 0; i <= depth; i++) {
                     BlockState state = level().getBlockState(blockPos);
-                    if (blockPos.getY() <= level().getMinBuildHeight() || state.is(ACTagRegistry.UNMOVEABLE) || state.is(ACBlockRegistry.FISSURE_PRIMAL_MAGMA.get())) {
+                    if (blockPos.getY() <= level().getMinY() || state.is(ACTagRegistry.UNMOVEABLE) || state.is(ACBlockRegistry.FISSURE_PRIMAL_MAGMA.get())) {
                         break;
                     } else {
                         if (i < depth && !state.is(ACTagRegistry.REGENERATES_AFTER_PRIMORDIAL_BOSS_FIGHT)) {
@@ -633,7 +633,7 @@ public class LuxtructosaurusEntity extends SauropodBaseEntity implements Enemy {
     }
 
     private boolean canFissureMoveThrough(BlockPos.MutableBlockPos blockPos) {
-        if (blockPos.getY() <= level().getMinBuildHeight()) {
+        if (blockPos.getY() <= level().getMinY()) {
             return false;
         } else {
             BlockState state = level().getBlockState(blockPos);

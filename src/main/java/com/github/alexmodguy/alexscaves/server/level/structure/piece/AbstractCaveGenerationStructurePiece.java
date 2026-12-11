@@ -79,7 +79,7 @@ public abstract class AbstractCaveGenerationStructurePiece extends StructurePiec
             BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
             pos.set(this.chunkCorner.getX(), stopY, this.chunkCorner.getZ());
             if (chunkAccess != null && !biomeHolder.is(Biomes.PLAINS)) {
-                while (pos.getY() > level.getMinBuildHeight()) {
+                while (pos.getY() > level.getMinY()) {
                     pos.move(0, -8, 0);
                     int sectionIndex = chunkAccess.getSectionIndex(pos.getY());
                     if (sectionIndex >= 0 && sectionIndex < chunkAccess.getSections().length) {

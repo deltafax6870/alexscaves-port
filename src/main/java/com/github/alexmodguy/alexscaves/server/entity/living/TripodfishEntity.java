@@ -238,7 +238,7 @@ public class TripodfishEntity extends WaterAnimal implements Bucketable {
 
     private void doInitialPosing(LevelAccessor world) {
         BlockPos down = this.blockPosition();
-        while (!world.getFluidState(down).isEmpty() && down.getY() > world.getMinBuildHeight()) {
+        while (!world.getFluidState(down).isEmpty() && down.getY() > world.getMinY()) {
             down = down.below();
         }
         this.setPos(down.getX() + 0.5F, down.getY() + 1, down.getZ() + 0.5F);
@@ -397,7 +397,7 @@ public class TripodfishEntity extends WaterAnimal implements Bucketable {
         public void stop() {
             BlockPos ground = TripodfishEntity.this.blockPosition();
             int down = 0;
-            while (TripodfishEntity.this.level().getFluidState(ground).is(FluidTags.WATER) && down < 3 && ground.getY() > level().getMinBuildHeight()) {
+            while (TripodfishEntity.this.level().getFluidState(ground).is(FluidTags.WATER) && down < 3 && ground.getY() > level().getMinY()) {
                 ground = ground.below();
                 down++;
             }
@@ -414,7 +414,7 @@ public class TripodfishEntity extends WaterAnimal implements Bucketable {
             int range = 20;
             for (int i = 0; i < 15; i++) {
                 BlockPos blockPos = TripodfishEntity.this.blockPosition().offset(random.nextInt(range) - range / 2, random.nextInt(range) - range / 2, random.nextInt(range) - range / 2);
-                if (TripodfishEntity.this.level().getFluidState(blockPos).is(FluidTags.WATER) && blockPos.getY() > level().getMinBuildHeight()) {
+                if (TripodfishEntity.this.level().getFluidState(blockPos).is(FluidTags.WATER) && blockPos.getY() > level().getMinY()) {
                     result = blockPos;
                 }
             }
@@ -434,7 +434,7 @@ public class TripodfishEntity extends WaterAnimal implements Bucketable {
                 if (water == null) {
                     return null;
                 }
-                while (TripodfishEntity.this.level().getFluidState(water.below()).is(FluidTags.WATER) && water.getY() > level().getMinBuildHeight() + 1) {
+                while (TripodfishEntity.this.level().getFluidState(water.below()).is(FluidTags.WATER) && water.getY() > level().getMinY() + 1) {
                     water = water.below();
                 }
                 BlockState seafloorState = level().getBlockState(water.below());

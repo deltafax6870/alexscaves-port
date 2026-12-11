@@ -310,7 +310,7 @@ public class MineGuardianEntity extends Monster {
                 }
                 int belowAirBy = pos.getY() - blockPos.getY();
                 pos.set(blockPos);
-                while (!level.getFluidState(pos).isEmpty() && pos.getY() > level.getMinBuildHeight()) {
+                while (!level.getFluidState(pos).isEmpty() && pos.getY() > level.getMinY()) {
                     pos.move(0, -1, 0);
                 }
                 BlockState groundState = level.getBlockState(pos);

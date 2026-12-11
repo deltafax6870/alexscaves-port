@@ -280,7 +280,7 @@ public class GloomothEntity extends PathfinderMob implements UnderzealotSacrific
             BlockPos.MutableBlockPos above = new BlockPos.MutableBlockPos();
             above.set(pos);
             int k = 0;
-            while (iServerWorld.isEmptyBlock(above) && above.getY() < iServerWorld.getMaxBuildHeight()) {
+            while (iServerWorld.isEmptyBlock(above) && above.getY() < (iServerWorld.getMaxY() + 1)) {
                 above.move(0, 1, 0);
                 k++;
                 if (k > 4) {
@@ -321,7 +321,7 @@ public class GloomothEntity extends PathfinderMob implements UnderzealotSacrific
         BlockPos above = this.blockPosition();
         int upBy = 3 + random.nextInt(5);
         int k = 0;
-        while (world.isEmptyBlock(above) && above.getY() < level().getMaxBuildHeight() && k < upBy) {
+        while (world.isEmptyBlock(above) && above.getY() < (level().getMaxY() + 1) && k < upBy) {
             above = above.above();
             k++;
         }

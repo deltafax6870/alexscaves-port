@@ -282,7 +282,7 @@ public class LanternfishEntity extends WaterAnimal implements Bucketable {
 
     private void doInitialPosing(LevelAccessor world) {
         BlockPos down = this.blockPosition();
-        while (!world.getFluidState(down).isEmpty() && down.getY() > world.getMinBuildHeight()) {
+        while (!world.getFluidState(down).isEmpty() && down.getY() > world.getMinY()) {
             down = down.below();
         }
         this.setPos(down.getX() + 0.5F, down.getY() + 2, down.getZ() + 0.5F);
@@ -394,12 +394,12 @@ public class LanternfishEntity extends WaterAnimal implements Bucketable {
             BlockPos.MutableBlockPos move = new BlockPos.MutableBlockPos();
             BlockPos base;
             move.set(fish.getX(), fish.getY() + 1, fish.getZ());
-            while (move.getY() < level().getMaxBuildHeight() && level().getFluidState(move).is(FluidTags.WATER)) {
+            while (move.getY() < (level().getMaxY() + 1) && level().getFluidState(move).is(FluidTags.WATER)) {
                 move.move(0, 5, 0);
             }
             surfaceY = move.getY();
             move.set(fish.getX(), fish.getY() - 1, fish.getZ());
-            while (move.getY() > level().getMinBuildHeight() && level().getFluidState(move).is(FluidTags.WATER)) {
+            while (move.getY() > level().getMinY() && level().getFluidState(move).is(FluidTags.WATER)) {
                 move.move(0, -5, 0);
             }
             floorY = move.getY();
@@ -412,7 +412,7 @@ public class LanternfishEntity extends WaterAnimal implements Bucketable {
 
             for (int i = 0; i < 15; i++) {
                 BlockPos blockPos = base.offset(random.nextInt(range) - range / 2, random.nextInt(range) - range / 2, random.nextInt(range) - range / 2);
-                if (fish.level().getFluidState(blockPos).is(FluidTags.WATER) && blockPos.getY() > level().getMinBuildHeight() + 1) {
+                if (fish.level().getFluidState(blockPos).is(FluidTags.WATER) && blockPos.getY() > level().getMinY() + 1) {
                     return blockPos;
                 }
             }

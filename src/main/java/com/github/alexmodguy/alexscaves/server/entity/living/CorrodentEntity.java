@@ -261,7 +261,7 @@ public class CorrodentEntity extends Monster implements ICustomCollisions, IAnim
     private Vec3 calculateLightAbovePosition() {
         BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos();
         mutableBlockPos.set(this.getBlockX(), this.getBlockY(), this.getBlockZ());
-        while (mutableBlockPos.getY() < level().getMaxBuildHeight() && level().getBlockState(mutableBlockPos).isSuffocating(level(), mutableBlockPos)) {
+        while (mutableBlockPos.getY() < (level().getMaxY() + 1) && level().getBlockState(mutableBlockPos).isSuffocating(level(), mutableBlockPos)) {
             mutableBlockPos.move(0, 1, 0);
         }
         return new Vec3(this.getX(), mutableBlockPos.getY(), this.getZ());
@@ -487,7 +487,7 @@ public class CorrodentEntity extends Monster implements ICustomCollisions, IAnim
             if (def == PathType.LAVA || def == PathType.OPEN || def == PathType.WATER || def == PathType.WATER_BORDER || def == PathType.DANGER_OTHER || def == PathType.DAMAGE_FIRE || def == PathType.DANGER_POWDER_SNOW) {
                 return PathType.BLOCKED;
             }
-            return isSafeDig(context.level(), pos) && pos.getY() > context.level().getMinBuildHeight() ? PathType.WALKABLE : PathType.BLOCKED;
+            return isSafeDig(context.level(), pos) && pos.getY() > context.level().getMinY() ? PathType.WALKABLE : PathType.BLOCKED;
         }
     }
 

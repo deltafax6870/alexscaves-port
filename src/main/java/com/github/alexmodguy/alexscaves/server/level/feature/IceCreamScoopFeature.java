@@ -47,7 +47,7 @@ public class IceCreamScoopFeature extends Feature<IceCreamScoopFeatureConfigurat
                 int minFall = -3 - randomsource.nextInt(5);
                 pos.set(genAt.getX() + x, genAt.getY() + yAdd, genAt.getZ() + z);
                 BlockState lastState = null;
-                while(yAdd > 0 || level.getBlockState(pos.below()).canBeReplaced() && pos.getY() > level.getMinBuildHeight() && yAdd > minFall){
+                while(yAdd > 0 || level.getBlockState(pos.below()).canBeReplaced() && pos.getY() > level.getMinY() && yAdd > minFall){
                     pos.set(genAt.getX() + x, genAt.getY() + yAdd, genAt.getZ() + z);
                     double dist = yAdd >= 0 ? pos.distToLowCornerSqr(genAt.getX(), genAt.getY(), genAt.getZ()) : pos.distToLowCornerSqr(genAt.getX(), pos.getY(), genAt.getZ());
                     BlockState replacingState = level.getBlockState(pos);
@@ -75,7 +75,7 @@ public class IceCreamScoopFeature extends Feature<IceCreamScoopFeatureConfigurat
         }
         if(randomsource.nextFloat() < 0.5F){
             pos.set(genAt.getX(), genAt.getY() - 6, genAt.getZ());
-            while (level.getBlockState(pos).getBlock() instanceof IceCreamBlock && pos.getY() < level.getMaxBuildHeight() || pos.getY() < genAt.getY()){
+            while (level.getBlockState(pos).getBlock() instanceof IceCreamBlock && pos.getY() < (level.getMaxY() + 1) || pos.getY() < genAt.getY()){
                 boolean iceCreamOn = level.getBlockState(pos).getBlock() instanceof IceCreamBlock;
                 pos.move(0, 1, 0);
                 if(iceCreamOn && !(level.getBlockState(pos).getBlock() instanceof IceCreamBlock)){
