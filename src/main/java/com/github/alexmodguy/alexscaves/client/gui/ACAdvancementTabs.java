@@ -36,7 +36,7 @@ public class ACAdvancementTabs {
 
     public static void renderTabBackground(GuiGraphics guiGraphics, int topX, int topY, DisplayInfo displayInfo,
             double scrollX, double scrollY) {
-        float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float hoverProgress = getHoverChangeAmount(partialTick);
         float priorHoverProgress = 1F - hoverProgress;
         int fastColor = ARGB.srgbLerp(hoverProgress, previousHoverType.backgroundColor,

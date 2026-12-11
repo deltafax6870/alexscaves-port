@@ -308,7 +308,7 @@ public class ClientEvents {
     @SubscribeEvent
     public void computeCameraAngles(ViewportEvent.ComputeCameraAngles event) {
         Entity player = Minecraft.getInstance().getCameraEntity();
-        float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         if (player instanceof PossessesCamera watcherEntity) {
             Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON);
         }
@@ -404,7 +404,7 @@ public class ClientEvents {
     @OnlyIn(Dist.CLIENT)
     public void onPoseHand(EventPosePlayerHand event) {
         LivingEntity player = (LivingEntity) event.getEntityIn();
-        float f = Minecraft.getInstance().getTimer().getRealtimeDeltaTicks();
+        float f = Minecraft.getInstance().getDeltaTracker().getRealtimeDeltaTicks();
         float rightHandResistorShieldUseProgress = 0.0F;
         float leftHandResistorShieldUseProgress = 0.0F;
         float rightHandGalenaGauntletUseProgress = 0.0F;

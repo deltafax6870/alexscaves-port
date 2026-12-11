@@ -673,7 +673,7 @@ public class ClientProxy extends CommonProxy {
     }
 
     public float getPartialTicks() {
-        return Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        return Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
     }
 
     public void setSpelunkeryTutorialComplete(boolean completedTutorial) {
