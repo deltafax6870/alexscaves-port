@@ -1,26 +1,22 @@
-# Alex's Caves — NeoForge 1.21.1 port
+# Alex's Caves — NeoForge port workspace
 
-Unofficial 1.21.1 compatibility work based on [AlexModGuy/AlexsCaves](https://github.com/AlexModGuy/AlexsCaves), branch `1.21.1`.
-Original creators: Alexthe668, Noonyeyz, and the upstream contributors. See [LICENSE.md](LICENSE.md).
+Compatibility work based on [AlexModGuy/AlexsCaves](https://github.com/AlexModGuy/AlexsCaves). Original creators: Alexthe668, Noonyeyz, and upstream contributors. See [LICENSE.md](LICENSE.md) and [licenses](licenses) for attribution.
 
-Only Minecraft 1.21.1 is in scope. A later Minecraft version will be a separate user-requested phase.
-The supplied Forge 1.20.1 jar was decompiled locally for comparison; development uses upstream source.
+## Minecraft 26.1.2 status
 
-## Build
+The custom 26.1.2 branch is incomplete and does not currently produce a working production JAR. The native graphics fixtures exercise selected rendering adapters; passing a fixture does not establish that the complete mod builds or works.
 
-Requires Java 21 and the matching NeoForge Citadel library.
-The upstream Alex's Caves build assumed a sibling Citadel jar with a fixed local path.
-This repository accepts `-PcitadelJar=<path-to-jar>` and declares Citadel as required in its mod metadata.
+Published community NeoForge 26.1.2 releases are now available. Prefer evaluating these before duplicating the port:
 
-The dependency reference is [AlexModGuy/Citadel](https://github.com/AlexModGuy/Citadel), branch `1.21`, revision `badebf6505f56650fd770887329d82b1a88f3f79`.
-Build that revision and copy `citadel-1.21.1-2.7.1.jar` into `.local/dependencies/`, or supply its path explicitly:
+- [Alex's Caves Continued](https://www.curseforge.com/minecraft/mc-mods/alexs-caves-continued/files/9256338), [source](https://github.com/Codx-org/AlexsCavesContinued). Version 1.1.3 requires CodxLib and includes a relocated Citadel subset.
+- [Alex's Caves Fabric/NeoForge Port — NeoForge release](https://www.curseforge.com/minecraft/mc-mods/alexs-caves-fabric-neoforge-port/files/8470695), [NeoForge source](https://github.com/Thiov/alexscaves-neoforge). This alternative requires standalone Citadel.
 
-```sh
-bash gradlew build -PcitadelJar=<path-to-citadel-jar>
-```
+Both alternatives use the `alexscaves` mod ID; install one alternative at a time. Existing source work and measured rendering optimizations remain preserved here. Duplicate porting is deferred while evaluating published compatible releases. No community artifact is represented as a successful build of this repository.
 
-The default input is `.local/dependencies/citadel-1.21.1-2.7.1.jar`.
-Citadel stays a separate dependency; it is not bundled into the port jar.
-Validation: the upstream Citadel dependency and this mod both build successfully for NeoForge 1.21.1. The port artifact is `alexscaves-2.0.2-port-1.21.1.jar`. A successful build alone does not verify biomes, mobs, rendering, network packets, saved worlds, or mixin behavior.
+The current build configuration targets Minecraft 26.1.2, NeoForge 26.1.2.122 and Java 25. It requires a matching native Citadel JAR and matching JEI compile dependency. An explicit Citadel dependency may be supplied with `-PcitadelJar=<path-to-jar>`. Complete compilation and production gameplay verification remain outstanding.
 
-Original jars, decompilation, reference checkouts, credentials, build outputs, and logs are excluded from Git.
+## Earlier Minecraft 1.21.1 work
+
+The earlier source rebuild produced `alexscaves-2.0.2-port-1.21.1.jar`. That historical artifact is not a 26.1.2 build. A successful compile alone does not verify biomes, mobs, rendering, network packets, saved worlds or mixins.
+
+Original jars, decompilation, reference checkouts, credentials, build outputs and private test logs are excluded from Git.
