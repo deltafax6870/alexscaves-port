@@ -598,7 +598,7 @@ public class GumWormEntity extends Monster implements ICustomCollisions, KaijuMo
 
         boolean flag = this.lastHurtByPlayerTime > 0;
         if (this.shouldDropLoot(serverLevel) && serverLevel.getGameRules().get(GameRules.MOB_DROPS)) {
-            this.dropFromLootTable(damageSource, flag);
+            this.dropFromLootTable(serverLevel, damageSource, flag);
             this.dropCustomDeathLoot(serverLevel, damageSource, flag);
         }
 

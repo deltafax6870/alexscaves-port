@@ -553,9 +553,9 @@ public class GingerbreadManEntity extends Monster implements IAnimatedEntity, ID
     }
 
     @Override
-    protected void dropFromLootTable(DamageSource damageSource, boolean b) {
+    protected void dropFromLootTable(ServerLevel serverLevel, DamageSource damageSource, boolean b) {
         if(!this.isOvenSpawned()){
-            super.dropFromLootTable(damageSource, b);
+            super.dropFromLootTable(serverLevel, damageSource, b);
         }
     }
 

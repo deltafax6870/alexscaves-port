@@ -13,6 +13,7 @@ import com.github.alexthe666.citadel.server.entity.pathfinding.raycoms.AdvancedP
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -97,9 +98,9 @@ public class FerrouslimeEntity extends Monster {
     protected void checkFallDamage(double y, boolean onGroundIn, BlockState state, BlockPos pos) {
     }
 
-    protected void dropFromLootTable(DamageSource source, boolean b) {
+    protected void dropFromLootTable(ServerLevel serverLevel, DamageSource source, boolean b) {
         if (this.getHeadCount() <= 1) {
-            super.dropFromLootTable(source, b);
+            super.dropFromLootTable(serverLevel, source, b);
         }
     }
 
