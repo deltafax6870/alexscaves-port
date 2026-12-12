@@ -1,5 +1,7 @@
 # Alex's Caves — NeoForge port workspace
 
+[**Optimization report, benchmark data, and plots**](optimization.md) · [Reproduction and contribution guide](CONTRIBUTING.md)
+
 Compatibility work based on [AlexModGuy/AlexsCaves](https://github.com/AlexModGuy/AlexsCaves). Original creators: Alexthe668, Noonyeyz, and upstream contributors. See [LICENSE.md](LICENSE.md) and [licenses](licenses) for attribution.
 
 ## Minecraft 26.1.2 status

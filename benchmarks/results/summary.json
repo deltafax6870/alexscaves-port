@@ -1,0 +1,37 @@
+{
+  "title": "Alex\u2019s Caves legacy source experiment",
+  "comparison": "Pre-optimization compatible native operation versus optimized operation; not old Minecraft versus new Minecraft",
+  "platform": "Linux",
+  "java": 25,
+  "minecraft": "26.1.2",
+  "neoforge": "See original fixture source and retained records; no cross-version timing comparison claimed",
+  "data_file": "alexscaves-render-setup-cache-steady.csv",
+  "raw_data_sha256": "c2fa87baf67baa7a939a8ac735474879ed709c6f69f7e6ac87850e45e6fa6cd4",
+  "metrics": [
+    {
+      "metric": "Render setup CPU",
+      "unit": "nanoseconds / lookup",
+      "original_port": {
+        "median": 796.5274,
+        "samples": 30
+      },
+      "optimized": {
+        "median": 72.9633,
+        "samples": 30
+      }
+    },
+    {
+      "metric": "Render setup allocation",
+      "unit": "bytes / lookup",
+      "original_port": {
+        "median": 464.0,
+        "samples": 30
+      },
+      "optimized": {
+        "median": 0.0,
+        "samples": 30
+      }
+    }
+  ],
+  "privacy": "Only measurement values, units, sample counts, source revisions and checksums retained; no identities, paths, addresses, credentials or raw game logs."
+}
