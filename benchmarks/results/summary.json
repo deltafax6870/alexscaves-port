@@ -9,7 +9,7 @@
   "raw_data_sha256": "c2fa87baf67baa7a939a8ac735474879ed709c6f69f7e6ac87850e45e6fa6cd4",
   "metrics": [
     {
-      "metric": "Render setup CPU",
+      "metric": "Render setup lookup time",
       "unit": "nanoseconds / lookup",
       "original_port": {
         "median": 796.5274,

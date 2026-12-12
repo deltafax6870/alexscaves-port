@@ -10,7 +10,7 @@ The numbers describe only the operation named in each row.
 
 | Measured operation | Unit | Original median | Optimized median | Samples per variant |
 |---|---|---:|---:|---:|
-| Render setup CPU | nanoseconds / lookup | 796.527 | 72.9633 | 30 |
+| Render setup lookup time | nanoseconds / lookup | 796.527 | 72.9633 | 30 |
 | Render setup allocation | bytes / lookup | 464 | 0 | 30 |
 
 ![Original versus optimized measurements](benchmarks/results/original-vs-optimized.svg)
