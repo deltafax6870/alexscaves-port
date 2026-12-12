@@ -459,7 +459,7 @@ public class CommonEvents {
                     player.onEquippedItemBroken(itemInHand.getItem(), slot);
                     player.playSound(ACSoundRegistry.DISAPPOINTMENT.get());
                     if (!player.level().isClientSide()) {
-                        player.displayClientMessage(Component.translatable("item.alexscaves.natures_compass_warning"), true);
+                        player.sendOverlayMessage(Component.translatable("item.alexscaves.natures_compass_warning"));
                     }
                 }
             }

@@ -505,7 +505,7 @@ public abstract class DeepOneBaseEntity extends PathfinderMob implements IAnimat
                 if (newReaction == DeepOneReaction.HELPFUL) {
                     ACAdvancementTriggerRegistry.DEEP_ONE_HELPFUL.get().triggerForEntity(player);
                 }
-                player.displayClientMessage(Component.translatable("entity.alexscaves.deep_one.reaction_" + newReaction.toString().toLowerCase(Locale.ROOT)), true);
+                player.sendOverlayMessage(Component.translatable("entity.alexscaves.deep_one.reaction_" + newReaction.toString().toLowerCase(Locale.ROOT)));
             }
         }
     }
