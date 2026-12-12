@@ -32,20 +32,23 @@ public class CaveTabletLootModifier implements IGlobalLootModifier {
                     inst.group(
                                     ENTRY_CODEC.forGetter((configuration) -> configuration.biome),
                                     Codec.BOOL.fieldOf("replace").forGetter((configuration) -> configuration.replace),
+                                    Codec.INT.optionalFieldOf("priority", IGlobalLootModifier.DEFAULT_PRIORITY).forGetter(lm -> lm.priority),
                                     LOOT_CONDITIONS_CODEC.fieldOf("conditions").forGetter(lm -> lm.conditions)
                             )
                             .apply(inst, CaveTabletLootModifier::new));
 
     private final ResourceKey<Biome> biome;
     private final boolean replace;
+    private final int priority;
 
     private final LootItemCondition[] conditions;
 
     private final Predicate<LootContext> orConditions;
 
-    protected CaveTabletLootModifier(ResourceKey<Biome> biome, boolean replace, LootItemCondition[] conditionsIn) {
+    protected CaveTabletLootModifier(ResourceKey<Biome> biome, boolean replace, int priority, LootItemCondition[] conditionsIn) {
         this.biome = biome;
         this.replace = replace;
+        this.priority = priority;
         this.conditions = conditionsIn;
         this.orConditions = (context) -> {
             for (LootItemCondition condition : conditionsIn) {
@@ -112,5 +115,10 @@ public class CaveTabletLootModifier implements IGlobalLootModifier {
     @Override
     public MapCodec<? extends IGlobalLootModifier> codec() {
         return CODEC;
+    }
+
+    @Override
+    public int priority() {
+        return this.priority;
     }
 }
