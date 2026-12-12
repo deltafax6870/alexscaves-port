@@ -172,7 +172,7 @@ public abstract class AbstractMovingBlockEntity extends ACBaseEntity {
         readLegacyCompoundData(legacyTag);
     }
     private void readLegacyCompoundData(CompoundTag compound) {
-        if (compound.contains("BlockDataContainer", 10)) {
+        if (ACNbtUtils.containsCompound(compound, "BlockDataContainer")) {
             this.setAllBlockData(compound.getCompoundOrEmpty("BlockDataContainer"));
         }
     }

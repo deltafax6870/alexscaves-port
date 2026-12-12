@@ -341,10 +341,10 @@ public class MagnetronEntity extends Monster {
     }
     private void readLegacyCompoundData(CompoundTag compound) {
         this.setFormed(compound.getBooleanOr("Formed", false));
-        if (compound.contains("Blockstates", 10)) {
+        if (ACNbtUtils.containsCompound(compound, "Blockstates")) {
             this.entityData.set(BLOCKSTATES, compound.getCompoundOrEmpty("Blockstates"));
         }
-        if (compound.contains("BlockPoses", 10)) {
+        if (ACNbtUtils.containsCompound(compound, "BlockPoses")) {
             this.entityData.set(BLOCK_POSES, compound.getCompoundOrEmpty("BlockPoses"));
         }
     }

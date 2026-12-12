@@ -81,6 +81,10 @@ public final class ACNbtUtils {
         return tag.getIntArray(key).filter(encoded -> encoded.length == 4).isPresent();
     }
 
+    public static boolean containsCompound(CompoundTag tag, String key) {
+        return tag.get(key) instanceof CompoundTag;
+    }
+
     public static void putUUID(CompoundTag tag, String key, UUID value) {
         tag.putIntArray(key, UUIDUtil.uuidToIntArray(value));
     }
