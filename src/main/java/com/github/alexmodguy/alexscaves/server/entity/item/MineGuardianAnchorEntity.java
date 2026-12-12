@@ -153,7 +153,8 @@ public class MineGuardianAnchorEntity extends ACBaseEntity {
         return MovementEmission.EVENTS;
     }
 
-    public boolean canBeCollidedWith() {
+    @Override
+    public boolean canBeCollidedWith(Entity other) {
         return !this.isRemoved();
     }
 

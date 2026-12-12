@@ -570,7 +570,7 @@ public class SubmarineEntity extends Entity implements KeybindUsingMount {
         this.entityData.set(ACCELERATION, f);
     }
 
-    public boolean canBeCollidedWith() {
+    public boolean canBeCollidedWith(Entity other) {
         return !this.isRemoved();
     }
 

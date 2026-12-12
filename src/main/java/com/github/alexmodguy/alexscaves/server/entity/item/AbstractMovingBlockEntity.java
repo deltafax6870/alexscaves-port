@@ -262,7 +262,7 @@ public abstract class AbstractMovingBlockEntity extends ACBaseEntity {
     }
 
     @Override
-    public boolean canBeCollidedWith() {
+    public boolean canBeCollidedWith(Entity other) {
         return false;
     }
 }
