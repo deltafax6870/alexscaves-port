@@ -184,7 +184,7 @@ public class OccultGemItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flagIn) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (!tag.isEmpty() && tag.contains("BeholderPos")) {
             Optional<ResourceKey<Level>> optional = getBeholderDimension(tag);
@@ -192,9 +192,9 @@ public class OccultGemItem extends Item {
             if (optional.isPresent() && blockposOpt.isPresent()) {
                 BlockPos blockpos = blockposOpt.get();
                 Component untranslated = Component.translatable("item.alexscaves.occult_gem.desc", blockpos.getX(), blockpos.getY(), blockpos.getZ()).withStyle(ChatFormatting.GRAY);
-                tooltip.add(untranslated);
+                tooltip.accept(untranslated);
             }
         }
-        super.appendHoverText(stack, context, tooltip, flagIn);
+        super.appendHoverText(stack, context, display, tooltip, flagIn);
     }
 }

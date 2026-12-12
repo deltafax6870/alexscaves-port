@@ -225,7 +225,7 @@ public class TotemOfPossessionItem extends Item implements UpdatesStackTags {
 
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flagIn) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (!tag.isEmpty()) {
             Tag entity = tag.get("BoundEntityTag");
@@ -233,11 +233,11 @@ public class TotemOfPossessionItem extends Item implements UpdatesStackTags {
                 Optional<EntityType<?>> optional = EntityType.byString(((CompoundTag) entity).getStringOr("id", ""));
                 if (optional.isPresent()) {
                     Component untranslated = optional.get().getDescription().copy().withStyle(ChatFormatting.GRAY);
-                    tooltip.add(untranslated);
+                    tooltip.accept(untranslated);
                 }
             }
         }
-        super.appendHoverText(stack, context, tooltip, flagIn);
+        super.appendHoverText(stack, context, display, tooltip, flagIn);
     }
 
     public static UUID getBoundEntityUUID(ItemStack stack) {

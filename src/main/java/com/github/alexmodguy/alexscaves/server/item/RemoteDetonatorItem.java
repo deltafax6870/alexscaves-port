@@ -178,7 +178,7 @@ public class RemoteDetonatorItem extends Item {
 
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flagIn) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         if (tag.contains("BombPos")) {
             Optional<ResourceKey<Level>> optional = getBombDimension(tag);
@@ -186,9 +186,9 @@ public class RemoteDetonatorItem extends Item {
             if (optional.isPresent() && blockposOpt.isPresent()) {
                 BlockPos blockpos = blockposOpt.get();
                 Component untranslated = Component.translatable("item.alexscaves.remote_detonator.desc", blockpos.getX(), blockpos.getY(), blockpos.getZ()).withStyle(ChatFormatting.GRAY);
-                tooltip.add(untranslated);
+                tooltip.accept(untranslated);
             }
         }
-        super.appendHoverText(stack, context, tooltip, flagIn);
+        super.appendHoverText(stack, context, display, tooltip, flagIn);
     }
 }
