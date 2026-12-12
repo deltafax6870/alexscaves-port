@@ -843,7 +843,7 @@ public class TremorzillaEntity extends DinosaurEntity implements KeybindUsingMou
                     BlockPos ground = BlockPos.containing(groundedVec.subtract(0, 0.5F, 0));
                     BlockState state = this.level().getBlockState(ground);
                     if (state.isSolid()) {
-                        level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state), true, center.x + extraX, ground.getY() + extraY, center.z + extraZ, motionX, motionY, motionZ);
+                        level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state), true, false, center.x + extraX, ground.getY() + extraY, center.z + extraZ, motionX, motionY, motionZ);
                     }
                 }
             }

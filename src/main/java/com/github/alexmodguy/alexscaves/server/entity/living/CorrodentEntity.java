@@ -194,16 +194,16 @@ public class CorrodentEntity extends Monster implements ICustomCollisions, IAnim
                 BlockState onState = this.getBlockStateOn();
                 if (surfaceState.isSolid()) {
                     Vec3 head = new Vec3(0, 0, 0.7F).yRot(-this.yBodyRot * ((float) Math.PI / 180F)).add(this.getX(), surfacePosition.y, this.getZ());
-                    level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, surfaceState), true, head.x, head.y, head.z, random.nextFloat() - 0.5F, random.nextFloat() + 0.5F, random.nextFloat() - 0.5F);
+                    level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, surfaceState), true, false, head.x, head.y, head.z, random.nextFloat() - 0.5F, random.nextFloat() + 0.5F, random.nextFloat() - 0.5F);
                     for (int i = 0; i < 4 + random.nextInt(4); i++) {
                         float j = (float) Math.pow(i, 0.75F);
                         Vec3 offset = new Vec3(i % 2 == 0 ? -j * 0.2F : j * 0.2F, 0, -0.3F * i).yRot(-this.yBodyRot * ((float) Math.PI / 180F));
-                        level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, surfaceState), true, offset.x + head.x, offset.y + head.y, offset.z + head.z, (random.nextFloat() - 0.5F) * 0.2F + offset.x, (random.nextFloat() - 0.5F) * 0.2F + offset.y, (random.nextFloat() - 0.5F) * 0.2F + offset.z);
+                        level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, surfaceState), true, false, offset.x + head.x, offset.y + head.y, offset.z + head.z, (random.nextFloat() - 0.5F) * 0.2F + offset.x, (random.nextFloat() - 0.5F) * 0.2F + offset.y, (random.nextFloat() - 0.5F) * 0.2F + offset.z);
                     }
                 }
                 if (onState.isSolid()) {
                     for (int i = 0; i < 2 + random.nextInt(2); i++) {
-                        level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, onState), true, this.getRandomX(0.8F), this.getRandomY(), this.getRandomZ(0.8F), (random.nextFloat() - 0.5F) * 0.2F, (random.nextFloat() - 0.5F) * 0.2F, (random.nextFloat() - 0.5F) * 0.2F);
+                        level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, onState), true, false, this.getRandomX(0.8F), this.getRandomY(), this.getRandomZ(0.8F), (random.nextFloat() - 0.5F) * 0.2F, (random.nextFloat() - 0.5F) * 0.2F, (random.nextFloat() - 0.5F) * 0.2F);
                     }
                 }
             }
@@ -230,7 +230,7 @@ public class CorrodentEntity extends Monster implements ICustomCollisions, IAnim
                 BlockState groundState = this.level().getBlockState(ground);
                 if (groundState.isSolid()) {
                     if (level().isClientSide()) {
-                        level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, groundState), true, this.getX() + extraX, ground.getY() + extraY, this.getZ() + extraZ, motionX, motionY, motionZ);
+                        level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, groundState), true, false, this.getX() + extraX, ground.getY() + extraY, this.getZ() + extraZ, motionX, motionY, motionZ);
                     }
                 }
             }

@@ -242,7 +242,7 @@ public class ForsakenEntity extends Monster implements IAnimatedEntity, ShakesSc
                         BlockState groundState = this.level().getBlockState(ground);
                         if (groundState.isSolid()) {
                             if (level().isClientSide()) {
-                                level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, groundState), true, smashPos.x + extraX, ground.getY() + extraY, smashPos.z + extraZ, motionX, motionY, motionZ);
+                                level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, groundState), true, false, smashPos.x + extraX, ground.getY() + extraY, smashPos.z + extraZ, motionX, motionY, motionZ);
                             }
                         }
                     }
