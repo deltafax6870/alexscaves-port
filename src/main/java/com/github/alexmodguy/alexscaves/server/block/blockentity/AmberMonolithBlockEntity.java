@@ -258,7 +258,7 @@ public class AmberMonolithBlockEntity extends BlockEntity {
         if (packet != null && packet.getTag() != null) {
             if (packet.getTag().contains("EntityType")) {
                 String str = packet.getTag().getStringOr("EntityType", "");
-                this.spawnType = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str));
+                this.spawnType = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str)).map(reference -> reference.value()).orElse(null);
             }
             this.spawnCount = packet.getTag().getIntOr("SpawnCount", 0);
             this.spawnsMobIn = packet.getTag().getIntOr("SpawnMobsIn", 0);
@@ -277,7 +277,7 @@ public class AmberMonolithBlockEntity extends BlockEntity {
 
         if (tag.contains("EntityType")) {
             String str = tag.getStringOr("EntityType", "");
-            this.spawnType = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str));
+            this.spawnType = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str)).map(reference -> reference.value()).orElse(null);
         }
         this.spawnCount = tag.getIntOr("SpawnCount", 0);
         this.spawnsMobIn = tag.getIntOr("SpawnMobsIn", 0);

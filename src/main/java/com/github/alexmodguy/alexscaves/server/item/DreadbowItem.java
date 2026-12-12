@@ -61,7 +61,7 @@ public class DreadbowItem extends ProjectileWeaponItem implements UpdatesStackTa
         CompoundTag tag = getCustomData(itemStackIn);
         if(tag.contains("LastUsedArrowType")) {
             String str = tag.getStringOr("LastUsedArrowType", "");
-            return BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str));
+            return BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str)).map(reference -> reference.value()).orElse(null);
         }
         return null;
     }

@@ -98,7 +98,7 @@ public class HologramProjectorBlockEntity extends BlockEntity {
 
         if (tag.contains("EntityType")) {
             String str = tag.getStringOr("EntityType", "");
-            this.entityType = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str));
+            this.entityType = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str)).map(reference -> reference.value()).orElse(null);
         }
         if (tag.contains("EntityTag")) {
             this.entityTag = tag.getCompoundOrEmpty("EntityTag");
@@ -147,7 +147,7 @@ public class HologramProjectorBlockEntity extends BlockEntity {
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
         if (tag.contains("EntityType")) {
             String str = tag.getStringOr("EntityType", "");
-            this.entityType = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str));
+            this.entityType = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse(str)).map(reference -> reference.value()).orElse(null);
         }
         this.entityTag = tag.getCompoundOrEmpty("EntityTag");
         this.rotation = tag.getFloatOr("Rotation", 0.0F);
