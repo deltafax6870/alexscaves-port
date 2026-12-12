@@ -45,6 +45,7 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.phys.AABB;
 import org.apache.commons.lang3.mutable.MutableInt;
 
@@ -333,7 +334,7 @@ public class ConversionCrucibleBlockEntity extends BlockEntity {
         AABB aabb = new AABB(pos.getX() - 32, pos.getY() - 32, pos.getZ() - 32, pos.getX() + 32, pos.getY() + 32, pos.getZ() + 32);
         for (Player player : level.getEntitiesOfClass(Player.class, aabb, EntitySelector.NO_SPECTATORS)) {
             ACAdvancementTriggerRegistry.CONVERT_BIOME.get().triggerForEntity(player);
-            if (biomeHolder.get().is(BiomeTags.IS_NETHER) && this.level.dimensionType().bedWorks()) {
+            if (biomeHolder.get().is(BiomeTags.IS_NETHER) && this.level.environmentAttributes().getDimensionValue(EnvironmentAttributes.BED_RULE).canSetSpawn(this.level)) {
                 ACAdvancementTriggerRegistry.CONVERT_NETHER_BIOME.get().triggerForEntity(player);
             }
         }
@@ -353,7 +354,7 @@ public class ConversionCrucibleBlockEntity extends BlockEntity {
             MutableInt mutableint = new MutableInt(0);
             for(ChunkAccess chunkaccess1 : list) {
                 chunkaccess1.fillBiomesFromNoise(makeResolver(mutableint, chunkaccess1, biomeConversionBox, width, biomeHolder.get()), serverLevel.getChunkSource().randomState().sampler());
-                chunkaccess1.setUnsaved(true);
+                chunkaccess1.markUnsaved();
             }
             serverLevel.getChunkSource().chunkMap.resendBiomesForChunks(list);
         }
@@ -463,10 +464,14 @@ public class ConversionCrucibleBlockEntity extends BlockEntity {
     private void writeLegacyCompoundData(CompoundTag compound, HolderLookup.Provider registries) {
 
         if (this.wantStack != null && !this.wantStack.isEmpty()) {
-            compound.put("WantStack", this.wantStack.saveOptional(registries));
+            var itemStackOutput = ACNbtUtils.createOutput(registries);
+            itemStackOutput.store("WantStack", ItemStack.CODEC, this.wantStack);
+            compound.merge(itemStackOutput.buildResult());
         }
         if (this.displayStack != null && !this.displayStack.isEmpty()) {
-            compound.put("DisplayStack", this.displayStack.saveOptional(registries));
+            var itemStackOutput = ACNbtUtils.createOutput(registries);
+            itemStackOutput.store("DisplayStack", ItemStack.CODEC, this.displayStack);
+            compound.merge(itemStackOutput.buildResult());
         }
         if (convertingToBiome != null) {
             compound.putString("ConvertingToBiome", convertingToBiome.identifier().toString());
@@ -494,10 +499,10 @@ public class ConversionCrucibleBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+    public void handleUpdateTag(ValueInput input) {
         displayStack = ItemStack.EMPTY;
         wantStack = ItemStack.EMPTY;
-        loadAdditional(tag, registries);
+        this.loadWithComponents(input);
     }
 
     public void markUpdated() {
@@ -630,7 +635,7 @@ public class ConversionCrucibleBlockEntity extends BlockEntity {
         if (BIOME_COLORS.containsKey(holder)) {
             return BIOME_COLORS.get(holder);
         } else {
-            int fogColor = holder.get().value().getFogColor();
+            int fogColor = holder.get().value().getAttributes().applyModifier(EnvironmentAttributes.FOG_COLOR, EnvironmentAttributes.FOG_COLOR.defaultValue());
             int color;
             if (ACBiomeRegistry.getBiomeTabletColor(holder.get().key()) != -1) {
                 color = ACBiomeRegistry.getBiomeTabletColor(holder.get().key());
