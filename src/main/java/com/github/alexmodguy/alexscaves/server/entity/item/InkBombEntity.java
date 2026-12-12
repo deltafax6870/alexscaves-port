@@ -116,7 +116,7 @@ public class InkBombEntity extends ThrowableItemProjectile {
             this.discard();
             AreaEffectCloud areaeffectcloud = new AreaEffectCloud(this.level(), this.getX(), this.getY() + 0.2F, this.getZ());
             areaeffectcloud.setParticle(isGlowingBomb() ? ParticleTypes.GLOW_SQUID_INK : ParticleTypes.SQUID_INK);
-            areaeffectcloud.setPotionContents(new PotionContents(java.util.Optional.empty(), java.util.Optional.of(0), java.util.List.of()));
+            areaeffectcloud.setPotionContents(new PotionContents(java.util.Optional.empty(), java.util.Optional.of(0), java.util.List.of(), java.util.Optional.empty()));
             areaeffectcloud.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100));
             if (isGlowingBomb()) {
                 areaeffectcloud.addEffect(new MobEffectInstance(MobEffects.GLOWING, 300));

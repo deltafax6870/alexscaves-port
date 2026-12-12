@@ -268,7 +268,7 @@ public class NuclearFurnaceBlockEntity extends BaseContainerBlockEntity implemen
         } else {
             AreaEffectCloud areaeffectcloud = new AreaEffectCloud(level, vec3.x, vec3.y - 1F, vec3.z);
             areaeffectcloud.setParticle(ACParticleRegistry.GAMMAROACH.get());
-            areaeffectcloud.setPotionContents(new PotionContents(java.util.Optional.empty(), java.util.Optional.of(0X77D60E), java.util.List.of()));
+            areaeffectcloud.setPotionContents(new PotionContents(java.util.Optional.empty(), java.util.Optional.of(0X77D60E), java.util.List.of(), java.util.Optional.empty()));
             areaeffectcloud.addEffect(new MobEffectInstance(ACEffectRegistry.IRRADIATED, 9600, this.getCriticality()));
             areaeffectcloud.setRadius(8.0F);
             areaeffectcloud.setDuration(12000);
