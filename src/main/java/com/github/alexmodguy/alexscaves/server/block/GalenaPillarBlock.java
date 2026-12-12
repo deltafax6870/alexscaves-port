@@ -37,7 +37,7 @@ public class GalenaPillarBlock extends RotatedPillarBlock {
         return this.defaultBlockState().setValue(AXIS, axis).setValue(SHAPE, getShapeInt(levelaccessor, context.getClickedPos(), axis));
     }
 
-    public int getShapeInt(LevelAccessor levelAccessor, BlockPos pos, Direction.Axis axis) {
+    public int getShapeInt(LevelReader levelAccessor, BlockPos pos, Direction.Axis axis) {
         Direction belowDir = Direction.UP;
         Direction aboveDir = Direction.UP;
         switch (axis) {
