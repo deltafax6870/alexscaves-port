@@ -185,6 +185,13 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void clientInit(IEventBus modEventBus) {
         NeoForge.EVENT_BUS.register(new ClientEvents());
+        var queuedEffects=new com.github.alexmodguy.alexscaves.client.render.state.ACLevelGeometry(Identifier.fromNamespaceAndPath(AlexsCaves.MODID,"queued_effects"),java.util.List.of(
+            (event,pose,buffers)->HologramProjectorBlockRenderer.extractQueued(pose,event.getCamera(),event.getDeltaTracker().getGameTimeDeltaPartialTick(false),buffers),
+            (event,pose,buffers)->LicowitchRenderer.extractQueued(pose,event.getCamera(),event.getDeltaTracker().getGameTimeDeltaPartialTick(false),buffers),
+            (event,pose,buffers)->AmbersolBlockRenderer.extractQueued(pose,event.getCamera(),event.getDeltaTracker().getGameTimeDeltaPartialTick(false),buffers)));
+        NeoForge.EVENT_BUS.addListener(queuedEffects::extract);
+        NeoForge.EVENT_BUS.addListener(queuedEffects::submit);
+        NeoForge.EVENT_BUS.addListener(com.github.alexmodguy.alexscaves.client.render.state.ACBlockBreakingQueue::extract);
         modEventBus.addListener(ClientLayerRegistry::addLayers);
         modEventBus.addListener(ClientLayerRegistry::registerStateModifiers);
         modEventBus.addListener(this::bakeModels);

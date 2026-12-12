@@ -289,21 +289,6 @@ public class ClientEvents {
                         multibuffersource$buffersource, event.getPartialTick().getGameTimeDeltaPartialTick(false), true,
                         1);
             }
-            RenderSystem.runAsFancy(() -> HologramProjectorBlockRenderer.renderEntireBatch(event.getLevelRenderer(),
-                    event.getPoseStack(), event.getRenderTick(), event.getCamera(),
-                    event.getPartialTick().getGameTimeDeltaPartialTick(false)));
-            RenderSystem.runAsFancy(() -> CorrodentRenderer.renderEntireBatch(event.getLevelRenderer(),
-                    event.getPoseStack(), event.getRenderTick(), event.getCamera(),
-                    event.getPartialTick().getGameTimeDeltaPartialTick(false)));
-            RenderSystem.runAsFancy(() -> LicowitchRenderer.renderEntireBatch(event.getLevelRenderer(),
-                    event.getPoseStack(), event.getRenderTick(), event.getCamera(),
-                    event.getPartialTick().getGameTimeDeltaPartialTick(false)));
-        }
-        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS
-                && AlexsCaves.CLIENT_CONFIG.ambersolShines.get()) {
-            RenderSystem.runAsFancy(() -> AmbersolBlockRenderer.renderEntireBatch(event.getLevelRenderer(),
-                    event.getPoseStack(), event.getRenderTick(), event.getCamera(),
-                    event.getPartialTick().getGameTimeDeltaPartialTick(false)));
         }
     }
 

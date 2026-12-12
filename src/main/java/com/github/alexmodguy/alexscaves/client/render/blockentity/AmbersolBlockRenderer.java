@@ -40,24 +40,27 @@ public class AmbersolBlockRenderer<T extends AmbersolBlockEntity> implements ACB
     public AmbersolBlockRenderer(BlockEntityRendererProvider.Context rendererDispatcherIn) {
     }
 
-    public static void renderEntireBatch(LevelRenderer levelRenderer, PoseStack poseStack, int renderTick, Camera camera, float partialTick) {
-        if (!allOnScreen.isEmpty()) {
-            List<BlockPos> sortedPoses = new ArrayList<BlockPos>(allOnScreen.keySet());
-            Collections.sort(sortedPoses, (blockPos1, blockPos2) -> sortBlockPos(camera, blockPos1, blockPos2));
-            poseStack.pushPose();
-            Vec3 cameraPos = camera.position();
-            poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
-            MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
-            for (BlockPos pos : sortedPoses) {
-                Vec3 blockAt = Vec3.atCenterOf(pos);
-                poseStack.pushPose();
-                poseStack.translate(blockAt.x, blockAt.y, blockAt.z);
-                renderAt(allOnScreen.get(pos), partialTick, poseStack, multibuffersource$buffersource);
-                poseStack.popPose();
+    public static void extractQueued(PoseStack poseStack, Camera camera, float partialTick, MultiBufferSource buffers) {
+        try {
+            if (com.github.alexmodguy.alexscaves.AlexsCaves.CLIENT_CONFIG.ambersolShines.get()) {
+                if (!allOnScreen.isEmpty()) {
+                    List<BlockPos> sortedPoses = new ArrayList<BlockPos>(allOnScreen.keySet());
+                    Collections.sort(sortedPoses, (blockPos1, blockPos2) -> sortBlockPos(camera, blockPos1, blockPos2));
+                    poseStack.pushPose();
+                    Vec3 cameraPos = camera.position();
+                    poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
+                    MultiBufferSource multibuffersource$buffersource = buffers;
+                    for (BlockPos pos : sortedPoses) {
+                        Vec3 blockAt = Vec3.atCenterOf(pos);
+                        poseStack.pushPose();
+                        poseStack.translate(blockAt.x, blockAt.y, blockAt.z);
+                        renderAt(allOnScreen.get(pos), partialTick, poseStack, multibuffersource$buffersource);
+                        poseStack.popPose();
+                    }
+                    poseStack.popPose();
+                }
             }
-            poseStack.popPose();
-        }
-        allOnScreen.clear();
+        } finally {allOnScreen.clear();}
     }
 
     private static int sortBlockPos(Camera camera, BlockPos blockPos1, BlockPos blockPos2) {

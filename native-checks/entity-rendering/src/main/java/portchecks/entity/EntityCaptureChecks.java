@@ -33,6 +33,7 @@ public final class EntityCaptureChecks {
         bus.addListener((EntityRenderersEvent.RegisterRenderers event)->event.registerEntityRenderer(EntityType.PIG,Renderer::new));
         bus.addListener((net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent event)->com.github.alexmodguy.alexscaves.client.render.ACRenderTypes.registerPipelines(event::registerPipeline));
         BlockEntityCaptureChecks.register(bus);
+        LevelEffectsCaptureChecks.register();
         NeoForge.EVENT_BUS.addListener(this::tick);
     }
     private void tick(ClientTickEvent.Post event){
@@ -59,6 +60,7 @@ public final class EntityCaptureChecks {
             client.getSingleplayerServer().execute(()->{
                 var server=client.getSingleplayerServer();var player=server.getPlayerList().getPlayers().getFirst();var level=server.overworld();
                 BlockEntityCaptureChecks.spawn(level,player);
+                LevelEffectsCaptureChecks.spawn(level,player);
                 for(int index=0;index<2;index++){
                     var pig=EntityType.PIG.create(level,EntitySpawnReason.TRIGGERED);if(pig==null)throw new AssertionError("Native pig creation failed");
                     pig.setPos(player.getX()+(index==0?-1.2:1.2),player.getY(),player.getZ()+4);pig.setNoAi(true);
@@ -77,6 +79,7 @@ public final class EntityCaptureChecks {
             if(state.geometry==null || state.geometry.batches().isEmpty() || state.geometry.items().size()!=2 || state.geometry.blocks().size()!=1 || state.geometry.entities().size()!=1 || state.geometry.entities().getFirst().state().entityType!=EntityType.COW)throw new AssertionError("Model/item commands were not extracted");
         }
         BlockEntityCaptureChecks.verify(client);
+        LevelEffectsCaptureChecks.verify();
         if(PROJECTED_ATLASES.size()!=2)throw new AssertionError("Projected models must bind their actual item and block atlases: "+PROJECTED_ATLASES);
         try {QuadCaptureChecks.run();} catch(Exception error){throw new RuntimeException(error);}
         screenshot=true;Screenshot.takeScreenshot(client.getMainRenderTarget(),image->{try(image){image.writeToFile(Path.of("native-entity-capture.png"));captured=true;}catch(Throwable error){failure=error;}});

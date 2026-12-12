@@ -47,25 +47,25 @@ public class HologramProjectorBlockRenderer<T extends HologramProjectorBlockEnti
     public HologramProjectorBlockRenderer(BlockEntityRendererProvider.Context rendererDispatcherIn) {
     }
 
-    public static void renderEntireBatch(LevelRenderer levelRenderer, PoseStack poseStack, int renderTick, Camera camera, float partialTick) {
-        if (!allOnScreen.isEmpty()) {
-            List<BlockPos> sortedPoses = new ArrayList<BlockPos>(allOnScreen.keySet());
-            Collections.sort(sortedPoses, (blockPos1, blockPos2) -> sortBlockPos(camera, blockPos1, blockPos2));
-            poseStack.pushPose();
-            Vec3 cameraPos = camera.position();
-            poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
-            for (BlockPos pos : sortedPoses) {
-                MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().bufferSource();
-                Vec3 blockAt = Vec3.atCenterOf(pos);
+    public static void extractQueued(PoseStack poseStack, Camera camera, float partialTick, MultiBufferSource buffers) {
+        try {
+            if (!allOnScreen.isEmpty()) {
+                List<BlockPos> sortedPoses = new ArrayList<BlockPos>(allOnScreen.keySet());
+                Collections.sort(sortedPoses, (blockPos1, blockPos2) -> sortBlockPos(camera, blockPos1, blockPos2));
                 poseStack.pushPose();
-                poseStack.translate(blockAt.x, blockAt.y, blockAt.z);
-                renderAt(allOnScreen.get(pos), partialTick, poseStack, multibuffersource$buffersource);
+                Vec3 cameraPos = camera.position();
+                poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
+                for (BlockPos pos : sortedPoses) {
+                    MultiBufferSource multibuffersource$buffersource = buffers;
+                    Vec3 blockAt = Vec3.atCenterOf(pos);
+                    poseStack.pushPose();
+                    poseStack.translate(blockAt.x, blockAt.y, blockAt.z);
+                    renderAt(allOnScreen.get(pos), partialTick, poseStack, multibuffersource$buffersource);
+                    poseStack.popPose();
+                }
                 poseStack.popPose();
-                multibuffersource$buffersource.endBatch();
             }
-            poseStack.popPose();
-        }
-        allOnScreen.clear();
+        } finally {allOnScreen.clear();}
     }
 
     private static int sortBlockPos(Camera camera, BlockPos blockPos1, BlockPos blockPos2) {

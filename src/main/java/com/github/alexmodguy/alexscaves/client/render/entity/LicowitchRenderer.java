@@ -56,37 +56,38 @@ public class LicowitchRenderer extends ACMobRenderer<LicowitchEntity, LicowitchM
         this.addLayer(new TeleportingDoubleLayer());
     }
 
-    public static void renderEntireBatch(LevelRenderer levelRenderer, PoseStack posestack, int renderTick, Camera camera, float partialTick) {
-        for (LicowitchEntity licowitch : allTeleportingLicowitchOnScreen) {
-            Vec3 to = licowitch.getTeleportingToPos();
-            float progress = licowitch.getTeleportingProgress(partialTick);
-            if (to != null && progress > 0) {
-                Vec3 cameraPos = camera.position();
-                float scale = 0.9375F;
-                float bodyYaw = licowitch.yBodyRotO + (licowitch.yBodyRot - licowitch.yBodyRotO) * partialTick;
-                float headYaw = Mth.rotLerp(partialTick, licowitch.yHeadRotO, licowitch.yHeadRot);
-                float netHeadYaw = headYaw - bodyYaw;
-                float headPitch = Mth.rotLerp(partialTick, licowitch.xRotO, licowitch.getXRot());
-                try {
-                    posestack.pushPose();
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
+    public static void extractQueued(PoseStack posestack, Camera camera, float partialTick, MultiBufferSource buffers) {
+        try {
+            for (LicowitchEntity licowitch : allTeleportingLicowitchOnScreen) {
+                Vec3 to = licowitch.getTeleportingToPos();
+                float progress = licowitch.getTeleportingProgress(partialTick);
+                if (to != null && progress > 0) {
+                    Vec3 cameraPos = camera.position();
+                    float scale = 0.9375F;
+                    float bodyYaw = licowitch.yBodyRotO + (licowitch.yBodyRot - licowitch.yBodyRotO) * partialTick;
+                    float headYaw = Mth.rotLerp(partialTick, licowitch.yHeadRotO, licowitch.yHeadRot);
+                    float netHeadYaw = headYaw - bodyYaw;
+                    float headPitch = Mth.rotLerp(partialTick, licowitch.xRotO, licowitch.getXRot());
+                    try {
+                        posestack.pushPose();
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                    posestack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
+                    posestack.translate(to.x, to.y + 1.5F, to.z);
+                    posestack.scale(-scale, -scale, scale);
+                    posestack.mulPose(Axis.YN.rotationDegrees(180 - bodyYaw));
+                    MultiBufferSource bufferSource = buffers;
+                    VertexConsumer textureBuffer = bufferSource.getBuffer(RenderTypes.entityTranslucentCullItemTarget(LicowitchRenderer.TEXTURE));
+                    TELEPORTING_MODEL.setupAnim(licowitch, licowitch.walkAnimation.position(partialTick), licowitch.walkAnimation.speed(partialTick), licowitch.tickCount + partialTick, netHeadYaw, headPitch);
+                    TELEPORTING_MODEL.renderToBuffer(posestack, textureBuffer, 240, ACLivingEntityRenderer.getOverlayCoords(licowitch, 0.0F), ColorUtil.packColor(1.0F, 1.0F - (1F - progress), 1.0F, progress));
+                    com.github.alexmodguy.alexscaves.client.render.state.ACGeometrySnapshot.requestEffect(ClientProxy.PURPLE_WITCH_SHADER);
+                    VertexConsumer witchEffectBuffer = bufferSource.getBuffer(ACRenderTypes.getPurpleWitch(LicowitchRenderer.TEXTURE));
+                    TELEPORTING_MODEL.renderToBuffer(posestack, witchEffectBuffer, 240, ACLivingEntityRenderer.getOverlayCoords(licowitch, 0.0F), ColorUtil.packColor(1.0F, 0.0F, 1.0F, progress));
+                    posestack.popPose();
                 }
-                posestack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
-                posestack.translate(to.x, to.y + 1.5F, to.z);
-                posestack.scale(-scale, -scale, scale);
-                posestack.mulPose(Axis.YN.rotationDegrees(180 - bodyYaw));
-                MultiBufferSource.BufferSource bufferSource = Minecraft.getInstance().renderBuffers().bufferSource();
-                VertexConsumer textureBuffer = bufferSource.getBuffer(RenderTypes.entityTranslucentCullItemTarget(LicowitchRenderer.TEXTURE));
-                TELEPORTING_MODEL.setupAnim(licowitch, licowitch.walkAnimation.position(partialTick), licowitch.walkAnimation.speed(partialTick), licowitch.tickCount + partialTick, netHeadYaw, headPitch);
-                TELEPORTING_MODEL.renderToBuffer(posestack, textureBuffer, 240, ACLivingEntityRenderer.getOverlayCoords(licowitch, 0.0F), ColorUtil.packColor(1.0F, 1.0F - (1F - progress), 1.0F, progress));
-                com.github.alexmodguy.alexscaves.client.render.state.ACGeometrySnapshot.requestEffect(ClientProxy.PURPLE_WITCH_SHADER);
-                VertexConsumer witchEffectBuffer = bufferSource.getBuffer(ACRenderTypes.getPurpleWitch(LicowitchRenderer.TEXTURE));
-                TELEPORTING_MODEL.renderToBuffer(posestack, witchEffectBuffer, 240, ACLivingEntityRenderer.getOverlayCoords(licowitch, 0.0F), ColorUtil.packColor(1.0F, 0.0F, 1.0F, progress));
-                posestack.popPose();
             }
-        }
-        allTeleportingLicowitchOnScreen.clear();
+        } finally {allTeleportingLicowitchOnScreen.clear();}
     }
 
     public void render(LicowitchEntity entityIn, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn) {

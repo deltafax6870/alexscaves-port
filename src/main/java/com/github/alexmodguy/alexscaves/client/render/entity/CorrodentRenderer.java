@@ -30,7 +30,6 @@ import java.util.Map;
 public class CorrodentRenderer extends ACMobRenderer<CorrodentEntity, CorrodentModel> {
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/corrodent.png");
     private static final Identifier TEXTURE_EYES = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/corrodent_eyes.png");
-    private static final Map<BlockPos, Integer> allDugBlocksOnScreen = new HashMap<>();
 
     public CorrodentRenderer(EntityRendererProvider.Context renderManagerIn) {
         super(renderManagerIn, new CorrodentModel(), 0.5F);
@@ -52,37 +51,13 @@ public class CorrodentRenderer extends ACMobRenderer<CorrodentEntity, CorrodentM
             for (BlockPos mutableBlockPos : BlockPos.betweenClosed((int) Math.floor(x - digEffectDistance), (int) Math.floor(y - digEffectDistance), (int) Math.floor(z - digEffectDistance), (int) Math.floor(x + digEffectDistance), (int) Math.floor(y + digEffectDistance), (int) Math.floor(z + digEffectDistance))) {
                 int amount = (int) (entityIn.getCorrosionAmount(mutableBlockPos) * digAmount);
                 if (amount >= 0) {
-                    allDugBlocksOnScreen.put(mutableBlockPos.immutable(), Math.max(allDugBlocksOnScreen.getOrDefault(mutableBlockPos, -1), amount));
+                    com.github.alexmodguy.alexscaves.client.render.state.ACBlockBreakingQueue.queue(mutableBlockPos,amount-1);
                 }
             }
         }
     }
 
-    public static void renderEntireBatch(LevelRenderer levelRenderer, PoseStack poseStack, int renderTick, Camera camera, float partialTick) {
-        if (!allDugBlocksOnScreen.isEmpty()) {
-            poseStack.pushPose();
-            Vec3 cameraPos = camera.position();
-            poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
-            MultiBufferSource.BufferSource multibuffersource$buffersource = Minecraft.getInstance().renderBuffers().crumblingBufferSource();
-            for (Map.Entry<BlockPos, Integer> posAndInt : allDugBlocksOnScreen.entrySet()) {
-                int progress = posAndInt.getValue() - 1;
-                if (progress >= 0 && progress < 10) {
-                    poseStack.pushPose();
-                    BlockPos pos = posAndInt.getKey();
-                    poseStack.translate((double) pos.getX(), (double) pos.getY(), (double) pos.getZ());
-                    PoseStack.Pose posestack$pose1 = poseStack.last();
-                    VertexConsumer vertexconsumer1 = new SheetedDecalTextureGenerator(multibuffersource$buffersource.getBuffer(ModelBakery.DESTROY_TYPES.get(progress)), posestack$pose1, 1.0F);
-                    net.neoforged.neoforge.client.model.data.ModelData modelData = Minecraft.getInstance().level.getModelData(pos);
-                    Minecraft.getInstance().getBlockRenderer().renderBreakingTexture(Minecraft.getInstance().level.getBlockState(pos), pos, Minecraft.getInstance().level, poseStack, vertexconsumer1, modelData);
-                    poseStack.popPose();
-                }
-            }
-            multibuffersource$buffersource.endBatch();
-            poseStack.popPose();
-        }
-        allDugBlocksOnScreen.clear();
 
-    }
 
     class LayerGlow extends ACRenderLayer<CorrodentEntity, CorrodentModel> {
 
