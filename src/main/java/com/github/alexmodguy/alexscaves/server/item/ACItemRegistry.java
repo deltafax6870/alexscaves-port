@@ -13,11 +13,13 @@ import com.github.alexmodguy.alexscaves.server.misc.ACProjectileDispenseBehavior
 import com.github.alexmodguy.alexscaves.server.misc.ACSoundRegistry;
 import com.github.alexthe666.citadel.server.block.LecternBooks;
 import net.minecraft.core.*;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.dispenser.EquipmentDispenseItemBehavior;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -26,6 +28,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.CustomModelData;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.JukeboxSong;
@@ -33,7 +37,6 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -45,7 +48,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Mob;
 
 public class ACItemRegistry {
@@ -334,7 +336,9 @@ public class ACItemRegistry {
     }
 
     private static void spawnEgg(String entityName, Supplier<? extends EntityType<? extends Mob>> type, int color1, int color2, ResourceKey<Biome> biomeTab) {
-        DeferredHolder<Item, Item> item = DEF_REG.register("spawn_egg_" + entityName, () -> new DeferredSpawnEggItem(type, color1, color2, new Item.Properties()));
+        DeferredHolder<Item, Item> item = DEF_REG.register("spawn_egg_" + entityName, () -> new SpawnEggItem(new Item.Properties()
+                .component(DataComponents.ENTITY_DATA, TypedEntityData.of(type.get(), new CompoundTag()))
+                .component(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(List.of(), List.of(), List.of(), List.of(color1, color2)))));
         creativeTabSpawnEggMap.put(item, biomeTab);
     }
 
@@ -419,8 +423,9 @@ public class ACItemRegistry {
 
     public static Item getSpawnEggFor(EntityType type) {
         for (Map.Entry<DeferredHolder<Item, ? extends Item>, ResourceKey<Biome>> entry : creativeTabSpawnEggMap.entrySet()) {
-            if (entry.getKey().get() instanceof DeferredSpawnEggItem forgeSpawnEggItem && forgeSpawnEggItem.getType(null) == type) {
-                return forgeSpawnEggItem;
+            Item item = entry.getKey().get();
+            if (item instanceof SpawnEggItem && type.equals(SpawnEggItem.getType(new ItemStack(item)))) {
+                return item;
             }
         }
         return Items.AIR;
