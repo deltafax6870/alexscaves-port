@@ -58,7 +58,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.FallingBlockRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.sounds.SoundEngine;
@@ -312,45 +311,45 @@ public class ClientProxy extends CommonProxy {
         });
         Sheets.addWoodType(ACBlockRegistry.PEWEN_WOOD_TYPE);
         Sheets.addWoodType(ACBlockRegistry.THORNWOOD_WOOD_TYPE);
-        ItemProperties.register(ACItemRegistry.HOLOCODER.get(), Identifier.withDefaultNamespace("bound"),
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelProperties.register(ACItemRegistry.HOLOCODER.get(), Identifier.withDefaultNamespace("bound"),
                 (stack, level, living, j) -> {
                     return HolocoderItem.isBound(stack) ? 1.0F : 0.0F;
                 });
-        ItemProperties.register(ACItemRegistry.DINOSAUR_NUGGET.get(), Identifier.withDefaultNamespace("nugget"),
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelProperties.register(ACItemRegistry.DINOSAUR_NUGGET.get(), Identifier.withDefaultNamespace("nugget"),
                 (stack, level, living, j) -> {
                     return (stack.getCount() % 4) / 4F;
                 });
-        ItemProperties.register(ACItemRegistry.LIMESTONE_SPEAR.get(), Identifier.withDefaultNamespace("throwing"),
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelProperties.register(ACItemRegistry.LIMESTONE_SPEAR.get(), Identifier.withDefaultNamespace("throwing"),
                 (stack, level, living, j) -> {
                     return living != null && living.isUsingItem() && living.getUseItem() == stack ? 1.0F : 0.0F;
                 });
-        ItemProperties.register(ACItemRegistry.EXTINCTION_SPEAR.get(),
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelProperties.register(ACItemRegistry.EXTINCTION_SPEAR.get(),
                 Identifier.withDefaultNamespace("throwing"), (stack, level, living, j) -> {
                     return living != null && living.isUsingItem() && living.getUseItem() == stack ? 1.0F : 0.0F;
                 });
-        ItemProperties.register(ACItemRegistry.REMOTE_DETONATOR.get(), Identifier.withDefaultNamespace("active"),
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelProperties.register(ACItemRegistry.REMOTE_DETONATOR.get(), Identifier.withDefaultNamespace("active"),
                 (stack, level, living, j) -> {
                     return RemoteDetonatorItem.isActive(stack) ? 1.0F : 0.0F;
                 });
-        ItemProperties.register(ACItemRegistry.MAGIC_CONCH.get(), Identifier.withDefaultNamespace("tooting"),
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelProperties.register(ACItemRegistry.MAGIC_CONCH.get(), Identifier.withDefaultNamespace("tooting"),
                 (stack, level, living, j) -> {
                     return living != null && living.isUsingItem() && living.getUseItem() == stack ? 1.0F : 0.0F;
                 });
-        ItemProperties.register(ACItemRegistry.ORTHOLANCE.get(), Identifier.withDefaultNamespace("charging"),
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelProperties.register(ACItemRegistry.ORTHOLANCE.get(), Identifier.withDefaultNamespace("charging"),
                 (stack, level, living, j) -> {
                     return living != null && living.isUsingItem() && living.getUseItem() == stack ? 1.0F : 0.0F;
                 });
-        ItemProperties.register(ACItemRegistry.TOTEM_OF_POSSESSION.get(),
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelProperties.register(ACItemRegistry.TOTEM_OF_POSSESSION.get(),
                 Identifier.withDefaultNamespace("totem"), (stack, level, living, j) -> {
                     return TotemOfPossessionItem.isBound(stack)
                             ? living != null && living.isUsingItem() && living.getUseItem() == stack ? 1.0F : 0.5F
                             : 0.0F;
                 });
-        ItemProperties.register(ACItemRegistry.CANDY_CANE_HOOK.get(), Identifier.withDefaultNamespace("cast"),
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelProperties.register(ACItemRegistry.CANDY_CANE_HOOK.get(), Identifier.withDefaultNamespace("cast"),
                 (stack, level, holder, i) -> {
                     return holder != null && CandyCaneHookItem.isActive(stack) ? 1.0F : 0.0F;
                 });
-        ItemProperties.register(ACItemRegistry.SACK_OF_SATING.get(), Identifier.withDefaultNamespace("open"),
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelProperties.register(ACItemRegistry.SACK_OF_SATING.get(), Identifier.withDefaultNamespace("open"),
                 (stack, level, living, j) -> {
                     return level != null && SackOfSatingItem.isChewing(stack, level.getGameTime()) ? 1.0F
                             : stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).isEmpty()
@@ -358,7 +357,7 @@ public class ClientProxy extends CommonProxy {
                                             && SackOfSatingItem.calculateWholeStackHungerValue(
                                                     player.containerMenu.getCarried(), player) > 0 ? 0.5F : 0.0F;
                 });
-        ItemProperties.register(ACItemRegistry.FROSTMINT_SPEAR.get(), Identifier.withDefaultNamespace("throwing"),
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelProperties.register(ACItemRegistry.FROSTMINT_SPEAR.get(), Identifier.withDefaultNamespace("throwing"),
                 (stack, level, living, j) -> {
                     return living != null && living.isUsingItem() && living.getUseItem() == stack ? 1.0F : 0.0F;
                 });

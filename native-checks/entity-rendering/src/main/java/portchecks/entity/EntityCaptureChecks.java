@@ -32,6 +32,8 @@ public final class EntityCaptureChecks {
     public EntityCaptureChecks(IEventBus bus){
         bus.addListener((EntityRenderersEvent.RegisterRenderers event)->event.registerEntityRenderer(EntityType.PIG,Renderer::new));
         bus.addListener((net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent event)->com.github.alexmodguy.alexscaves.client.render.ACRenderTypes.registerPipelines(event::registerPipeline));
+        bus.addListener(ACItemModelProperties::registerTypes);
+        ACItemModelProperties.register(Items.IRON_NUGGET,Identifier.withDefaultNamespace("nugget"),(stack,level,entity,seed)->(stack.getCount()%4)/4F);
         BlockEntityCaptureChecks.register(bus);
         LevelEffectsCaptureChecks.register();
         NeoForge.EVENT_BUS.addListener(this::tick);

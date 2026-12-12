@@ -1,0 +1,18 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "alexscaves:item/native_spawn_egg",
+    "tints": [
+      {
+        "type": "minecraft:custom_model_data",
+        "index": 0,
+        "default": 8932906
+      },
+      {
+        "type": "minecraft:custom_model_data",
+        "index": 1,
+        "default": 10832491
+      }
+    ]
+  }
+}

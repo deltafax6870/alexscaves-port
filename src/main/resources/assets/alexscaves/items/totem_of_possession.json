@@ -1,0 +1,34 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "alexscaves:item_property",
+    "name": "minecraft:totem",
+    "fallback": {
+      "type": "minecraft:range_dispatch",
+      "property": "alexscaves:item_property",
+      "name": "minecraft:totem",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "alexscaves:item/totem_of_possession"
+      },
+      "entries": [
+        {
+          "threshold": 0.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "alexscaves:item/totem_of_possession_bound"
+          }
+        }
+      ]
+    },
+    "entries": [
+      {
+        "threshold": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "alexscaves:item/totem_of_possession_active"
+        }
+      }
+    ]
+  }
+}

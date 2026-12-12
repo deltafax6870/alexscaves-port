@@ -1,0 +1,20 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "alexscaves:item_property",
+    "name": "minecraft:bound",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "alexscaves:item/holocoder"
+    },
+    "entries": [
+      {
+        "threshold": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "alexscaves:item/holocoder_bound"
+        }
+      }
+    ]
+  }
+}

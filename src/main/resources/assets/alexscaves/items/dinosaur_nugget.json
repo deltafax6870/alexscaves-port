@@ -1,0 +1,48 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "alexscaves:item_property",
+    "name": "minecraft:nugget",
+    "fallback": {
+      "type": "minecraft:range_dispatch",
+      "property": "alexscaves:item_property",
+      "name": "minecraft:nugget",
+      "fallback": {
+        "type": "minecraft:range_dispatch",
+        "property": "alexscaves:item_property",
+        "name": "minecraft:nugget",
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "alexscaves:item/dinosaur_nugget"
+        },
+        "entries": [
+          {
+            "threshold": 0.25,
+            "model": {
+              "type": "minecraft:model",
+              "model": "alexscaves:item/dinosaur_nugget_1"
+            }
+          }
+        ]
+      },
+      "entries": [
+        {
+          "threshold": 0.5,
+          "model": {
+            "type": "minecraft:model",
+            "model": "alexscaves:item/dinosaur_nugget_2"
+          }
+        }
+      ]
+    },
+    "entries": [
+      {
+        "threshold": 0.75,
+        "model": {
+          "type": "minecraft:model",
+          "model": "alexscaves:item/dinosaur_nugget_3"
+        }
+      }
+    ]
+  }
+}
