@@ -104,7 +104,8 @@ public class OccultGemItem extends Item {
     }
 
 
-    public void inventoryTick(ItemStack itemStack, Level level, Entity entity, int i, boolean b) {
+    @Override
+    public void inventoryTick(ItemStack itemStack, net.minecraft.server.level.ServerLevel level, Entity entity, net.minecraft.world.entity.EquipmentSlot slot) {
         if (!level.isClientSide()) {
             if (isActive(itemStack)) {
                 CompoundTag compoundtag = itemStack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();

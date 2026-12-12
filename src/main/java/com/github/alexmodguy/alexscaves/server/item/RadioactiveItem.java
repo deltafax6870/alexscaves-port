@@ -20,8 +20,9 @@ public class RadioactiveItem extends Item {
         this.randomChanceOfRadiation = randomChanceOfRadiation;
     }
 
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int i, boolean held) {
-        super.inventoryTick(stack, level, entity, i, held);
+    @Override
+    public void inventoryTick(ItemStack stack, net.minecraft.server.level.ServerLevel level, Entity entity, net.minecraft.world.entity.EquipmentSlot slot) {
+        super.inventoryTick(stack, level, entity, slot);
         if (!level.isClientSide() && entity instanceof LivingEntity living && !(living instanceof Player player && player.isCreative())) {
             float stackChance = stack.getCount() * randomChanceOfRadiation;
             float hazmatMultiplier = 1F - HazmatArmorItem.getWornAmount(living) / 4F;

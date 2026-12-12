@@ -53,8 +53,9 @@ public class GazingPearlItem extends Item {
         super.appendHoverText(stack, context, display, tooltip, flagIn);
     }
 
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int i, boolean held) {
-        super.inventoryTick(stack, level, entity, i, held);
+    @Override
+    public void inventoryTick(ItemStack stack, net.minecraft.server.level.ServerLevel level, Entity entity, net.minecraft.world.entity.EquipmentSlot slot) {
+        super.inventoryTick(stack, level, entity, slot);
         if(!level.isClientSide()){
             CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
             long lastReputationTimestamp = tag.getLongOr("LastReputationTimestamp", 0L);
