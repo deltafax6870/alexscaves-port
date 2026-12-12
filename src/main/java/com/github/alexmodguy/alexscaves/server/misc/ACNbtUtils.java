@@ -109,7 +109,7 @@ public final class ACNbtUtils {
 
     private static ListTag getListOfTypeOrEmpty(CompoundTag tag, String key, byte elementType) {
         return tag.getList(key)
-                .filter(list -> list.isEmpty() || list.get(0).getId() == elementType)
+                .filter(list -> list.stream().allMatch(element -> element.getId() == elementType))
                 .orElseGet(ListTag::new);
     }
 }
