@@ -590,7 +590,7 @@ public class GumWormSegmentEntity extends Entity implements ICustomCollisions, K
     }
 
     @Override
-    public boolean canBeCollidedWith() {
+    public boolean canBeCollidedWith(Entity other) {
         return false;
     }
 
