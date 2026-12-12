@@ -23,3 +23,5 @@ The quad checks compare the production deferred path with native baked-quad emis
 For numerical checks and the benchmark without generating the disposable world, add `-PportQuadBenchmarkOnly`.
 
 Projected-item validation loads the actual dagger and peppermint models/textures from production resources. Real vanilla stacks select those models through the native item-model component, so the check needs no replacement game classes or full-mod registry stubs. It checks the baked particle materials, both native atlas bindings, projected geometry and a separate nonliving item submission in the rendered scene. Test stacks are initialized only after world registry components are bound.
+
+The block-entity scene registers the production bridge for real native signs in the disposable world. Two independent Citadel poses/colors, native block props and special-model shields are extracted through the real dispatcher. A native client destruction-animation update exercises the additional decal pass without destroying a block. Assertions check frozen geometry, position metadata, attached props and destruction submissions; the captured frame shows the crack overlay.

@@ -12,7 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACBlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
@@ -24,7 +24,7 @@ import java.util.*;
 
 import static net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY;
 
-public class AmbersolBlockRenderer<T extends AmbersolBlockEntity> implements BlockEntityRenderer<T> {
+public class AmbersolBlockRenderer<T extends AmbersolBlockEntity> implements ACBlockEntityRenderer<T> {
 
     private static final Map<BlockPos, AmbersolBlockEntity> allOnScreen = new HashMap<>();
     private static final float HALF_SQRT_3 = (float) (Math.sqrt(3.0D) / 2.0D);

@@ -11,12 +11,12 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACBlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 
-public class BeholderBlockRenderer<T extends BeholderBlockEntity> implements BlockEntityRenderer<T> {
+public class BeholderBlockRenderer<T extends BeholderBlockEntity> implements ACBlockEntityRenderer<T> {
 
     private static final BeholderModel MODEL = new BeholderModel();
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/beholder.png");

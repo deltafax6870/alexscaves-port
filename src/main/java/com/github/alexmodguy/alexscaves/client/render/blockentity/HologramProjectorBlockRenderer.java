@@ -15,7 +15,7 @@ import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACBlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -36,7 +36,7 @@ import java.util.*;
 
 import static com.github.alexmodguy.alexscaves.client.render.entity.NotorRenderer.renderEntityInHologram;
 
-public class HologramProjectorBlockRenderer<T extends HologramProjectorBlockEntity> implements BlockEntityRenderer<T> {
+public class HologramProjectorBlockRenderer<T extends HologramProjectorBlockEntity> implements ACBlockEntityRenderer<T> {
 
     private static final Map<BlockPos, HologramProjectorBlockEntity> allOnScreen = new HashMap<>();
     private static final Map<UUID, PlayerInfo> playerInfo = new HashMap<>();

@@ -9,14 +9,14 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACBlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-public class MagnetBlockRenderer<T extends MagnetBlockEntity> implements BlockEntityRenderer<T> {
+public class MagnetBlockRenderer<T extends MagnetBlockEntity> implements ACBlockEntityRenderer<T> {
 
 
     public MagnetBlockRenderer(BlockEntityRendererProvider.Context rendererDispatcherIn) {
@@ -31,7 +31,7 @@ public class MagnetBlockRenderer<T extends MagnetBlockEntity> implements BlockEn
             BlockState copy = state.setValue(MagnetBlock.POWERED, false);
             stack.pushPose();
             stack.translate(Math.sin(ageInTicks) * twitch, Math.cos(ageInTicks - Math.PI / 2) * twitch, -Math.cos(ageInTicks) * twitch);
-            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(copy, stack, bufferIn, combinedLightIn, OverlayTexture.NO_OVERLAY);
+            com.github.alexmodguy.alexscaves.client.render.state.ACBlockModels.render(copy,stack,combinedLightIn,OverlayTexture.NO_OVERLAY);
             stack.popPose();
         }
         if (magnet.getRangeVisuality(partialTicks) > 0.0F) {

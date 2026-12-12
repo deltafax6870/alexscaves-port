@@ -9,12 +9,12 @@ import com.github.alexmodguy.alexscaves.server.block.blockentity.TeslaBulbBlockE
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACBlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 
-public class TelsaBulbBlockRenderer<T extends TeslaBulbBlockEntity> implements BlockEntityRenderer<T> {
+public class TelsaBulbBlockRenderer<T extends TeslaBulbBlockEntity> implements ACBlockEntityRenderer<T> {
 
     private static final TeslaBulbModel MODEL = new TeslaBulbModel();
     private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(AlexsCaves.MODID, "textures/entity/tesla_bulb.png");

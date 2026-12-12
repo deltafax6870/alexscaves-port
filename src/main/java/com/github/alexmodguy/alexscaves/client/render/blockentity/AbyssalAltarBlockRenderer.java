@@ -5,17 +5,15 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import com.github.alexmodguy.alexscaves.client.render.state.ACBlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-public class AbyssalAltarBlockRenderer<T extends AbyssalAltarBlockEntity> implements BlockEntityRenderer<T> {
+public class AbyssalAltarBlockRenderer<T extends AbyssalAltarBlockEntity> implements ACBlockEntityRenderer<T> {
 
     protected final RandomSource random = RandomSource.create();
 
@@ -36,10 +34,9 @@ public class AbyssalAltarBlockRenderer<T extends AbyssalAltarBlockEntity> implem
             poseStack.translate(0, 0, slideBy);
             poseStack.mulPose(Axis.XP.rotationDegrees(90));
             poseStack.scale(0.5F, 0.5F, 0.5F);
-            ItemRenderer renderer = Minecraft.getInstance().getItemRenderer();
-            BakedModel bakedModel = renderer.getModel(itemStack, altar.getLevel(), null, 0);
-
-            boolean flag = bakedModel.isGui3d();
+            var itemState=com.github.alexmodguy.alexscaves.client.render.state.ACItemModels.resolve(altar.getLevel(),itemStack,ItemDisplayContext.FIXED,0);
+            // Native dropped-item clustering uses model depth in place of the removed isGui3d flag.
+            boolean flag=itemState.getModelBoundingBox().getZsize()>0.0625F;
             if (!flag) {
                 float f7 = -0.0F * (float) (j - 1) * 0.5F;
                 float f8 = -0.0F * (float) (j - 1) * 0.5F;
@@ -62,7 +59,7 @@ public class AbyssalAltarBlockRenderer<T extends AbyssalAltarBlockEntity> implem
                     }
                 }
 
-                renderer.render(itemStack, ItemDisplayContext.FIXED, false, poseStack, bufferIn, combinedLightIn, OverlayTexture.NO_OVERLAY, bakedModel);
+                com.github.alexmodguy.alexscaves.client.render.state.ACItemModels.capture(itemState,poseStack,combinedLightIn,OverlayTexture.NO_OVERLAY);
                 poseStack.popPose();
                 if (!flag) {
                     poseStack.translate(0.0, 0.0, 0.09375F);

@@ -31,6 +31,7 @@ public final class EntityCaptureChecks {
     private int ticks;
     public EntityCaptureChecks(IEventBus bus){
         bus.addListener((EntityRenderersEvent.RegisterRenderers event)->event.registerEntityRenderer(EntityType.PIG,Renderer::new));
+        BlockEntityCaptureChecks.register(bus);
         NeoForge.EVENT_BUS.addListener(this::tick);
     }
     private void tick(ClientTickEvent.Post event){
@@ -52,9 +53,11 @@ public final class EntityCaptureChecks {
             client.createWorldOpenFlows().createFreshLevel("native-entities-"+System.currentTimeMillis(),settings,new net.minecraft.world.level.levelgen.WorldOptions(12345L,false,false),net.minecraft.world.level.levelgen.presets.WorldPresets::createFlatWorldDimensions,client.screen);return;
         }
         if(client.level==null || client.player==null)return;
+        BlockEntityCaptureChecks.tick(client);
         if(!spawned){spawned=true;client.options.hideGui=true;client.player.setYRot(0);client.player.setXRot(15);
             client.getSingleplayerServer().execute(()->{
                 var server=client.getSingleplayerServer();var player=server.getPlayerList().getPlayers().getFirst();var level=server.overworld();
+                BlockEntityCaptureChecks.spawn(level,player);
                 for(int index=0;index<2;index++){
                     var pig=EntityType.PIG.create(level,EntitySpawnReason.TRIGGERED);if(pig==null)throw new AssertionError("Native pig creation failed");
                     pig.setPos(player.getX()+(index==0?-1.2:1.2),player.getY(),player.getZ()+4);pig.setNoAi(true);
@@ -72,6 +75,7 @@ public final class EntityCaptureChecks {
             var state=((Renderer)renderer).createRenderState(pig,0.5F);
             if(state.geometry==null || state.geometry.batches().isEmpty() || state.geometry.items().size()!=2 || state.geometry.blocks().size()!=1 || state.geometry.entities().size()!=1 || state.geometry.entities().getFirst().state().entityType!=EntityType.COW)throw new AssertionError("Model/item commands were not extracted");
         }
+        BlockEntityCaptureChecks.verify(client);
         if(PROJECTED_ATLASES.size()!=2)throw new AssertionError("Projected models must bind their actual item and block atlases: "+PROJECTED_ATLASES);
         try {QuadCaptureChecks.run();} catch(Exception error){throw new RuntimeException(error);}
         screenshot=true;Screenshot.takeScreenshot(client.getMainRenderTarget(),image->{try(image){image.writeToFile(Path.of("native-entity-capture.png"));captured=true;}catch(Throwable error){failure=error;}});

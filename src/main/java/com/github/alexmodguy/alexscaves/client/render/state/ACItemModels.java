@@ -21,6 +21,13 @@ public final class ACItemModels {
         var item=new ItemStackRenderState();resolver.updateForLiving(item,stack,context,entity);
         capture.addItem(item,pose.last(),light,overlay,0);
     }
+    public static ItemStackRenderState resolve(net.minecraft.world.level.Level level,ItemStack stack,ItemDisplayContext context,int seed){
+        var item=new ItemStackRenderState();Minecraft.getInstance().getItemModelResolver().updateForTopItem(item,stack,context,level,null,seed);return item;
+    }
+    public static void capture(ItemStackRenderState item,PoseStack pose,int light,int overlay){
+        var capture=ACGeometrySnapshot.Capture.current();if(capture==null)throw new IllegalStateException("Item props require native extraction");
+        if(!item.isEmpty())capture.addItem(item,pose.last(),light,overlay,0);
+    }
     /** Resolve the fixed JSON model used by a projected prop, preserving the legacy seed and absent owner. */
     public static ItemStackRenderState resolveProjection(net.minecraft.world.entity.Entity entity,ItemStack stack){
         var item=new ItemStackRenderState();Minecraft.getInstance().getItemModelResolver().updateForTopItem(item,stack,ItemDisplayContext.NONE,entity.level(),null,0);return item;

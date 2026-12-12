@@ -75,6 +75,17 @@ public record ACGeometrySnapshot(List<Batch> batches, List<ItemDraw> items, List
         }
     }
 
+    /** Native destruction material and decal projection, matching the model feature renderer's extra pass. */
+    public void submitCrumbling(PoseStack root,SubmitNodeCollector output,net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay breaking){
+        var surfaces=new ACCrumblingGeometry(output,breaking);
+        for(var batch:batches)surfaces.submitCustomGeometry(root,batch.type,(pose,vertices)->{
+            var scratch=new PoseStack();var instance=batch.hasQuads?new QuadInstance():null;
+            for(var command:batch.commands)command.emit(pose,scratch.last(),vertices,instance,0);
+        });
+        for(var block:blocks){var pose=new PoseStack();compose(pose.last(),root.last(),block.local);block.block.submitMultiLayer(pose,surfaces,block.light,block.overlay,0);}
+        for(var item:items){var pose=new PoseStack();compose(pose.last(),root.last(),item.local);item.item.submit(pose,surfaces,item.light,item.overlay,0);}
+    }
+
     private static void compose(PoseStack.Pose destination,PoseStack.Pose root,PoseStack.Pose local){
         destination.set(root);destination.mulPose(local.pose());
         // Preserve native PoseStack scale metadata: uniform scaling deliberately leaves normals unscaled.
