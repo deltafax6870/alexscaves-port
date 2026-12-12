@@ -53,22 +53,12 @@ public class RaygunItem extends Item implements UpdatesStackTags, AlwaysCombinab
     };
 
     public RaygunItem() {
-        super(new Item.Properties().stacksTo(1));
+        super(new Item.Properties().stacksTo(1).enchantable(1));
     }
 
     @Override
     public void initializeClient(java.util.function.Consumer<IClientItemExtensions> consumer) {
         consumer.accept((IClientItemExtensions) AlexsCaves.PROXY.getISTERProperties());
-    }
-
-    @Override
-    public int getEnchantmentValue() {
-        return 1;
-    }
-
-    @Override
-    public boolean isEnchantable(ItemStack stack) {
-        return stack.getCount() == 1;
     }
 
     public static boolean hasCharge(ItemStack stack) {
