@@ -61,7 +61,7 @@ public class MagnetronPartEntity extends PartEntity<MagnetronEntity> {
     }
 
     @Override
-    public InteractionResult interact(Player player, InteractionHand hand) {
+    public InteractionResult interact(Player player, InteractionHand hand, net.minecraft.world.phys.Vec3 hitPos) {
         MagnetronEntity parent = this.getParent();
         if (parent == null) {
             return InteractionResult.PASS;
@@ -70,19 +70,14 @@ public class MagnetronPartEntity extends PartEntity<MagnetronEntity> {
             if (player.level().isClientSide()) {
                 AlexsCaves.sendMSGToServer(new MultipartEntityMessage(parent.getId(), player.getId(), 0));
             }
-            return parent.interact(player, hand);
+            return parent.interact(player, hand, hitPos);
         }
     }
 
     @Override
-    public boolean save(CompoundTag tag) {
-        return false;
-    }
-
-    @Override
-    public boolean canBeCollidedWith() {
+    public boolean canBeCollidedWith(Entity other) {
         MagnetronEntity parent = this.getParent();
-        return parent != null && parent.canBeCollidedWith();
+        return parent != null && parent.canBeCollidedWith(other);
     }
 
 
