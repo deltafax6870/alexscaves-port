@@ -155,7 +155,7 @@ public class PrimalMagmaBlock extends Block {
 
     @Override
     public PathType getAdjacentBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob, PathType originalType) {
-        return PathType.DANGER_FIRE;
+        return PathType.FIRE_IN_NEIGHBOR;
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
