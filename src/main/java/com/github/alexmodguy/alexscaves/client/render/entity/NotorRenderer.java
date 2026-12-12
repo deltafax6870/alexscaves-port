@@ -208,21 +208,13 @@ public class NotorRenderer extends com.github.alexmodguy.alexscaves.client.rende
                     matrixStack.popPose();
                 }
                 else if (render instanceof LivingEntityRenderer renderer) {
-                    // Native vanilla models consume a detached render state rather than a live mob.
-                    var state = (net.minecraft.client.renderer.entity.state.LivingEntityRenderState)renderer.createRenderState(living, partialTicks);
-                    state.bodyRot = state.yRot = state.xRot = 0;
-                    state.walkAnimationPos = state.walkAnimationSpeed = 0;
-                    state.ageInTicks = -0.1F;
-                    state.isUpsideDown = false;
-                    if (state instanceof net.minecraft.client.renderer.entity.state.HumanoidRenderState humanoid) humanoid.isCrouching = false;
-                    EntityModel nativeModel = renderer.getModel();
-                    nativeModel.setupAnim(state);
+                    var body=com.github.alexmodguy.alexscaves.client.render.state.ACStaticLivingModels.extract(living,partialTicks);
                     matrixStack.pushPose();
                     try {
-                        matrixStack.scale(-living.getScale(), -living.getScale(), living.getScale());
-                        ((LivingEntityRendererAccessor)renderer).scaleForHologram(living, matrixStack, partialTicks);
-                        nativeModel.renderToBuffer(matrixStack, bufferIn.getBuffer(ACRenderTypes.getHologram(renderer.getTextureLocation(state))), 240, OverlayTexture.NO_OVERLAY, -1);
-                    } finally { matrixStack.popPose(); }
+                        matrixStack.scale(-living.getScale(),-living.getScale(),living.getScale());
+                        ((LivingEntityRendererAccessor)renderer).scaleForHologram(living,matrixStack,partialTicks);
+                        if(body!=null)body.render(matrixStack,bufferIn.getBuffer(ACRenderTypes.getHologram(body.texture())),240,OverlayTexture.NO_OVERLAY,-1);
+                    }finally{matrixStack.popPose();}
                 }
                 entityIn.setXRot(xRot);
                 entityIn.xRotO = xRotOld;

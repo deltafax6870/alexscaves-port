@@ -55,83 +55,29 @@ public class AmberMonolithBlockRenderer<T extends AmberMonolithBlockEntity> impl
         poseStack.popPose();
     }
 
-    public static <E extends Entity> void renderEntityInAmber(E entityIn, double x, double y, double z, float yaw, float partialTicks, PoseStack matrixStack, MultiBufferSource bufferIn, float transparency) {
-
-        EntityRenderer<? super E> render = null;
-        EntityRenderDispatcher manager = Minecraft.getInstance().getEntityRenderDispatcher();
+    @SuppressWarnings({"rawtypes","unchecked"})
+    public static <E extends Entity> void renderEntityInAmber(E entity,double x,double y,double z,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,float transparency){
+        if(!(entity instanceof LivingEntity living))return;
+        float xRot=living.getXRot(),xOld=living.xRotO,yRot=living.getYRot(),yOld=living.yRotO,body=living.yBodyRot,bodyOld=living.yBodyRotO,head=living.yHeadRot,headOld=living.yHeadRotO;
         try {
-            render = manager.getRenderer(entityIn);
-            float animSpeed = 0;
-            float animSpeedOld = 0;
-            float animPos = 0;
-            float xRot = entityIn.getXRot();
-            float xRotOld = entityIn.xRotO;
-            float yRot = entityIn.getYRot();
-            float yRotOld = entityIn.yRotO;
-            float yBodyRot = 0;
-            float yBodyRotOld = 0;
-            float headRot = 0;
-            float headRotOld = 0;
-            if (entityIn instanceof LivingEntity living) {
-                headRot = living.yHeadRot;
-                headRotOld = living.yHeadRotO;
-                yBodyRot = living.yBodyRot;
-                yBodyRotOld = living.yBodyRotO;
-                living.yHeadRot = 0;
-                living.yHeadRotO = 0;
-                living.yBodyRot = 0;
-                living.yBodyRotO = 0;
-                entityIn.setXRot(0);
-                entityIn.xRotO = 0;
-                entityIn.setYRot(0);
-                entityIn.yRotO = 0;
-                if (render instanceof LivingEntityRenderer<?, ?> renderer && renderer.getModel() != null) {
-                    EntityModel model = renderer.getModel();
-                    VertexConsumer ivertexbuilder = bufferIn.getBuffer(RenderTypes.entityTranslucent(render.getTextureLocation(entityIn)));
-                    matrixStack.pushPose();
-                    boolean shouldSit = entityIn.isPassenger() && (entityIn.getVehicle() != null && entityIn.getVehicle().shouldRiderSit());
-                    model.young = living.isBaby();
-                    model.riding = shouldSit;
-                    model.attackTime = living.getAttackAnim(partialTicks);
-                    boolean prevCrouching = false;
-                    if (model instanceof HumanoidModel<?> humanoidModel) {
-                        prevCrouching = humanoidModel.crouching;
-                        humanoidModel.crouching = false;
-                    }
-                    if(model instanceof SauropodBaseModel sauropodBaseModel){
-                        sauropodBaseModel.straighten = true;
-                    }
-                    model.setupAnim(living, 0.0F, 0.0F, -0.1F, 0.0F, 0.0F);
-
-                    if(model instanceof SauropodBaseModel sauropodBaseModel){
-                        sauropodBaseModel.straighten = false;
-                    }
-                    matrixStack.scale(living.getScale(), -living.getScale(), living.getScale());
-                    model.renderToBuffer(matrixStack, ivertexbuilder, 240, OverlayTexture.NO_OVERLAY, ColorUtil.packColor(0.3F, 0.16F, 0.2F, transparency));
-                    matrixStack.popPose();
-                    if (model instanceof HumanoidModel<?> humanoidModel) {
-                        humanoidModel.crouching = prevCrouching;
-                    }
+            living.setXRot(0);living.xRotO=0;living.setYRot(0);living.yRotO=0;living.yBodyRot=living.yBodyRotO=living.yHeadRot=living.yHeadRotO=0;
+            var renderer=Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(entity);
+            pose.pushPose();
+            try {
+                pose.scale(living.getScale(),-living.getScale(),living.getScale());
+                int color=ColorUtil.packColor(0.3F,0.16F,0.2F,transparency);
+                if(renderer instanceof com.github.alexmodguy.alexscaves.client.render.state.ACLivingEntityRenderer authored){
+                    var model=authored.getModel();model.young=living.isBaby();model.riding=living.isPassenger() && living.getVehicle()!=null && living.getVehicle().shouldRiderSit();model.attackTime=living.getAttackAnim(partial);
+                    if(model instanceof SauropodBaseModel sauropod)sauropod.straighten=true;
+                    try {model.setupAnim(living,0,0,-0.1F,0,0);}finally{if(model instanceof SauropodBaseModel sauropod)sauropod.straighten=false;}
+                    model.renderToBuffer(pose,buffers.getBuffer(RenderTypes.entityTranslucent(authored.getTextureLocation(living))),240,OverlayTexture.NO_OVERLAY,color);
+                } else {
+                    var nativeBody=com.github.alexmodguy.alexscaves.client.render.state.ACStaticLivingModels.extract(living,partial);
+                    if(nativeBody!=null)nativeBody.render(pose,buffers.getBuffer(RenderTypes.entityTranslucent(nativeBody.texture())),240,OverlayTexture.NO_OVERLAY,color);
                 }
-                entityIn.setXRot(xRot);
-                entityIn.xRotO = xRotOld;
-                entityIn.setYRot(yRot);
-                entityIn.yRotO = yRotOld;
-                living.yHeadRot = headRot;
-                living.yHeadRotO = headRotOld;
-                living.yBodyRot = yBodyRot;
-                living.yBodyRotO = yBodyRotOld;
-            }
-            Minecraft.getInstance().getMainRenderTarget().bindWrite(false);
-        } catch (Throwable throwable3) {
-            CrashReport crashreport = CrashReport.forThrowable(throwable3, "Rendering entity in world");
-            CrashReportCategory crashreportcategory = crashreport.addCategory("Entity being rendered");
-            entityIn.fillCrashReportCategory(crashreportcategory);
-            CrashReportCategory crashreportcategory1 = crashreport.addCategory("Renderer details");
-            crashreportcategory1.setDetail("Assigned renderer", render);
-            crashreportcategory1.setDetail("Rotation", Float.valueOf(yaw));
-            crashreportcategory1.setDetail("Delta", Float.valueOf(partialTicks));
-            throw new ReportedException(crashreport);
+            }finally{pose.popPose();}
+        }finally{
+            living.setXRot(xRot);living.xRotO=xOld;living.setYRot(yRot);living.yRotO=yOld;living.yBodyRot=body;living.yBodyRotO=bodyOld;living.yHeadRot=head;living.yHeadRotO=headOld;
         }
     }
 }

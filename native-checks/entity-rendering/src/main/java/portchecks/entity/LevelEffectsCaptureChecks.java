@@ -18,6 +18,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 /** Real level-state extraction/custom submission, plus native coalesced block-destruction data. */
 final class LevelEffectsCaptureChecks {
     private static volatile BlockPos stone;
+    private static net.minecraft.world.entity.animal.cow.Cow adult,baby;
+    private static final AtomicInteger STATIC_MODELS=new AtomicInteger();
     private static final AtomicInteger EXTRACTED=new AtomicInteger(),SUBMITTED=new AtomicInteger(),CORROSION=new AtomicInteger();
     static void register(){
         var geometry=new ACLevelGeometry(Identifier.parse("alexscaves_entity_checks:world_geometry"),List.of(LevelEffectsCaptureChecks::extract));
@@ -39,6 +41,21 @@ final class LevelEffectsCaptureChecks {
         var pos=player.blockPosition().offset(0,2,6);var camera=event.getCamera().position();
         pose.translate(pos.getX()-camera.x,pos.getY()-camera.y,pos.getZ()-camera.z);pose.scale(0.6F,0.6F,0.6F);
         ACBlockModels.render(Blocks.EMERALD_BLOCK.defaultBlockState(),pose,15728880,OverlayTexture.NO_OVERLAY);
+        if(adult==null){
+            adult=net.minecraft.world.entity.EntityType.COW.create(event.getLevel(),net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+            baby=net.minecraft.world.entity.EntityType.COW.create(event.getLevel(),net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+            if(adult==null || baby==null)throw new AssertionError("Native preview cow creation failed");baby.setBaby(true);
+        }
+        var adultBody=ACStaticLivingModels.extract(adult,0.5F);var babyBody=ACStaticLivingModels.extract(baby,0.5F);
+        if(adultBody==null || babyBody==null || adultBody.model()==babyBody.model())throw new AssertionError("Native age-specific body meshes were not selected");
+        if(((net.minecraft.client.renderer.entity.state.LivingEntityRenderState)adultBody.state()).isBaby || !((net.minecraft.client.renderer.entity.state.LivingEntityRenderState)babyBody.state()).isBaby)throw new AssertionError("Native preview age state changed");
+        pose.pushPose();
+        try {pose.translate(-1.8,1.3,0);pose.scale(0.6F,-0.6F,0.6F);adultBody.render(pose,buffers.getBuffer(net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(adultBody.texture())),15728880,OverlayTexture.NO_OVERLAY,0xFF804040);}
+        finally {pose.popPose();}
+        pose.pushPose();
+        try {pose.translate(1.8,1.3,0);pose.scale(0.6F,-0.6F,0.6F);babyBody.render(pose,buffers.getBuffer(net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucent(babyBody.texture())),15728880,OverlayTexture.NO_OVERLAY,0xFF804040);}
+        finally {pose.popPose();}
+        STATIC_MODELS.incrementAndGet();
     }
-    static void verify(){if(EXTRACTED.get()==0 || SUBMITTED.get()==0 || CORROSION.get()==0)throw new AssertionError("Native level geometry/destruction hooks did not run");System.out.println("Native level effects passed; extracted="+EXTRACTED+", submitted="+SUBMITTED+", coalesced destruction frames="+CORROSION);}
+    static void verify(){if(EXTRACTED.get()==0 || SUBMITTED.get()==0 || CORROSION.get()==0 || STATIC_MODELS.get()==0)throw new AssertionError("Native level geometry/destruction hooks did not run");System.out.println("Native level effects passed; extracted="+EXTRACTED+", submitted="+SUBMITTED+", coalesced destruction frames="+CORROSION+", age-specific previews="+STATIC_MODELS);}
 }
