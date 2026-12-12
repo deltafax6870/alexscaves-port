@@ -12,7 +12,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.Mth;
@@ -265,7 +264,9 @@ public class AbyssalAltarBlockEntity extends BaseContainerBlockEntity implements
         ContainerHelper.saveAllItems(inventoryOutput, this.stacks);
         compound.merge(inventoryOutput.buildResult());
         if (this.popStack != null && !this.popStack.isEmpty()) {
-            compound.put("PopStack", this.popStack.saveOptional(registries));
+            var popStackOutput = ACNbtUtils.createOutput(registries);
+            popStackOutput.store("PopStack", ItemStack.CODEC, this.popStack);
+            compound.merge(popStackOutput.buildResult());
         }
         if (this.placingPlayer != null) {
             ACNbtUtils.putUUID(compound, "PlayerUUID", this.placingPlayer);
@@ -273,14 +274,6 @@ public class AbyssalAltarBlockEntity extends BaseContainerBlockEntity implements
         compound.putFloat("Angle", itemAngle);
         compound.putFloat("SlideAmount", slideProgress);
         compound.putFloat("PrevSlideAmount", prevSlideProgress);
-    }
-
-    @Override
-    public void startOpen(Player player) {
-    }
-
-    @Override
-    public void stopOpen(Player player) {
     }
 
     @Override
@@ -326,15 +319,6 @@ public class AbyssalAltarBlockEntity extends BaseContainerBlockEntity implements
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    @Override
-    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
-        if (packet != null && packet.getTag() != null) {
-            this.stacks = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-            ContainerHelper.loadAllItems(ACNbtUtils.createInput(packet.getTag(), registries), this.stacks);
-            this.itemAngle = packet.getTag().getFloatOr("Angle", 0.0F);
-        }
     }
 
     @Override
