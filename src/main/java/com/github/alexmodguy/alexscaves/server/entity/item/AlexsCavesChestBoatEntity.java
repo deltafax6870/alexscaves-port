@@ -22,14 +22,20 @@ import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import java.util.function.Supplier;
 
 public class AlexsCavesChestBoatEntity extends ChestBoat implements AlexsCavesBoat {
 
     private static final EntityDataAccessor<Integer> DATA_ID_AC_BOAT_TYPE = SynchedEntityData.defineId(AlexsCavesChestBoatEntity.class, EntityDataSerializers.INT);
     private double lastYd;
 
-    public AlexsCavesChestBoatEntity(EntityType type, Level level) {
-        super(type, level);
+    public AlexsCavesChestBoatEntity(EntityType<? extends ChestBoat> type, Level level) {
+        this(type, level, new VariantDropItemSupplier());
+    }
+
+    private AlexsCavesChestBoatEntity(EntityType<? extends ChestBoat> type, Level level, VariantDropItemSupplier dropItemSupplier) {
+        super(type, level, dropItemSupplier);
+        dropItemSupplier.boat = this;
         this.blocksBuilding = true;
     }
 
@@ -90,7 +96,7 @@ public class AlexsCavesChestBoatEntity extends ChestBoat implements AlexsCavesBo
 
                     this.causeFallDamage(this.fallDistance, 1.0F, this.damageSources().fall());
                     if (this.level() instanceof ServerLevel serverLevel && !this.isRemoved()) {
-                        this.kill();
+                        this.kill(serverLevel);
                         if (serverLevel.getGameRules().get(GameRules.ENTITY_DROPS)) {
                             for (int i = 0; i < 3; ++i) {
                                 ACEntitySpawnUtils.spawnAtLocation(this, this.getACBoatType().getPlankSupplier().get());
@@ -118,18 +124,13 @@ public class AlexsCavesChestBoatEntity extends ChestBoat implements AlexsCavesBo
         return AlexsCavesBoat.Type.byId(this.entityData.get(DATA_ID_AC_BOAT_TYPE));
     }
 
-    @Override
-    public void setVariant(Boat.Type vanillaType) {
-    }
+    private static class VariantDropItemSupplier implements Supplier<Item> {
+        private AlexsCavesChestBoatEntity boat;
 
-    @Override
-    public Item getDropItem() {
-        return getACBoatType().getChestDropSupplier().get();
-    }
-
-    @Override
-    public Boat.Type getVariant() {
-        return Boat.Type.OAK;
+        @Override
+        public Item get() {
+            return this.boat == null ? AlexsCavesBoat.Type.PEWEN.getChestDropSupplier().get() : this.boat.getACBoatType().getChestDropSupplier().get();
+        }
     }
 
 }
