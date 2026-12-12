@@ -1,6 +1,7 @@
 package com.github.alexmodguy.alexscaves.server.entity.item;
 
 import com.github.alexmodguy.alexscaves.server.entity.ACBaseEntity;
+import com.github.alexmodguy.alexscaves.server.entity.ACEntityDataRegistry;
 import com.github.alexmodguy.alexscaves.server.misc.ACNbtUtils;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -10,7 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.*;
@@ -32,7 +32,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class AbstractMovingBlockEntity extends ACBaseEntity {
-    private static final EntityDataAccessor<CompoundTag> BLOCK_DATA_TAG = SynchedEntityData.defineId(AbstractMovingBlockEntity.class, EntityDataSerializers.COMPOUND_TAG);
+    private static final EntityDataAccessor<CompoundTag> BLOCK_DATA_TAG = SynchedEntityData.defineId(AbstractMovingBlockEntity.class, ACEntityDataRegistry.COMPOUND_TAG.get());
     private List<MovingBlockData> data;
     private VoxelShape shape = null;
     private int placementCooldown = 40;
@@ -87,11 +87,11 @@ public abstract class AbstractMovingBlockEntity extends ACBaseEntity {
                             BlockEntity blockentity = this.level().getBlockEntity(set);
                             if (blockentity != null) {
                                 CompoundTag compoundtag = blockentity.saveWithoutMetadata(level().registryAccess());
-                                for (String s : dataBlock.blockData.getAllKeys()) {
+                                for (String s : dataBlock.blockData.keySet()) {
                                     compoundtag.put(s, dataBlock.blockData.get(s).copy());
                                 }
                                 try {
-                                    blockentity.loadWithComponents(compoundtag, level().registryAccess());
+                                    blockentity.loadWithComponents(ACNbtUtils.createInput(compoundtag, level().registryAccess()));
                                 } catch (Exception exception) {
                                 }
                                 blockentity.setChanged();
@@ -236,7 +236,7 @@ public abstract class AbstractMovingBlockEntity extends ACBaseEntity {
     }
 
     @Override
-    protected AABB makeBoundingBox() {
+    public AABB makeBoundingBox() {
         List<AABB> aabbs = getShape().toAabbs();
         AABB minMax = new AABB(this.getX() - 0.5F, this.getY() - 0.5F, this.getZ() - 0.5F, this.getX() + 0.5F, this.getY() + 0.5F, this.getZ() + 0.5F);
         for (AABB aabb : aabbs) {
