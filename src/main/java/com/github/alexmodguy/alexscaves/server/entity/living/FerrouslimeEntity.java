@@ -289,9 +289,9 @@ public class FerrouslimeEntity extends Monster {
         return (prevAttackProgress + (attackProgress - prevAttackProgress) * partialTicks) * 0.2F;
     }
 
-    public boolean doHurtTarget(Entity entityIn) {
+    public boolean doHurtTarget(ServerLevel level, Entity entityIn) {
         this.entityData.set(ATTACK_TICK, 10);
-        return super.doHurtTarget(entityIn);
+        return super.doHurtTarget(level, entityIn);
     }
 
     private boolean canForm() {
@@ -383,7 +383,9 @@ public class FerrouslimeEntity extends Monster {
                 FerrouslimeEntity.this.getNavigation().moveTo(target, 1F);
                 FerrouslimeEntity.this.lookAt(EntityAnchorArgument.Anchor.EYES, target.getEyePosition());
                 if (FerrouslimeEntity.this.distanceTo(target) < 1 + FerrouslimeEntity.this.getSlimeSize(1.0F) && FerrouslimeEntity.this.hasLineOfSight(target) && cooldown == 0) {
-                    FerrouslimeEntity.this.doHurtTarget(target);
+                    if (FerrouslimeEntity.this.level() instanceof ServerLevel serverLevel) {
+                        FerrouslimeEntity.this.doHurtTarget(serverLevel, target);
+                    }
                     cooldown = 10;
                 }
             }

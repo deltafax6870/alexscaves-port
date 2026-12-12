@@ -4,6 +4,7 @@ import com.github.alexmodguy.alexscaves.server.entity.living.SubterranodonEntity
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
@@ -113,7 +114,9 @@ public class SubterranodonAttackGoal extends Goal {
         if (distanceToTarget <= attackReach && this.ticksUntilNextAttack <= 0) {
             this.ticksUntilNextAttack = ATTACK_INTERVAL;
             entity.swing(InteractionHand.MAIN_HAND);
-            entity.doHurtTarget(target);
+            if (entity.level() instanceof ServerLevel serverLevel) {
+                entity.doHurtTarget(serverLevel, target);
+            }
         }
     }
 

@@ -385,7 +385,7 @@ public class SubterranodonEntity extends DinosaurEntity implements PackAnimal, F
         }
     }
 
-    public boolean doHurtTarget(Entity entityIn) {
+    public boolean doHurtTarget(ServerLevel level, Entity entityIn) {
         this.entityData.set(ATTACK_TICK, 7);
         return true;
     }
