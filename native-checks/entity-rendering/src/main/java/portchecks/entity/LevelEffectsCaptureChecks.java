@@ -63,6 +63,14 @@ final class LevelEffectsCaptureChecks {
             var baked=ACItemModels.resolve(event.getLevel(),checked,net.minecraft.world.item.ItemDisplayContext.FIXED,0);var particle=baked.pickParticleMaterial(net.minecraft.util.RandomSource.create(1));
             if(particle==null || !particle.sprite().contents().name().equals(Identifier.parse(entry.getValue())))throw new AssertionError("Model fell back instead of baking: "+entry.getKey());
         }
+        for(var tintCase:java.util.List.of(new Object[]{net.minecraft.world.item.Items.PAPER,"cave_tablet",new int[]{-1,0xFF335577}},new Object[]{net.minecraft.world.item.Items.SLIME_BALL,"jelly_bean",new int[]{0xFF44CC88,-1}})){
+            var tinted=new net.minecraft.world.item.ItemStack((net.minecraft.world.item.Item)tintCase[0]);tinted.set(net.minecraft.core.component.DataComponents.ITEM_MODEL,Identifier.parse("alexscaves:"+tintCase[1]));
+            var tintState=ACItemModels.resolve(event.getLevel(),tinted,net.minecraft.world.item.ItemDisplayContext.FIXED,0);int[] expected=(int[])tintCase[2];var called=new boolean[1];
+            tintState.submit(new PoseStack(),new net.minecraft.client.renderer.SubmitNodeStorage(){
+                @Override public void submitItem(PoseStack p,net.minecraft.world.item.ItemDisplayContext context,int light,int overlay,int outline,int[] values,java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad> quads,net.minecraft.client.renderer.item.ItemStackRenderState.FoilType foil){if(!java.util.Arrays.equals(expected,values))throw new AssertionError("Authored tint-layer mapping changed for "+tintCase[1]);called[0]=true;}
+            },15728880,OverlayTexture.NO_OVERLAY,0);
+            if(!called[0])throw new AssertionError("Tinted native model did not submit");
+        }
         var egg=new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.EGG);egg.set(net.minecraft.core.component.DataComponents.ITEM_MODEL,Identifier.parse("alexscaves:spawn_egg_nucleeper"));
         egg.set(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA,new net.minecraft.world.item.component.CustomModelData(List.of(),List.of(),List.of(),List.of(0x112233,0x667788)));
         var eggState=ACItemModels.resolve(event.getLevel(),egg,net.minecraft.world.item.ItemDisplayContext.FIXED,0);var verified=new boolean[1];

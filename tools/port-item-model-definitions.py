@@ -6,6 +6,7 @@ from functools import lru_cache
 ROOT=Path(__file__).resolve().parents[1]/'src/main/resources/assets/alexscaves'
 MODELS=ROOT/'models'
 TYPE='alexscaves:item_property'
+TINTED={'cave_tablet','cave_codex','gazing_pearl','jelly_bean','biome_treat'}
 # Retained upstream orphan: neither a block nor an item is registered for this removed leaf type.
 ORPHANED={'alexscaves:item/thornwood_leaves','alexscaves:item/native_spawn_egg'}
 REGISTRY=(Path(__file__).resolve().parents[1]/'src/main/java/com/github/alexmodguy/alexscaves/server/item/ACItemRegistry.java').read_text()
@@ -36,6 +37,13 @@ def definition(file):
         for name,threshold in reversed(list(override.get('predicate',{}).items())):
             replacement={'type':'minecraft:range_dispatch','property':TYPE,'name':identifier(name),'fallback':selected,'entries':[{'threshold':threshold,'model':replacement}]}
         selected=replacement
+    if file.stem in TINTED:
+        def tint(node):
+            if node['type']=='minecraft:model':node['tints']=[{'type':'alexscaves:item_color','index':index} for index in [0,1]]
+            else:
+                tint(node['fallback'])
+                for entry in node['entries']:tint(entry['model'])
+        tint(selected)
     return {'model':selected}
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args();written=skipped=0;missing=[]

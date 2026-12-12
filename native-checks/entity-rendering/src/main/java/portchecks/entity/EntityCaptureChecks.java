@@ -33,7 +33,11 @@ public final class EntityCaptureChecks {
         bus.addListener((EntityRenderersEvent.RegisterRenderers event)->event.registerEntityRenderer(EntityType.PIG,Renderer::new));
         bus.addListener((net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent event)->com.github.alexmodguy.alexscaves.client.render.ACRenderTypes.registerPipelines(event::registerPipeline));
         bus.addListener(ACItemModelProperties::registerTypes);
+        bus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.ItemTintSources event)->event.register(ACItemModelColors.TYPE,ACItemModelColors.Source.CODEC));
+        ACItemModelColors.register(Items.PAPER,(stack,index,level,owner)->index==1?0xFF335577:-1);
+        ACItemModelColors.register(Items.SLIME_BALL,(stack,index,level,owner)->index==0?0xFF44CC88:-1);
         ACItemModelProperties.register(Items.IRON_NUGGET,Identifier.withDefaultNamespace("nugget"),(stack,level,entity,seed)->(stack.getCount()%4)/4F);
+        FluidModelChecks.register(bus);
         BlockEntityCaptureChecks.register(bus);
         LevelEffectsCaptureChecks.register();
         NeoForge.EVENT_BUS.addListener(this::tick);
@@ -82,6 +86,7 @@ public final class EntityCaptureChecks {
         }
         BlockEntityCaptureChecks.verify(client);
         LevelEffectsCaptureChecks.verify();
+        FluidModelChecks.verify(client);
         if(PROJECTED_ATLASES.size()!=2)throw new AssertionError("Projected models must bind their actual item and block atlases: "+PROJECTED_ATLASES);
         try {QuadCaptureChecks.run();} catch(Exception error){throw new RuntimeException(error);}
         screenshot=true;Screenshot.takeScreenshot(client.getMainRenderTarget(),image->{try(image){image.writeToFile(Path.of("native-entity-capture.png"));captured=true;}catch(Throwable error){failure=error;}});

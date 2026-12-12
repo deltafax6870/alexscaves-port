@@ -171,6 +171,7 @@ public class ClientProxy extends CommonProxy {
         modEventBus.addListener(this::registerKeybinds);
         modEventBus.addListener(this::onItemColors);
         modEventBus.addListener(this::onBlockColors);
+        modEventBus.addListener(this::onFluidModels);
         modEventBus.addListener(this::onRegisterTooltips);
         modEventBus.addListener(this::onRegisterMenuScreens);
     }
@@ -183,6 +184,7 @@ public class ClientProxy extends CommonProxy {
     @SuppressWarnings("removal")
     @Override
     public void clientInit(IEventBus modEventBus) {
+        registerItemColorCallbacks();
         NeoForge.EVENT_BUS.register(new ClientEvents());
         var queuedEffects=new com.github.alexmodguy.alexscaves.client.render.state.ACLevelGeometry(Identifier.fromNamespaceAndPath(AlexsCaves.MODID,"queued_effects"),java.util.List.of(
             (event,pose,buffers)->HologramProjectorBlockRenderer.extractQueued(pose,event.getCamera(),event.getDeltaTracker().getGameTimeDeltaPartialTick(false),buffers),
@@ -367,10 +369,6 @@ public class ClientProxy extends CommonProxy {
         PostEffectRegistry.registerEffect(PURPLE_WITCH_SHADER);
         // Menu screens are now registered via RegisterMenuScreensEvent in commonInit
         hasACSplashText = random.nextInt(300) == 0;
-        ItemBlockRenderTypes.setRenderLayer(ACFluidRegistry.ACID_FLUID_SOURCE.get(), RenderType.cutoutMipped());
-        ItemBlockRenderTypes.setRenderLayer(ACFluidRegistry.ACID_FLUID_FLOWING.get(), RenderType.cutoutMipped());
-        ItemBlockRenderTypes.setRenderLayer(ACFluidRegistry.PURPLE_SODA_FLUID_SOURCE.get(), RenderType.translucent());
-        ItemBlockRenderTypes.setRenderLayer(ACFluidRegistry.PURPLE_SODA_FLUID_FLOWING.get(), RenderType.translucent());
     }
 
     public void setupParticleGroups(RegisterParticleGroupsEvent event) {
@@ -510,34 +508,26 @@ public class ClientProxy extends CommonProxy {
         registry.registerSpriteSet(ACParticleRegistry.SUGAR_FLAKE.get(), SugarFlakeParticle.Factory::new);
     }
 
-    public void onItemColors(RegisterColorHandlersEvent.Item event) {
-        event.register(
-                (stack, colorIn) -> colorIn != 1 ? -1
-                        : CaveInfoItem.getBiomeColorOf(Minecraft.getInstance().level, stack, false) | 0xFF000000,
-                ACItemRegistry.CAVE_TABLET.get());
-        event.register(
-                (stack, colorIn) -> colorIn != 1 ? -1
-                        : CaveInfoItem.getBiomeColorOf(Minecraft.getInstance().level, stack, false) | 0xFF000000,
-                ACItemRegistry.CAVE_CODEX.get());
-        event.register((stack, colorIn) -> colorIn != 0 ? -1 : GazingPearlItem.getPearlColor(stack),
-                ACItemRegistry.GAZING_PEARL.get());
-        event.register((stack, colorIn) -> colorIn != 0 ? -1 : JellyBeanItem.getBeanColor(stack),
-                ACItemRegistry.JELLY_BEAN.get());
-        event.register(
-                (stack, colorIn) -> colorIn != 1 ? -1
-                        : BiomeTreatItem.getBiomeTreatColorOf(Minecraft.getInstance().level, stack) | 0xFF000000,
-                ACItemRegistry.BIOME_TREAT.get());
+    private void onFluidModels(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event){
+        event.register(com.github.alexmodguy.alexscaves.client.render.state.ACFluidModels.acid(),ACFluidRegistry.ACID_FLUID_SOURCE,ACFluidRegistry.ACID_FLUID_FLOWING);
+        event.register(com.github.alexmodguy.alexscaves.client.render.state.ACFluidModels.soda(),ACFluidRegistry.PURPLE_SODA_FLUID_SOURCE,ACFluidRegistry.PURPLE_SODA_FLUID_FLOWING);
     }
-
-    public void onBlockColors(RegisterColorHandlersEvent.Block event) {
-        event.register(
-                (blockState, blockAndTintGetter, blockPos, colorIn) -> colorIn != 0 ? -1
-                        : FrostedChocolateBlock.calculateFrostingColor(blockPos),
-                ACBlockRegistry.BLOCK_OF_FROSTED_CHOCOLATE.get());
-        event.register(
-                (blockState, blockAndTintGetter, blockPos, colorIn) -> colorIn != 0 ? -1
-                        : FrostedChocolateBlock.calculateFrostingColor(blockPos),
-                ACBlockRegistry.BLOCK_OF_FROSTING.get());
+    public void onItemColors(RegisterColorHandlersEvent.ItemTintSources event) {
+        event.register(com.github.alexmodguy.alexscaves.client.render.state.ACItemModelColors.TYPE,com.github.alexmodguy.alexscaves.client.render.state.ACItemModelColors.Source.CODEC);
+    }
+    private void registerItemColorCallbacks(){
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelColors.register(ACItemRegistry.CAVE_TABLET.get(),(stack,index,level,owner)->index==1?CaveInfoItem.getBiomeColorOf(level,stack,false)|0xFF000000:-1);
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelColors.register(ACItemRegistry.CAVE_CODEX.get(),(stack,index,level,owner)->index==1?CaveInfoItem.getBiomeColorOf(level,stack,false)|0xFF000000:-1);
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelColors.register(ACItemRegistry.GAZING_PEARL.get(),(stack,index,level,owner)->index==0?GazingPearlItem.getPearlColor(stack):-1);
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelColors.register(ACItemRegistry.JELLY_BEAN.get(),(stack,index,level,owner)->index==0?JellyBeanItem.getBeanColor(stack):-1);
+        com.github.alexmodguy.alexscaves.client.render.state.ACItemModelColors.register(ACItemRegistry.BIOME_TREAT.get(),(stack,index,level,owner)->index==1?BiomeTreatItem.getBiomeTreatColorOf(level,stack)|0xFF000000:-1);
+    }
+    public void onBlockColors(RegisterColorHandlersEvent.BlockTintSources event) {
+        net.minecraft.client.color.block.BlockTintSource frosting=new net.minecraft.client.color.block.BlockTintSource(){
+            @Override public int color(net.minecraft.world.level.block.state.BlockState state){return FrostedChocolateBlock.calculateFrostingColor(null);}
+            @Override public int colorInWorld(net.minecraft.world.level.block.state.BlockState state,net.minecraft.client.renderer.block.BlockAndTintGetter level,BlockPos pos){return FrostedChocolateBlock.calculateFrostingColor(pos);}
+        };
+        event.register(java.util.List.of(frosting),ACBlockRegistry.BLOCK_OF_FROSTED_CHOCOLATE.get(),ACBlockRegistry.BLOCK_OF_FROSTING.get());
     }
 
     private void onRegisterTooltips(RegisterClientTooltipComponentFactoriesEvent registry) {
