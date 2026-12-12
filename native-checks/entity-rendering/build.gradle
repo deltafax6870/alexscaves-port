@@ -1,10 +1,12 @@
 plugins { id 'java-library'; id 'net.neoforged.moddev' }
 java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
-neoForge { version = '26.1.2.122' }
+neoForge { version = '26.1.2.122'; accessTransformers.from(rootProject.file('native-checks/shared/render-sampler-access.cfg')) }
 sourceSets.main.java {
     setSrcDirs(['../../src/main/java','src/main/java'])
     include 'com/github/alexmodguy/alexscaves/client/render/state/**'
     include 'portchecks/entity/**'
+    include 'com/github/alexmodguy/alexscaves/client/render/ACRenderTypes.java'
+    include 'com/github/alexmodguy/alexscaves/client/render/ACInternalShaders.java'
 }
 dependencies { implementation files(providers.gradleProperty('citadelJar').orElse('../../.local/dependencies/citadel-26.1.2-2.7.1-port26.1.2-SNAPSHOT.jar').get()) }
 neoForge {
@@ -35,4 +37,9 @@ tasks.named('processResources') {
         include 'assets/alexscaves/models/item/desolate_dagger.json','assets/alexscaves/models/item/small_peppermint.json','assets/alexscaves/models/block/small_peppermint.json'
         include 'assets/alexscaves/textures/item/desolate_dagger.png','assets/alexscaves/textures/block/small_peppermint_front.png','assets/alexscaves/textures/block/small_peppermint_side.png'
     }
+}
+
+tasks.named('processResources') {
+    from(rootProject.file('native-checks/shared/render-sampler-access.cfg')) { into 'META-INF'; rename { 'accesstransformer.cfg' } }
+    from(rootProject.file('src/main/resources')) { include 'assets/alexscaves/shaders/**' }
 }

@@ -6,6 +6,7 @@ import com.github.alexthe666.citadel.client.model.basic.*;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
@@ -26,6 +27,7 @@ final class BlockEntityCaptureChecks {
     static final AtomicInteger ORANGE=new AtomicInteger(),CYAN=new AtomicInteger(),FROZEN=new AtomicInteger(),BREAKING=new AtomicInteger();
     private static volatile List<BlockPos> positions=List.of();
     private static boolean breakSent;
+    private static final Set<Identifier> PROJECTED_TEXTURES=new HashSet<>();
     static void register(IEventBus bus){bus.addListener((EntityRenderersEvent.RegisterRenderers event)->event.registerBlockEntityRenderer(BlockEntityType.SIGN,context->new Renderer()));}
     static void spawn(ServerLevel level,ServerPlayer player){
         var placed=new ArrayList<BlockPos>();
@@ -43,12 +45,13 @@ final class BlockEntityCaptureChecks {
             var sign=(SignBlockEntity)client.level.getBlockEntity(pos);Object renderer=client.getBlockEntityRenderDispatcher().getRenderer(sign);
             if(!(renderer instanceof Renderer typed))throw new AssertionError("Native block-entity dispatcher did not select the production bridge");
             var state=typed.createRenderState();typed.extractRenderState(sign,state,0.5F,net.minecraft.world.phys.Vec3.ZERO,null);
-            if(!state.blockPos.equals(pos) || state.geometry==null || state.geometry.batches().isEmpty() || state.geometry.blocks().isEmpty() || state.geometry.items().isEmpty())throw new AssertionError("Block position, geometry or attached native props were not extracted");
+            if(!state.blockPos.equals(pos) || state.geometry==null || state.geometry.batches().isEmpty() || state.geometry.blocks().isEmpty() || state.geometry.items().size()!=2)throw new AssertionError("Block position, geometry or attached native props were not extracted");
         }
+        if(PROJECTED_TEXTURES.isEmpty())throw new AssertionError("Native special-model texture binding was not projected");
         System.out.println("Native block-entity checks passed; orange="+ORANGE+", cyan="+CYAN+", frozen="+FROZEN+", destruction submissions="+BREAKING);
     }
     private static final class Renderer implements ACBlockEntityRenderer<SignBlockEntity>{
-        private final Model model=new Model();private ItemStack shield;
+        private final Model model=new Model();private ItemStack shield;private ItemStackRenderState effect;
         public void render(SignBlockEntity sign,float partial,PoseStack pose,MultiBufferSource buffers,int light,int overlay){
             boolean orange=(sign.getBlockPos().getX()&4)==0;model.tint=orange?0xFFFF8800:0xFF00CCFF;model.resetToDefaultPose();model.body.rotateAngleZ=orange?0.17F:-0.17F;
             pose.pushPose();
@@ -61,10 +64,26 @@ final class BlockEntityCaptureChecks {
             pose.pushPose();
             try {pose.translate(0.5,1.45,0.5);pose.scale(0.45F,0.45F,0.45F);var item=ACItemModels.resolve(sign.getLevel(),shield,ItemDisplayContext.FIXED,0);ACItemModels.capture(item,pose,light,OverlayTexture.NO_OVERLAY);}
             finally {pose.popPose();}
+            pose.pushPose();
+            try {
+                pose.translate(0.1,1.6,0.2);pose.scale(0.45F,0.45F,0.45F);
+                var projected=ACItemModels.resolve(sign.getLevel(),shield,ItemDisplayContext.NONE,0);
+                ACItemModels.projectSurface(projected,pose,buffers,BlockEntityCaptureChecks::projectionMaterial,0.3F,0.7F,1,0.65F,light,overlay);
+                if(effect==null){effect=new ItemStackRenderState();effect.newLayer().setupSpecialModel(new TextEffect(),null);}
+                pose.translate(0,0.2,0);ACItemModels.projectSurface(effect,pose,buffers,BlockEntityCaptureChecks::projectionMaterial,1,1,1,1,light,overlay);
+            } finally {pose.popPose();}
         }
         @Override public void submit(ACBlockEntityRenderState state,PoseStack pose,SubmitNodeCollector collector,CameraRenderState camera){
             if(state.breakProgress!=null)BREAKING.incrementAndGet();ACBlockEntityRenderer.super.submit(state,pose,collector,camera);
         }
+    }
+    private static net.minecraft.client.renderer.rendertype.RenderType projectionMaterial(Identifier texture){PROJECTED_TEXTURES.add(texture);return com.github.alexmodguy.alexscaves.client.render.ACRenderTypes.getTeslaBulb(texture);}
+    private static final class TextEffect implements net.minecraft.client.renderer.special.SpecialModelRenderer<Void>{
+        public void submit(Void argument,PoseStack pose,SubmitNodeCollector output,int light,int overlay,boolean foil,int outline){
+            pose.pushPose();try {pose.scale(0.035F,-0.035F,0.035F);output.submitText(pose,0,0,net.minecraft.network.chat.Component.literal("Native FX").getVisualOrderText(),false,net.minecraft.client.gui.Font.DisplayMode.NORMAL,light,-1,0,0);}finally{pose.popPose();}
+        }
+        public void getExtents(java.util.function.Consumer<org.joml.Vector3fc> output){output.accept(new org.joml.Vector3f());output.accept(new org.joml.Vector3f(1,1,1));}
+        public Void extractArgument(ItemStack stack){return null;}
     }
     private static final class Part extends AdvancedModelBox {
         private final Model model;

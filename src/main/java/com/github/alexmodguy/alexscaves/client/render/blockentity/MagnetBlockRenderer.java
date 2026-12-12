@@ -57,11 +57,11 @@ public class MagnetBlockRenderer<T extends MagnetBlockEntity> implements ACBlock
                     aabb2 = magnet.getRangeBB(magnet.getEffectiveRange() - advance, false).inflate(-0.002F);
                 }
                 if (aabb2 != null && (magnet.canAddRange() || magnet.canRemoveRange())) {
-                    LevelRenderer.renderLineBox(stack, bufferIn.getBuffer(RenderTypes.lines()), aabb2, r, g, b, 0.3F * magnet.getRangeVisuality(partialTicks));
+                    net.minecraft.client.renderer.ShapeRenderer.renderShape(stack,bufferIn.getBuffer(RenderTypes.lines()),net.minecraft.world.phys.shapes.Shapes.create(aabb2),0,0,0,net.minecraft.util.ARGB.colorFromFloat(0.3F*magnet.getRangeVisuality(partialTicks),r,g,b),Minecraft.getInstance().gameRenderer.getGameRenderState().windowRenderState.appropriateLineWidth);
 
                 }
             }
-            LevelRenderer.renderLineBox(stack, bufferIn.getBuffer(RenderTypes.lines()), aabb, r, g, b, 0.6F * magnet.getRangeVisuality(partialTicks));
+            net.minecraft.client.renderer.ShapeRenderer.renderShape(stack,bufferIn.getBuffer(RenderTypes.lines()),net.minecraft.world.phys.shapes.Shapes.create(aabb),0,0,0,net.minecraft.util.ARGB.colorFromFloat(0.6F*magnet.getRangeVisuality(partialTicks),r,g,b),Minecraft.getInstance().gameRenderer.getGameRenderState().windowRenderState.appropriateLineWidth);
             stack.popPose();
         }
     }

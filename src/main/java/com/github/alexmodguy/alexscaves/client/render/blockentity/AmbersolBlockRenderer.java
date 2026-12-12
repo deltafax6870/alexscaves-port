@@ -84,7 +84,7 @@ public class AmbersolBlockRenderer<T extends AmbersolBlockEntity> implements ACB
             time = Minecraft.getInstance().getCameraEntity().tickCount + partialTicks;
         }
         if (scale > 0.0F) {
-            Quaternionf camera = Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation();
+            Quaternionf camera = Minecraft.getInstance().getEntityRenderDispatcher().camera.rotation();
             float time1 = time * ambersol.getRotSpeed() * 0.3F;
             float time2 = time * 0.1F;
             matrixStackIn.pushPose();

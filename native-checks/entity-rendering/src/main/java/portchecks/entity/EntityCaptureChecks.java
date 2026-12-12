@@ -31,6 +31,7 @@ public final class EntityCaptureChecks {
     private int ticks;
     public EntityCaptureChecks(IEventBus bus){
         bus.addListener((EntityRenderersEvent.RegisterRenderers event)->event.registerEntityRenderer(EntityType.PIG,Renderer::new));
+        bus.addListener((net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent event)->com.github.alexmodguy.alexscaves.client.render.ACRenderTypes.registerPipelines(event::registerPipeline));
         BlockEntityCaptureChecks.register(bus);
         NeoForge.EVENT_BUS.addListener(this::tick);
     }

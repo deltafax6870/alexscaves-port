@@ -39,7 +39,7 @@ import static com.github.alexmodguy.alexscaves.client.render.entity.NotorRendere
 public class HologramProjectorBlockRenderer<T extends HologramProjectorBlockEntity> implements ACBlockEntityRenderer<T> {
 
     private static final Map<BlockPos, HologramProjectorBlockEntity> allOnScreen = new HashMap<>();
-    private static final Map<UUID, PlayerInfo> playerInfo = new HashMap<>();
+
 
     private static PlayerModel playerModel = null;
     private static PlayerModel slimPlayerModel = null;
@@ -84,7 +84,7 @@ public class HologramProjectorBlockRenderer<T extends HologramProjectorBlockEnti
     }
 
     private static void renderAt(HologramProjectorBlockEntity projectorBlockEntity, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn) {
-        PostEffectRegistry.renderEffectForNextTick(ClientProxy.HOLOGRAM_SHADER);
+        com.github.alexmodguy.alexscaves.client.render.state.ACGeometrySnapshot.requestEffect(ClientProxy.HOLOGRAM_SHADER);
         Entity holoEntity = projectorBlockEntity.getDisplayEntity(Minecraft.getInstance().level);
         float amount = projectorBlockEntity.getSwitchAmount(partialTicks);
         float ticks = projectorBlockEntity.tickCount + partialTicks;
@@ -101,7 +101,7 @@ public class HologramProjectorBlockRenderer<T extends HologramProjectorBlockEnti
         float padEnd = 1.0F - padStart;
         poseStack.pushPose();
         poseStack.translate(-0.5F, -0.235F, -0.5F);
-        float cameraY = Minecraft.getInstance().getEntityRenderDispatcher().camera.getYRot();
+        float cameraY = Minecraft.getInstance().getEntityRenderDispatcher().camera.yRot();
         PoseStack.Pose posestack$pose = poseStack.last();
         Matrix4f matrix4f1 = posestack$pose.pose();
         lightConsumer.addVertex(matrix4f1, padStart, 0.0F, padEnd).setColor(220, 220, 255, (int) (amount * 150));
@@ -139,39 +139,34 @@ public class HologramProjectorBlockRenderer<T extends HologramProjectorBlockEnti
     }
 
     private static PlayerInfo getPlayerInfo(UUID uuid) {
-        if (!playerInfo.containsKey(uuid)) {
-            playerInfo.put(uuid, Minecraft.getInstance().getConnection().getPlayerInfo(uuid));
-        }
-        return playerInfo.get(uuid);
+        var connection=Minecraft.getInstance().getConnection();
+        return connection==null?null:connection.getPlayerInfo(uuid);
     }
 
     private static String getPlayerModelName(PlayerInfo playerInfo, UUID uuid) {
-        return playerInfo == null ? DefaultPlayerSkin.get(uuid).model().id() : playerInfo.getSkin().model().id();
+        return playerInfo == null ? DefaultPlayerSkin.get(uuid).model().getSerializedName() : playerInfo.getSkin().model().getSerializedName();
     }
 
-    private static PlayerSkin.Model getPlayerSkinModel(PlayerInfo playerInfo, UUID uuid) {
+    private static net.minecraft.world.entity.player.PlayerModelType getPlayerSkinModel(PlayerInfo playerInfo, UUID uuid) {
         return playerInfo == null ? DefaultPlayerSkin.get(uuid).model() : playerInfo.getSkin().model();
     }
 
 
     private static Identifier getPlayerSkinTextureLocation(PlayerInfo playerInfo, UUID uuid) {
-        return playerInfo == null ? DefaultPlayerSkin.get(uuid).texture() : playerInfo.getSkin().texture();
+        return playerInfo == null ? DefaultPlayerSkin.get(uuid).body().texturePath() : playerInfo.getSkin().body().texturePath();
     }
 
     private static void renderPlayerHologram(UUID lastPlayerUUID, float partialTicks, PoseStack poseStack, MultiBufferSource bufferIn, int i) {
-        PostEffectRegistry.renderEffectForNextTick(ClientProxy.HOLOGRAM_SHADER);
+        com.github.alexmodguy.alexscaves.client.render.state.ACGeometrySnapshot.requestEffect(ClientProxy.HOLOGRAM_SHADER);
         PlayerInfo playerInfo = getPlayerInfo(lastPlayerUUID);
-        // In 1.21, getSkinMap() uses PlayerSkin.Model enum as key, not String
-        PlayerSkin.Model skinModel = getPlayerSkinModel(playerInfo, lastPlayerUUID);
-        EntityRenderDispatcher manager = Minecraft.getInstance().getEntityRenderDispatcher();
-        EntityRenderer<? extends Player> renderer = manager.getSkinMap().get(skinModel);
+        // In 1.21, getSkinMap() uses net.minecraft.world.entity.player.PlayerModelType enum as key, not String
+        net.minecraft.world.entity.player.PlayerModelType skinModel = getPlayerSkinModel(playerInfo, lastPlayerUUID);
         if(playerModel == null || slimPlayerModel == null){
             playerModel = new PlayerModel(Minecraft.getInstance().getEntityModels().bakeLayer(ModelLayers.PLAYER), false);
             slimPlayerModel = new PlayerModel(Minecraft.getInstance().getEntityModels().bakeLayer(ModelLayers.PLAYER_SLIM), true);
         }
-        PlayerModel model = skinModel == PlayerSkin.Model.SLIM ? slimPlayerModel : playerModel;
-        model.young = false;
-        if (renderer instanceof LivingEntityRenderer livingEntityRenderer) {
+        PlayerModel model = skinModel == net.minecraft.world.entity.player.PlayerModelType.SLIM ? slimPlayerModel : playerModel;
+        { // The directly baked adult model does not need an avatar-renderer lookup.
             Identifier skinTexture = getPlayerSkinTextureLocation(playerInfo, lastPlayerUUID);
             VertexConsumer ivertexbuilder = bufferIn.getBuffer(ACRenderTypes.getHologram(skinTexture));
             poseStack.pushPose();
@@ -179,7 +174,6 @@ public class HologramProjectorBlockRenderer<T extends HologramProjectorBlockEnti
             model.renderToBuffer(poseStack, ivertexbuilder, 240, OverlayTexture.NO_OVERLAY, -1);
             poseStack.popPose();
         }
-        Minecraft.getInstance().getMainRenderTarget().bindWrite(false);
     }
 
 

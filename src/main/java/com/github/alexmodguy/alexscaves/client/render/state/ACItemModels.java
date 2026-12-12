@@ -38,6 +38,12 @@ public final class ACItemModels {
         var item=new ItemStackRenderState();Minecraft.getInstance().getItemModelResolver().updateForTopItem(item,stack,context,entity.level(),null,0);
         capture.addItem(item,pose.last(),light,overlay,0);
     }
+    public static void projectSurface(ItemStackRenderState item,PoseStack pose,net.minecraft.client.renderer.MultiBufferSource buffers,java.util.function.Function<net.minecraft.resources.Identifier,net.minecraft.client.renderer.rendertype.RenderType> material,float red,float green,float blue,float alpha,int light,int overlay){
+        int tint=net.minecraft.util.ARGB.colorFromFloat(net.minecraft.util.Mth.clamp(alpha,0,1),net.minecraft.util.Mth.clamp(red,0,1),net.minecraft.util.Mth.clamp(green,0,1),net.minecraft.util.Mth.clamp(blue,0,1));
+        var surfaces=new ACSurfaceProjection(buffers,material,tint);pose.pushPose();
+        try {pose.translate(0.5F,0.5F,0.5F);item.submit(pose,surfaces,light,overlay,0);if(!surfaces.replaySurfaces())capture(item,pose,light,overlay);}
+        finally {pose.popPose();}
+    }
     /** Project fixed baked-quad item models through an authored material, using each quad's actual atlas. */
     public static void project(ItemStackRenderState item,PoseStack pose,net.minecraft.client.renderer.MultiBufferSource buffers,java.util.function.Function<net.minecraft.resources.Identifier,net.minecraft.client.renderer.rendertype.RenderType> material,float red,float green,float blue,float alpha,int light,int overlay){
         var instance=new com.mojang.blaze3d.vertex.QuadInstance();instance.setColor(net.minecraft.util.ARGB.colorFromFloat(net.minecraft.util.Mth.clamp(alpha,0,1),net.minecraft.util.Mth.clamp(red,0,1),net.minecraft.util.Mth.clamp(green,0,1),net.minecraft.util.Mth.clamp(blue,0,1)));instance.setLightCoords(light);instance.setOverlayCoords(overlay);

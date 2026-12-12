@@ -32,7 +32,7 @@ public class BeholderBlockRenderer<T extends BeholderBlockEntity> implements ACB
         poseStack.pushPose();
         poseStack.translate(0.5F, 1.5F, 0.5F);
         poseStack.mulPose(Axis.XP.rotationDegrees(-180));
-        MODEL.hideEye(beholder.isFirstPersonView(Minecraft.getInstance().cameraEntity));
+        MODEL.hideEye(beholder.isFirstPersonView(Minecraft.getInstance().getCameraEntity()));
         MODEL.setupAnim(null, beholder.getEyeXRot(partialTicks), beholder.getEyeYRot(partialTicks), beholder.age + partialTicks, 0, 0);
         MODEL.renderToBuffer(poseStack, bufferIn.getBuffer(RenderTypes.entityCutout(TEXTURE)), combinedLightIn, combinedOverlayIn, ColorUtil.packColor(1.0F, 1.0F, 1.0F, 1.0F));
         MODEL.renderToBuffer(poseStack, bufferIn.getBuffer(RenderTypes.eyes(TEXTURE_EYE)), combinedLightIn, combinedOverlayIn, ColorUtil.packColor(1.0F, 1.0F, 1.0F, 1.0F));
