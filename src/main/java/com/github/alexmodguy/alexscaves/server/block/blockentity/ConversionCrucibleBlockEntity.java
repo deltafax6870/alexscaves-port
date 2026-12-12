@@ -18,6 +18,7 @@ import com.github.alexthe666.citadel.server.generation.SurfaceRulesManager;
 import net.minecraft.util.Util;
 import net.minecraft.core.*;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -266,7 +267,8 @@ public class ConversionCrucibleBlockEntity extends BlockEntity {
                 SurfaceRules.RuleSource ruleSource = SurfaceRulesManager.mergeOverworldRules(noiseBasedChunkGenerator.generatorSettings().value().surfaceRule());
                 WorldGenerationContext worldGenerationContext = new WorldGenerationContext(noiseBasedChunkGenerator, serverLevel);
                 Function<BlockPos, Holder<Biome>> biomeRef = (blockPos -> biomeHolder.get());
-                SurfaceRules.Context surfacerulesContext = new SurfaceRules.Context(serverLevel.getChunkSource().randomState().surfaceSystem(), serverLevel.getChunkSource().randomState(), chunkaccess, noisechunk, biomeRef, registry, worldGenerationContext);
+                Registry<Biome> biomeRegistry = serverLevel.registryAccess().lookup(Registries.BIOME).orElseThrow();
+                SurfaceRules.Context surfacerulesContext = new SurfaceRules.Context(serverLevel.getChunkSource().randomState().surfaceSystem(), serverLevel.getChunkSource().randomState(), chunkaccess, noisechunk, biomeRef, biomeRegistry, worldGenerationContext);
                 SurfaceRules.SurfaceRule rule = ruleSource.apply(surfacerulesContext);
                 int x = this.getBlockPos().getX();
                 int z = this.getBlockPos().getZ();
