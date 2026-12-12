@@ -228,7 +228,7 @@ public class MineGuardianEntity extends Monster {
                 this.setYRot(this.random.nextFloat() * 360.0F);
                 this.setOnGround(false);
                 this.playSound(ACSoundRegistry.MINE_GUARDIAN_FLOP.get());
-                this.hasImpulse = true;
+                this.needsSync = true;
             }
             Entity target = this.getTarget();
             if (target == null || !target.isAlive()) {

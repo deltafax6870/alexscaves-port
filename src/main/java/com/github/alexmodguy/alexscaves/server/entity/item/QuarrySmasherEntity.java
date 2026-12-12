@@ -183,7 +183,7 @@ public class QuarrySmasherEntity extends Entity {
             BlockPos quarry = getQuarryPos();
             boolean flag = false;
             for (ItemEntity itemEntity : level().getEntitiesOfClass(ItemEntity.class, this.headPart.getBoundingBox().inflate(2, 4, 2))) {
-                itemEntity.hasImpulse = true;
+                itemEntity.needsSync = true;
                 if (!pulledItems.contains(itemEntity)) {
                     pulledItems.add(itemEntity);
                 }
