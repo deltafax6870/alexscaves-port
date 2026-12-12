@@ -13,19 +13,22 @@ import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 
 public class RecipeCaveMap extends CustomRecipe implements SpecialRecipeInGuideBook {
     
-    private static final NonNullList<Ingredient> DISPLAY_INGREDIENTS = NonNullList.of(Ingredient.EMPTY, 
-        Ingredient.of(Items.PAPER), Ingredient.of(Items.PAPER), Ingredient.of(Items.PAPER), 
-        Ingredient.of(Items.PAPER), Ingredient.of(ACItemRegistry.CAVE_CODEX.get()), Ingredient.of(Items.PAPER), 
-        Ingredient.of(Items.PAPER), Ingredient.of(Items.PAPER), Ingredient.of(Items.PAPER));
+    private static final NonNullList<Ingredient> DISPLAY_INGREDIENTS = createDisplayIngredients();
+
+    private static NonNullList<Ingredient> createDisplayIngredients() {
+        NonNullList<Ingredient> ingredients = NonNullList.withSize(9, Ingredient.of(Items.PAPER));
+        ingredients.set(4, Ingredient.of(ACItemRegistry.CAVE_CODEX.get()));
+        return ingredients;
+    }
     
-    public RecipeCaveMap(CraftingBookCategory category) {
-        super(category);
+    public RecipeCaveMap() {
     }
 
     @Override
@@ -54,7 +57,7 @@ public class RecipeCaveMap extends CustomRecipe implements SpecialRecipeInGuideB
     }
 
     @Override
-    public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
+    public ItemStack assemble(CraftingInput input) {
         ItemStack scroll = ItemStack.EMPTY;
         for (int i = 0; i < input.size(); ++i) {
             if (!input.getItem(i).isEmpty() && input.getItem(i).is(ACItemRegistry.CAVE_CODEX.get())) {
@@ -71,18 +74,18 @@ public class RecipeCaveMap extends CustomRecipe implements SpecialRecipeInGuideB
     }
 
     @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends CustomRecipe> getSerializer() {
         return ACRecipeRegistry.CAVE_MAP.get();
     }
 
     @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width >= 3 && height >= 3;
+    public CraftingBookCategory category() {
+        return CraftingBookCategory.MISC;
     }
 
     @Override
-    public ItemStack getResultItem(HolderLookup.Provider registries) {
-        return new ItemStack(ACItemRegistry.CAVE_MAP.get());
+    public PlacementInfo placementInfo() {
+        return PlacementInfo.create(DISPLAY_INGREDIENTS);
     }
 
     @Override
