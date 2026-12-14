@@ -22,3 +22,11 @@ The current build configuration targets Minecraft 26.1.2, NeoForge 26.1.2.122 an
 The earlier source rebuild produced `alexscaves-2.0.2-port-1.21.1.jar`. That historical artifact is not a 26.1.2 build. A successful compile alone does not verify biomes, mobs, rendering, network packets, saved worlds or mixins.
 
 Original jars, decompilation, reference checkouts, credentials, build outputs and private test logs are excluded from Git.
+
+## Preserved primitive-club migration work
+
+The legacy source also preserves a partial native migration of primitive-club
+combat, repair, and enchantability hooks to the current item/component APIs.
+This source work remains unfinished and does not constitute a successful full
+production build. The validated community Alex's Caves binary is a separate
+artifact; it is not built from this incomplete source tree.
